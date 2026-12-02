@@ -13,6 +13,8 @@ for (const k of ['forgemint', 'foldcycle', 'router', 'dispatcher', 'leftpad', 'c
 }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const R = F.realReceipt, W = F.forgemint.witness, D = F.dispatcher, L = F.leftpad, C = F.citations, K = F.credits, H = F.honesty;
+// Gary W. Floyd's Distributed Synthetic Intelligence (NEXUS) credit is one whole line in the facts file; the dream work draws on it
+if (!/^Draws on Distributed Synthetic Intelligence \(DSI\): Gary W\. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — /.test(K.garyDSI || '')) { console.error('REFUSED: facts.json credits.garyDSI is missing or not in full form'); process.exit(1); }
 const fig = (img, alt, cap) => `<figure class="fig"><img src="media/images/${img}" alt="${esc(alt)}" width="1920" height="1080" loading="lazy">${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
 
 const rows = [
@@ -76,7 +78,7 @@ ${table}
 <h3>7 · What works, what needs a person, what is next</h3>
 <div class="tw"><table><thead><tr><th>Works now</th><th>Proved, but needs a person</th><th>Next</th></tr></thead><tbody><tr>
 <td>${H.live.map(esc).join('<br>')}</td><td>${H.provenNeedsHuman.map(esc).join('<br>')}</td><td>${H.next.map(esc).join('<br>')}</td></tr></tbody></table></div>
-<div class="note">${esc(K.konomi)}. ${esc(K.maccubeface)}. fall-os draws on Thomas Frumkin's assos. The dream-state memory draws on ${esc(K.garyDream)}. The Dual-Map decision gate draws on ${esc(K.garyDualMap)}. ${esc(K.forge)}. ${esc(K.license)}.</div>
+<div class="note">${esc(K.konomi)}. ${esc(K.maccubeface)}. fall-os draws on Thomas Frumkin's assos. The dream-state memory draws on ${esc(K.garyDream)}. The Dual-Map decision gate draws on ${esc(K.garyDualMap)}. ${esc(K.garyDSI)} ${esc(K.forge)}. ${esc(K.license)}.</div>
 `;
 
 const slides = `
@@ -104,7 +106,8 @@ const slides = `
 `;
 
 // the long version of the front door (deep.html) names the dreaming layer (the fall-os card) → it carries Gary W. Floyd's full dream-state credit
-const dreamCredit = '\n  <p class="credit">The dreaming layer draws on dream-state design Gary W. Floyd shared with the estate: ' + esc(K.garyDream) + '.</p>\n';
+const dreamCredit = '\n  <p class="credit">The dreaming layer draws on dream-state design Gary W. Floyd shared with the estate: ' + esc(K.garyDream) + '.</p>\n'
+  + '  <p class="credit">' + esc(K.garyDSI) + '</p>\n';
 
 for (const [file, key, html] of [['prospectus.html', 'EDITION', section], ['deck.html', 'EDITION-SLIDES', slides], ['deep.html', 'CREDIT-DREAM', dreamCredit]]) {
   const p = join(root, file); let page = readFileSync(p, 'utf8');

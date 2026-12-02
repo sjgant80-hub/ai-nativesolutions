@@ -308,6 +308,7 @@
   }
  ],
  "engage": "To start, send one task through the front door. We measure it first, so there is an honest number to beat.",
+ "credits": ["garyDSI"],
  "licences": {
   "default": "MIT",
   "except": {},

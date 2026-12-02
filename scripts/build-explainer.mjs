@@ -45,8 +45,11 @@ const states = '\n  <div class="states">\n'
   + '    <div class="state human"><h3>Proven — needs a human</h3><ul>' + H.provenNeedsHuman.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>\n'
   + '    <div class="state next"><h3>Next</h3><ul>' + H.next.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>\n  </div>\n';
 const K = F.credits;
+// Gary W. Floyd's Distributed Synthetic Intelligence (NEXUS) credit is one whole line in the facts file; the dream work draws on it
+if (!/^Draws on Distributed Synthetic Intelligence \(DSI\): Gary W\. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — /.test(K.garyDSI || '')) { console.error('REFUSED: facts.json credits.garyDSI is missing or not in full form'); process.exit(1); }
 const credits = '\n  <p class="credits">' + esc(K.konomi) + '. ' + esc(K.maccubeface) + '. fall-os draws on Thomas Frumkin’s assos. '
   + 'The estate’s dream-state memory draws on ' + esc(K.garyDream) + '. Its Dual-Map decision gate draws on ' + esc(K.garyDualMap) + '. '
+  + esc(K.garyDSI) + ' '
   + esc(K.forge) + '. The film, the brochure and every build here are ' + esc(K.license) + '-licensed; the cited works remain their authors’ own.</p>\n';
 const path = join(root, 'explainer.html'); let page = readFileSync(path, 'utf8');
 for (const [key, html] of [['FACTS', table], ['STATES', states], ['CREDITS', credits]]) {

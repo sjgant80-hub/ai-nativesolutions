@@ -128,7 +128,7 @@ test('the built page is the template with every marker filled, and says the fact
   const F = json('media/film/facts.json'), R = F.realReceipt, D = F.dispatcher;
   const text = built.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
   for (const want of ['scored ' + R.vsBase.node + '/' + R.probes + " against its base's " + R.vsBase.base + '/' + R.probes, R.vsBigger.node + '/' + R.probes + ' against a model ~7× its size, which scored ' + R.vsBigger.other + '/' + R.probes,
-    D.auto + ' run themselves', D.behindKey + ' wait for a human key', D.todo + ' are marked', F.credits.konomi]) assert.ok(text.includes(want), 'missing: ' + want);
+    D.auto + ' run themselves', D.behindKey + ' wait for a human key', D.todo + ' are marked', F.credits.konomi, F.credits.garyDSI]) assert.ok(text.includes(want), 'missing: ' + want);
   assert.ok(!/[κφ]|◊\s*·/.test(text), 'internal shorthand on the page');
   // the one place a currency figure may stand: the statute's own limits in the law table (the surface gate argues the same exemption)
   assert.ok(!/[£€]\s?\d|\$\d{2,}/.test(text.split('cash price is over £100 and not more than £30,000').join(' ')), 'a price on the page');

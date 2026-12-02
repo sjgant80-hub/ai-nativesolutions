@@ -45,3 +45,7 @@ Other pages: `estate.html` (every public build, searchable; `scripts/build-site.
 product pages (kept in place so no inbound link breaks).
 
 Built by Kar for AI Native Solutions. MIT.
+
+## Credits
+
+Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).

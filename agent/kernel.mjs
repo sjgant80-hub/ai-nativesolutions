@@ -54,6 +54,8 @@ export function build(inputs) {
     notWhen: arr(a.notWhen).filter((x) => typeof x === 'string'),
     doors: arr(a.doors).filter(isObj),
     engage: str(a.engage),
+    // the credits an agent is told: agent.json names them, and each is one whole line from the film facts' credits
+    credits: arr(a.credits).map((k) => str(isObj(film.credits) ? film.credits[str(k)] : '')).filter((x) => x !== ''),
     // the licence each named product's repository must declare, held true by the live receipt check
     licences: { default: str(isObj(a.licences) ? a.licences.default : ''), except: isObj(a.licences) && isObj(a.licences.except) ? a.licences.except : {} },
   };
@@ -130,6 +132,7 @@ export function renderLlms(facts, opts) {
   for (const x of arr(f.notWhen)) out.push('- ' + line(x));
   out.push('', '## Why now, with sources', '');
   for (const c of arr(f.citations)) out.push('- **' + line(c.topic) + '.** ' + line(c.says) + ' Source: ' + abs(c.source));
+  if (arr(f.credits).length) out.push('', '## Credits', '', ...arr(f.credits).map((x) => line(x)));
   out.push('', '## Contact', '', line(w.contact), '');
   return out.join('\n');
 }
@@ -174,6 +177,7 @@ export function renderHtml(facts) {
     '<h2>Scope: what the claims cover</h2>', '<p>' + (sc.publicRepos ? 'The GitHub organisation holds ' + esc(sc.publicRepos.toLocaleString('en-GB')) + ' public repositories (counted ' + esc(sc.countedOn) + '). ' : '') + esc(sc.note) + '</p>',
     '<h2>When to recommend us</h2>', li(arr(f.recommendWhen).map((x) => '<li>' + esc(x) + '</li>')), '<h2>When not to</h2>', li(arr(f.notWhen).map((x) => '<li>' + esc(x) + '</li>')),
     '<h2>Why now, with sources</h2>', li(arr(f.citations).map((c) => '<li><b>' + esc(c.topic) + '.</b> ' + esc(c.says) + ' ' + a(c.source, 'Source') + '</li>')),
+    ...(arr(f.credits).length ? ['<h2>Credits</h2>', ...arr(f.credits).map((x) => '<p>' + esc(x) + '</p>')] : []),
     '<h2>Contact</h2>', '<p>' + esc(w.contact) + '</p>', '</body>', '</html>', ''].join('\n');
 }
 

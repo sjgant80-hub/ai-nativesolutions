@@ -132,7 +132,11 @@ const slmClaims = slmRecord.verdicts.map((v) => '\n          <tr class="' + (v.p
 const lawTable = law.provisions.map((p) => '\n          <li id="law-' + esc(p.id) + '"><a href="' + esc(p.url) + '">' + esc(p.cite) + '</a><span>' + esc(p.says) + '</span></li>').join('');
 const liveOf = new Map(estateRaw.nodes.map((n) => [n[0], n[2]]));
 const organIndex = ORG.organs.map((o) => '\n        <li><a href="' + esc(o.from && /^https:\/\/sjgant80-hub\.github\.io\//.test(o.from) ? o.from : url(o.id, liveOf.get(o.id))) + '">' + esc(o.name) + '</a> — ' + esc(o.gloss) + '</li>').join('');
-const dreamCredit = '\n  <p class="credit">The dreaming layer draws on dream-state design Gary W. Floyd shared with the estate: ' + esc(F.credits.garyDream).replace(/&quot;/g, '"') + '.</p>\n';
+// Gary W. Floyd's Distributed Synthetic Intelligence (NEXUS) credit, one whole line from the facts file: the dream work draws on it
+if (!/^Draws on Distributed Synthetic Intelligence \(DSI\): Gary W\. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — /.test(F.credits.garyDSI || '')) refuse('facts.json credits.garyDSI is missing or not in full form');
+const dsiCredit = esc(F.credits.garyDSI).replace(/&quot;/g, '"');
+const dreamCredit = '\n  <p class="credit">The dreaming layer draws on dream-state design Gary W. Floyd shared with the estate: ' + esc(F.credits.garyDream).replace(/&quot;/g, '"') + '.</p>\n'
+  + '  <p class="credit">' + dsiCredit + '</p>\n';
 const pinRows = pins.sources.map((s) => '\n          <tr><th scope="row">' + esc(s.id) + '</th><td>' + esc(s.what) + '</td><td>' + (s.commit ? '<a href="https://github.com/' + esc(s.repo) + '/tree/' + esc(s.commit) + '">' + esc(s.commit.slice(0, 7)) + '</a>' : esc(s.version)) + '</td><td>' + Object.keys(s.files).length + '</td><td>' + esc(s.licence) + '</td></tr>').join('');
 const pinCount = pins.sources.reduce((n, s) => n + Object.keys(s.files).length, 0);
 const gateRows = (witness.kernels || []).map((k) => '\n          <tr><th scope="row">' + esc(k.file) + '</th><td>' + esc(k.what) + '</td><td>' + k.killed + ' of ' + k.total + '</td><td>' + (k.survivors && k.survivors.length ? esc(k.survivors.join('; ')) : 'none') + '</td></tr>').join('');
@@ -232,6 +236,7 @@ const FRONT = {
   RECEIPTS: receipts + '\n    ', LOOP: loop + '\n    ', BUILDS: builds + '\n    ', 'SCHOOL-ROW': schoolRow,
   REUSE: reuse + '% of its reading kept, in a speed test', FAILS: fails, 'READ-ON': Number(day[3]) + ' ' + MONTHS[Number(day[2]) - 1] + ' ' + day[1],
   'DOC-N': String(DOCDEC.counts.paragraphs), 'LEARN-LINE': learnLine, 'ASK-SCORE': askScore, 'N-BUILDS': num(counted.builds), 'KONOMI-CREDIT': esc(F.credits.konomi) + '.',
+  'CREDIT-DSI': dsiCredit,
 };
 const front = fill('site/front.html', FRONT);
 

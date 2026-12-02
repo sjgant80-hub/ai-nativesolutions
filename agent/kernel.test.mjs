@@ -171,3 +171,24 @@ test('the licence expectation is carried into the facts for the receipt check to
   // every product named today declares the MIT licence: the DocDec demo was the one exception until it gained its licence file
   assert.deepEqual(A.build(REAL).licences, { default: 'MIT', except: {} });
 });
+
+test('the credits an agent is told are whole lines from the film facts, named in the agent record', () => {
+  const withCredits = (film, names) => A.build({ stats: { tiles: [tile()] }, film, agent: agent({ credits: names }) });
+  const f = withCredits({ credits: { a: 'Credit A.', b: 7, c: '' } }, ['a', 'b', 'c', 'missing', 9, '__proto__', 'toString']);
+  assert.deepEqual(f.credits, ['Credit A.'], 'only a named credit that is a line of text is carried');
+  assert.deepEqual(facts().credits, [], 'none named, none carried');
+  assert.deepEqual(withCredits({ credits: 'x' }, ['a']).credits, [], 'film credits that are not a record give nothing');
+  assert.deepEqual(withCredits({}, 'a').credits, [], 'names that are not a list give nothing');
+  const t = A.renderLlms(f);
+  assert.ok(t.includes(NL + '## Why now, with sources' + NL) && t.includes('Source: https://c.example/' + NL + NL + '## Credits' + NL + NL + 'Credit A.' + NL + NL + '## Contact' + NL), 'its own section, before Contact');
+  assert.ok(!A.renderLlms(facts()).includes('## Credits'), 'no credits, no section');
+  assert.ok(A.renderLlms({ credits: [7, 'x'] }).includes(NL + '## Credits' + NL + NL + NL + 'x' + NL), 'never throws on a credit that is not text');
+  const h = A.renderHtml(withCredits({ credits: { q: 'A "quoted" <b>credit</b>' } }, ['q']));
+  assert.ok(h.includes('<h2>Credits</h2>' + NL + '<p>A &quot;quoted&quot; &lt;b&gt;credit&lt;/b&gt;</p>' + NL + '<h2>Contact</h2>'), 'escaped at the sink, before Contact');
+  assert.ok(!A.renderHtml(facts()).includes('<h2>Credits</h2>'));
+  // the real face carries Gary W. Floyd's Distributed Synthetic Intelligence (NEXUS) credit, whole, from media/film/facts.json
+  const real = A.build(REAL);
+  assert.match(REAL.film.credits.garyDSI, /^Draws on Distributed Synthetic Intelligence \(DSI\): Gary W\. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026\. Open Defensive Prior Art \(Creative Commons\)\.$/);
+  assert.deepEqual(real.credits, [REAL.film.credits.garyDSI]);
+  for (const p of ['llms.txt', 'llms-full.txt']) assert.ok(read(p).includes(NL + REAL.film.credits.garyDSI + NL), p + ' carries the line whole');
+});

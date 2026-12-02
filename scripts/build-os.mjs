@@ -36,6 +36,9 @@ try {
 const GARY_DREAM = JSON.parse(readFileSync(join(here, '..', 'media', 'film', 'facts.json'), 'utf8')).credits.garyDream;
 if (!/Lumiea Systems Research Division/.test(GARY_DREAM || '')) { console.error('REFUSED: facts.json credits.garyDream is missing or not in full form'); process.exit(1); }
 const DREAM_CREDIT = (subject) => subject + ' draws on dream-state design Gary W. Floyd shared with the estate: ' + GARY_DREAM + '.';
+// and his Distributed Synthetic Intelligence (NEXUS) credit, one whole line from the same facts file
+const GARY_DSI = JSON.parse(readFileSync(join(here, '..', 'media', 'film', 'facts.json'), 'utf8')).credits.garyDSI;
+if (!/^Draws on Distributed Synthetic Intelligence \(DSI\): Gary W\. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — /.test(GARY_DSI || '')) { console.error('REFUSED: facts.json credits.garyDSI is missing or not in full form'); process.exit(1); }
 
 const DOORICON = { money: '💷', legal: '⚖', taste: '◈', 'client-trust': '🤝' };
 const STATECLASS = { LIVE: 'live', BUILT: 'built', PLANNED: 'planned' };
@@ -138,6 +141,7 @@ footer a{color:var(--soft)}footer .k{float:right}
   <span>© AI Native Solutions · A program made this page from stages-data.json, through the tested board. No status was typed by hand.</span>
   <span class="k">Powered by the <a href="konomi.html">Konomi architecture</a>, created by Thomas Frumkin</span>
   <p style="clear:both;margin:10px 0 0">${esc(DREAM_CREDIT('The nightly dream step'))}</p>
+  <p style="margin:6px 0 0">${esc(GARY_DSI)}</p>
 </div></footer>
 </body></html>`;
 

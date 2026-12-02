@@ -111,6 +111,10 @@ The GitHub organisation holds 1,717 public repositories (counted 2026-09-28). Mo
 - **The cost of owning inference.** Lenovo's own cost paper (LP2368, 2026 edition: a hardware vendor's analysis) puts owned inference at up to 6 times cheaper per million tokens than cloud GPU instances and up to 17 times cheaper than hosted model APIs, for sustained high-utilisation work. Its own break-even case needs the system busy about 5.3 hours a day; below that, renting can cost less. Source: https://lenovopress.lenovo.com/lp2368
 - **Model collapse.** Shumailov et al. (Nature, 2024) show that training models on model-generated content makes the tails of the original data disappear. Source: https://www.nature.com/articles/s41586-024-07566-y
 
+## Credits
+
+Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).
+
 ## Contact
 
 Start through https://www.ai-nativesolutions.com (the "Send us one task" button) or write to ainativesolutions@gmail.com. Support, terms and liability are agreed per deployment, and the software keeps running without us. No prices are published: money is discussed one to one.

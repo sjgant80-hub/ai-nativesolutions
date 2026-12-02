@@ -100,6 +100,7 @@ test('every number on the page is the one its record gives', () => {
     `${x(S, 'sealed').value} of ${x(S, 'sealed').of} pieces passed. ${x(S, 'dissolved').value} failed and were thrown away.`,
     `${Math.round((100 * FL.reuse.taken) / (FL.reuse.taken + FL.reuse.worked))}% of its reading kept, in a speed test`,
     json('media/film/facts.json').credits.konomi + '.',
+    json('media/film/facts.json').credits.garyDSI,
   ]) assert.ok(text.includes(said), 'the page does not say: ' + said);
   // a failed goal is on the page in red; a test still running says so and gives no score
   for (const b of FL.builds.filter((b) => b.claims.fail > 0)) assert.ok(built.includes(`<span class="bad">${b.claims.fail} of its ${b.claims.n} goals failed.`), b.name + '\'s failed goal is shown in red');
