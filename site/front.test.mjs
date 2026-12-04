@@ -137,6 +137,10 @@ test('one way in: the email address, the same one everywhere, with no form and n
   assert.equal((hero.match(/<a class="fig" href="#proof">/g) || []).length, 3, 'three results on the first screen, each a link to its proof');
   // the close: the address itself is the big line
   assert.match(built, /<a class="bigmail" href="mailto:simon@ai-nativesolutions\.com\?subject=[^"]+">simon@ai-nativesolutions\.com<\/a>/);
+  // what the files for AI readers quote from this page is still on it (the daily receipts check re-opens the live page)
+  const offers = json('agent/data/agent.json').offers.filter((o) => o.page === 'https://www.ai-nativesolutions.com/' && o.mustSay);
+  assert.ok(offers.length >= 1, 'an offer points at the front door');
+  for (const o of offers) assert.ok(words(built).includes(o.mustSay), 'the offer "' + o.name + '" quotes a line this page no longer has: ' + o.mustSay);
   // no older address anywhere a visitor or an AI reader lands (the retired pages in legacy/ are kept as they were)
   for (const f of ['index.html', 'deep.html', 'explainer.html', 'credits/index.html', 'talk.html', 'konomi.html', 'classic.html', 'os.html', 'ai.html', 'llms.txt', 'llms-full.txt', 'manifest.json', 'agent/facts.json']) {
     assert.ok(!/@gmail\.com/.test(read(f)), f + ' still shows an older address');
