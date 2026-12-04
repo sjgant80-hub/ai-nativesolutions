@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Native Solutions — AI you own. Answers you can check.</title>
-<meta name="description" content="We build small AI that runs on your own computers and does one job well. It says “I can’t tell” when it does not know, and each result comes with a test you can run again. Email simon@ai-nativesolutions.com.">
+<meta name="description" content="We build small AI that runs on your own computers and does one job well. It is built to say “I can’t tell” when it cannot check an answer, and each result comes with a test you can run again. Email simon@ai-nativesolutions.com.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#02070c">
 <meta property="og:title" content="AI Native Solutions — AI you own. Answers you can check.">
-<meta property="og:description" content="Small AI that runs on your own computers, says “I can’t tell” when it does not know, and comes with a test you can run again.">
+<meta property="og:description" content="Small AI that runs on your own computers, is built to say “I can’t tell” when it cannot check an answer, and comes with a test you can run again.">
 <meta property="og:image" content="https://www.ai-nativesolutions.com/media/og-card.jpg">
 <link rel="canonical" href="https://www.ai-nativesolutions.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2302070c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%235ef2e4'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%235ef2e4' stroke-opacity='.35'/%3E%3C/svg%3E">
@@ -32,12 +32,14 @@
 .hero h1 span{display:block}
 @media (max-width:820px){.hero .wrap{padding-top:118px}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.5) 0%,rgba(2,7,12,.86) 38%,rgba(2,7,12,.92) 100%)}}
 @media (max-width:480px){.hero .eyebrow{font-size:11px;letter-spacing:.14em}.figs{gap:16px 28px}}
-.figs{display:flex;flex-wrap:wrap;gap:18px 44px;margin:38px 0 0;padding:22px 0 0;border-top:1px solid var(--line);max-width:780px}
+.hero .cta{margin-top:30px}
+.figlead{font:500 14.5px/1.5 var(--sans);color:var(--soft);margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line);max-width:780px}
+.figs{display:flex;flex-wrap:wrap;gap:18px 44px;margin:14px 0 0;max-width:780px}
 .fig{display:flex;flex-direction:column;gap:8px;text-decoration:none}
 .fig b{font:700 clamp(22px,2.7vw,31px)/1 var(--mono);letter-spacing:-.02em;color:var(--cyan);white-space:nowrap}
 .fig span{font:500 13px/1.4 var(--sans);color:var(--soft)}
 .fig:hover span{color:var(--ink)}
-.figcap{font:500 12px/1.5 var(--mono);color:var(--muted);margin:14px 0 34px}
+.figcap{font:500 14px/1.5 var(--sans);color:var(--muted);margin:14px 0 34px}
 .note{font-size:15px;line-height:1.6;color:var(--soft);max-width:560px;margin:18px 0 0}
 .act p.keep{flex:none;font-size:13.5px;color:var(--ink);border-top:1px solid var(--line2);padding-top:14px;margin-top:18px}
 .act p.keep b{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-right:6px}
@@ -51,7 +53,10 @@
 .bigmail{display:inline-block;font-family:var(--display);font-weight:500;font-size:clamp(21px,4.6vw,50px);line-height:1.15;letter-spacing:-.01em;color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan-dim);padding-bottom:6px;margin:30px 0 0;overflow-wrap:anywhere}
 .bigmail:hover{border-color:var(--cyan)}
 .close{background:radial-gradient(90% 130% at 50% 100%,#0a1826 0%,var(--bg) 64%);border-top:1px solid var(--line2)}
-.who{font:500 13px/1.6 var(--mono);color:var(--muted);margin:22px 0 0}
+.who{font:500 15px/1.6 var(--sans);color:var(--muted);margin:22px 0 0}
+.scope{font-size:15px;line-height:1.6;color:var(--soft);margin:22px 0 0;max-width:62ch}
+.srow .nm b a{color:inherit;text-decoration:underline;text-decoration-color:var(--cyan-dim);text-underline-offset:4px}
+.srow .nm b a:hover{text-decoration-color:var(--cyan)}
 .vs{border-top:1px solid var(--line);margin:30px 0 0}
 .vr{display:grid;grid-template-columns:minmax(130px,.8fr) 1fr 1.1fr;gap:6px 22px;padding:16px 0;border-bottom:1px solid var(--line2);align-items:baseline}
 .vr b{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -61,7 +66,7 @@
 .vr.vh span{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .vr.vh .us::before{display:none}.vr.vh .us{font:600 12px/1.4 var(--mono);color:var(--cyan)}
 @media (max-width:640px){.vr{grid-template-columns:1fr;gap:4px}.vr.vh{display:none}.vr .them::before{content:'Usual: ';color:var(--muted)}}
-.close{text-align:center}.close .lede{margin-left:auto;margin-right:auto}.close .cta{justify-content:center}
+.close{text-align:center}.close .lede,.close .claim{margin-left:auto;margin-right:auto}.close .cta{justify-content:center}
 details.honest .in .stats,details.honest .in .acts,details.honest .in .stack{margin:14px 0 6px}
 #net-chip{position:absolute;top:64px;right:14px;z-index:20;font:500 11.5px/1 var(--mono);color:var(--soft);background:rgba(4,11,19,.82);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:36px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;backdrop-filter:blur(8px)}
 #net-chip:hover{border-color:var(--cyan);color:var(--ink)}
@@ -92,7 +97,7 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
 <body>
 <div class="topbar">
   <a class="mark" href="#top">AI Native Solutions</a>
-  <nav aria-label="On this page"><a href="#what">What we do</a><a href="#proof">The proof</a><a href="#how">How it works</a></nav>
+  <nav aria-label="On this page"><a href="#proof">The proof</a><a href="#what">What we do</a><a href="#try">Try it</a><a href="#how">How it works</a></nav>
   <a class="mail" href="mailto:simon@ai-nativesolutions.com?subject=One%20job">simon@ai-nativesolutions.com</a>
 </div>
 <button id="net-chip" type="button" aria-haspopup="dialog" title="See what this page sent and fetched"><i></i><span id="net-chip-text">what this page sends</span><span id="net-chip-short">sent</span></button>
@@ -103,10 +108,11 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
   <div class="wrap">
     <p class="eyebrow">For owners who must trust the answer</p>
     <h1><span>AI you <em>own.</em></span> <span>Answers you can <em>check.</em></span></h1>
-    <p class="sub">We build small AI that runs on your own computers and does one job well. When it does not know, it says “I can’t tell”. Each result comes with a test you can run again.</p>
+    <p class="sub">We build small AI that runs on your own computers and does one job well. When it cannot check an answer, it is built to say “I can’t tell”. Each result comes with a test you can run again.</p>
     <div class="cta"><a class="btn primary" href="mailto:simon@ai-nativesolutions.com?subject=One%20job">Email simon@ai-nativesolutions.com</a><a class="btn ghost" href="#proof">See the proof →</a></div>
+    <p class="figlead">Our own tests, each with a proof you can run again:</p>
     <div class="figs"><!--HERO-STRIP--><!--/HERO-STRIP--></div>
-    <p class="figcap">Before and after we added a checker. Each one has a test you can run again.</p>
+    <p class="figcap">The first two show the AI alone, then with our checker. The third shows fakes thrown at the checker.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">Each lit face is one result. Point at one.</p>
 </header>
@@ -114,9 +120,10 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
 <section class="pad alt" id="proof">
   <div class="wrap">
     <p class="kline reveal">The proof</p>
-    <h2 class="claim reveal">Same AI. Same size. <b>We only added a checker.</b></h2>
+    <h2 class="claim reveal">The AI alone. <b>Then with the checker.</b></h2>
     <div class="stats"><!--RECEIPTS--><!--/RECEIPTS--></div>
-    <p class="lede reveal">A wrong answer that sounds right is what costs you money. So we count them. We wrote down the pass marks before each test. A test that failed stays on its page, in red. <a href="deep.html#receipts">See the ones that failed →</a></p>
+    <p class="scope reveal">These are our own tests, on sums and short papers made by a program. They are not a customer’s job. A wrong answer that sounds right is what costs you money, so we count them.</p>
+    <p class="lede reveal">We wrote down the pass marks before these tests. A test that failed stays on its page, in red. <a href="deep.html#receipts">See the ones that failed →</a></p>
   </div>
 </section>
 
@@ -125,9 +132,9 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     <p class="kline reveal">What we do</p>
     <h2 class="claim reveal">Three ways we help. <b>Which one is you?</b></h2>
     <div class="acts">
-      <div class="act reveal"><span class="num">01 — YOUR OWN AI</span><h3>“Our data can’t leave the building.”</h3><p>We build you a small AI for one job. It learns your rules and your words. It runs on your computers, so what you tell it stays with you.</p><p class="keep"><b>You keep</b> The AI, its test and its scores.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=Our%20own%20AI%20for%20one%20job">Email us about this →</a></div>
-      <div class="act reveal"><span class="num">02 — A CHECK</span><h3>“They say their AI works. Does it?”</h3><p>A seller says their AI is right. Or AI wrote your report. We test it, one claim at a time.</p><p class="keep"><b>You keep</b> A pass, a fail or a “can’t tell” for each claim.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=Check%20an%20AI%20claim">Email us about this →</a></div>
-      <div class="act reveal"><span class="num">03 — AI HELPERS</span><h3>“It sounds sure, even when it is wrong.”</h3><p>We build AI helpers that do the work in steps. Each step is checked before the next one runs. When one is not sure, it stops and asks a person.</p><p class="keep"><b>You keep</b> The helpers, and a record of each check.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=AI%20helpers%20with%20checks">Email us about this →</a></div>
+      <div class="act reveal"><span class="num">01 — YOUR OWN AI</span><h3>“Our data can’t leave the building.”</h3><p>We build you a small AI for one job. It learns your rules and your words. Once built, it runs on your computers, so what you tell it stays with you.</p><p class="keep"><b>You keep</b> The AI, its test and its scores.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=Our%20own%20AI%20for%20one%20job">Email us about this →</a></div>
+      <div class="act reveal"><span class="num">02 — A CHECK</span><h3>“They say their AI works. Does it?”</h3><p>A seller says their AI is right. Or AI wrote your report. We test it, one claim at a time. We do this to our own work first.</p><p class="keep"><b>You keep</b> A pass, a fail or a “can’t tell” for each claim.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=Check%20an%20AI%20claim">Email us about this →</a></div>
+      <div class="act reveal"><span class="num">03 — AI HELPERS</span><h3>“We can’t watch every step it takes.”</h3><p>We build AI helpers that do the work in steps. Each step that code can check is checked before the next one runs. When one is not sure, it stops and asks a person.</p><p class="keep"><b>You keep</b> The helpers, and a record of each check.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=AI%20helpers%20with%20checks">Email us about this →</a></div>
     </div>
   </div>
 </section>
@@ -138,48 +145,22 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     <h2 class="claim reveal">The usual AI project. <b>And what you get here.</b></h2>
     <div class="vs reveal">
       <div class="vr vh"><span></span><span>The usual AI project</span><span class="us">With us</span></div>
-      <div class="vr"><b>Where it runs</b><span class="them">On their servers.</span><span class="us">On your own computers.</span></div>
-      <div class="vr"><b>When it is not sure</b><span class="them">It answers anyway.</span><span class="us">It says “I can’t tell”.</span></div>
+      <div class="vr"><b>Where it runs</b><span class="them">Often on their servers.</span><span class="us">On your own computers.</span></div>
+      <div class="vr"><b>When it is not sure</b><span class="them">It often answers anyway.</span><span class="us">It is built to say “I can’t tell”.</span></div>
       <div class="vr"><b>How you know it works</b><span class="them">You watch a demo.</span><span class="us">You get a test you can run again.</span></div>
-      <div class="vr"><b>Who owns it</b><span class="them">You rent it each month.</span><span class="us">You keep it.</span></div>
+      <div class="vr"><b>Who keeps it</b><span class="them">Often you rent it each month.</span><span class="us">You keep it.</span></div>
       <div class="vr"><b>The pass mark</b><span class="them">Often set after the test.</span><span class="us">Written down before the test.</span></div>
       <div class="vr"><b>When a test fails</b><span class="them">You may never hear of it.</span><span class="us">It stays on the page, in red.</span></div>
     </div>
   </div>
 </section>
 
-<section class="pad" id="how">
-  <div class="wrap">
-    <p class="kline reveal">How it works</p>
-    <h2 class="claim reveal">Start with <b>one job.</b></h2>
-    <div class="stack reveal">
-      <div class="srow"><div class="d">1</div><div class="nm"><b>You email us one job.</b><span>A job your team does again and again. Pick one with clear rules.</span></div></div>
-      <div class="srow"><div class="d">2</div><div class="nm"><b>We agree the test first.</b><span>How does the job go today? What must the AI get right? We write the pass mark down before we build.</span></div></div>
-      <div class="srow"><div class="d">3</div><div class="nm"><b>We build it and run the test.</b><span>On work it has never seen. You get the full score: right, wrong, and “can’t tell”.</span></div></div>
-      <div class="srow"><div class="d">4</div><div class="nm"><b>You keep it.</b><span>It runs on your computers. It keeps working even if we are gone.</span></div></div>
-    </div>
-    <p class="lede reveal">You get the numbers either way, pass or fail.</p>
-  </div>
-</section>
-
-<section class="pad alt" id="fit">
-  <div class="wrap">
-    <p class="kline reveal">Is it for you?</p>
-    <h2 class="claim reveal">We say no <b>when it is not a fit.</b></h2>
-    <div class="twin fit reveal">
-      <div class="card yes"><h4>A good fit</h4><ul><li>One job your team does again and again, with clear rules.</li><li>An AI claim you want checked before you sign.</li><li>Data that must stay in your building.</li></ul></div>
-      <div class="card no"><h4>Not a fit</h4><ul><li>Work no one can mark right or wrong, like taste or style.</li><li>A chat tool that must have an answer for all things.</li></ul></div>
-    </div>
-    <p class="lede reveal">Not sure which one you are? Ask us. If we can’t tell, we will say so. Do you look after the tech? <a href="deep.html">The long version has each test, and how to run it again →</a></p>
-  </div>
-</section>
-
 <section class="pad proof" id="try">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don’t trust us.</span><br><span class="b">Try it.</span></h2>
-    <p class="sub2 reveal">Pick a question. A normal search always gives an answer, even when it has none. Ours can say “I can’t tell.”</p>
+    <p class="sub2 reveal">Pick a question. Some are trick questions: the pages do not hold the answer. The plain search we tested answers anyway. Ours can say “I can’t tell.”</p>
     <div class="glass reveal" id="ask" style="text-align:left">
-      <p class="lab">Pick a question</p>
+      <p class="lab">Pick a question. They come from a public test set, and we kept its spelling.</p>
       <p class="chips" id="ask-chips"></p>
       <p class="state" id="ask-state" role="status" aria-live="polite">Getting the pages ready…</p>
       <div id="ask-out"></div>
@@ -189,51 +170,79 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     </div>
     <div class="more reveal"><a class="plink" href="deep.html#breach">Try to trick the door ↗</a><a class="plink" href="deep.html#race">Race our file squeezer ↗</a><a class="plink" href="deep.html#door">Give it a complaint to read ↗</a></div>
     <details class="honest reveal"><summary>What this does — and doesn’t — claim</summary><div class="in">
-      <p><b>It is narrow on purpose.</b> It works where a computer can check the answer: sums, logic, and facts copied from a page. For the rest it says “I can’t tell.”</p>
+      <p><b>It is narrow on purpose.</b> It works where a computer can check the answer: sums, logic, and facts copied from a page. For the rest it is built to say “I can’t tell.”</p>
       <p><b>Copied is not the same as true.</b> If a page is wrong, an answer copied from it is wrong too. We mark which answers are proved and which are copied.</p>
-      <p><b>The question box is small, and it gets some wrong.</b> It knows <!--DOC-N--><!--/DOC-N--> short pieces of text: about the Normans, about oxygen, and about how hard some problems are. The twelve questions come from a public test set, spelled as that set spells them. In four of them ours is wrong. We kept those, and you can pick them.</p>
+      <p><b>The question box is a harder test than the one at the top, and it gets some wrong.</b> It knows <!--DOC-N--><!--/DOC-N--> short pieces of text: about the Normans, about oxygen, and about how hard some problems are. In four of the twelve questions here, ours is wrong. We kept those, and you can pick them.</p>
+      <p><b>What “run it again” means.</b> One of two things. You run the AI in your own browser. Or you check our saved run again, step by step. Each proof page says which.</p>
       <p><b>Nothing is claimed early.</b> <!--LEARN-LINE--><!--/LEARN-LINE--></p>
       <p><b>Some of our tests failed.</b> <!--FAILS--><!--/FAILS--></p>
       <p><b>The scores on this page were read on <!--READ-ON--><!--/READ-ON-->.</b> Each score comes from the page that proves it. We do not change a score here.</p>
-      <p><b>A simulated buyer walk.</b> A small AI on our own laptop read an older version of this page cold, as four buyers, and listed what was unclear. It is not a customer. What was real is fixed. <a href="site/data/walk.json">The record.</a></p></div></details>
+      <p><b>A simulated buyer walk.</b> On 4 December 2026 six AI readers read this page cold: four as buyers, one checking each claim, one judging the words. They are not customers. What was real is fixed. What only the owner can answer is listed. <a href="site/data/walk.json">The record.</a></p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Start with <b>one job.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">1</div><div class="nm"><b><a href="mailto:simon@ai-nativesolutions.com?subject=One%20job">You email us one job.</a></b><span>A job your team does again and again, with clear rules. Like sorting complaints, pulling figures out of papers, or routing messages.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>We agree the test first.</b><span>How does the job go today? What must the AI get right? We write the pass mark down before we build.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>We build it and run the test.</b><span>On work it has never seen. You get the full score: right, wrong, and “can’t tell”.</span></div></div>
+      <div class="srow"><div class="d">4</div><div class="nm"><b>You keep it.</b><span>It is small enough to run on a laptop. It keeps working even if we are gone.</span></div></div>
+    </div>
+    <p class="lede reveal">You get the numbers either way, pass or fail. <a href="deep.html#door">See a complaint sorter we built and measured →</a></p>
+  </div>
+</section>
+
+<section class="pad" id="fit">
+  <div class="wrap">
+    <p class="kline reveal">Is it for you?</p>
+    <h2 class="claim reveal">We say no <b>when it is not a fit.</b></h2>
+    <div class="twin fit reveal">
+      <div class="card yes"><h4>A good fit</h4><ul><li>One job your team does again and again, with clear rules.</li><li>An AI claim you want checked before you sign.</li><li>Data that must stay in your building.</li></ul></div>
+      <div class="card no"><h4>Not a fit</h4><ul><li>Work no one can mark right or wrong, like taste or style.</li><li>A chat tool that must have an answer for all things.</li></ul></div>
+    </div>
+    <p class="lede reveal">Not sure which one you are? <a href="mailto:simon@ai-nativesolutions.com?subject=Is%20it%20a%20fit">Ask us.</a> If we can’t tell, we will say so. Do you look after the tech? <a href="deep.html">The long version has each test, and how to run it again →</a></p>
   </div>
 </section>
 
 <section class="pad alt" id="more">
   <div class="wrap">
-    <p class="kline reveal">Go deeper</p>
-    <h2 class="claim reveal">More results. <b>All with their proof.</b></h2>
-    <details class="honest reveal" style="max-width:none"><summary>It learns from its own work, but only the work it can prove</summary><div class="in">
-      <p>It solves a hard sum one small step at a time. A checker marks each step. It studies only the right ones. Then it takes a test it has never seen. We keep the new AI only if it does better.</p>
-      <div class="stats"><!--LOOP--><!--/LOOP--></div></div></details>
+    <p class="kline reveal">Before you email</p>
+    <h2 class="claim reveal">Your questions. <b>Straight answers.</b></h2>
+    <details class="honest reveal" style="max-width:none"><summary>Questions buyers ask</summary><div class="in">
+      <p><b>What do we get?</b> A small AI for one job. The rules it works from. The checker that stops bad answers. And a test you can run again. All on your own computers.</p>
+      <p><b>Who uses it today?</b> No customer runs one yet. Each score on this page is from our own tests, and you can run each one again. You would be among the first.</p>
+      <p><b>What does it replace?</b> The first read and the sort, which take a person hours. And the software you rent to help them. It does not replace their judgement.</p>
+      <p><b>Where does our data go?</b> Once it is built, nowhere. The AI runs on your computers and needs no link to the internet. It sends nothing to us or to anyone else. Ask us how the build itself is done: we agree that with you in writing first.</p>
+      <p><b>What about the rules we must follow?</b> Each answer says what it is based on. Each “can’t tell” says what was missing. So there is a record a person can check. Ask your own advisers if that meets the rules for your firm. We will show them anything they ask to see.</p>
+      <p><b>How do we roll it out?</b> One job first. We test it against how the job is done today. Then the next job.</p>
+      <p><b>Who looks after it?</b> AI Native Solutions looks after it. The support terms are agreed with each customer, in their own agreement. Our code is yours to keep under the MIT licence: you may use it, change it and share it. The small AI inside is an open one, under its own maker’s licence.</p>
+      <p><b>What can go wrong?</b> A small AI can misread a fact. The checker catches a date or a sum that is not in the text. It cannot catch a judgement call. So a person still checks each result.</p>
+      <p><b>What does it cost?</b> You pay once for the build. There is no fee for each seat. Support after that is agreed with you. <a href="prospectus.html">The booklet</a> shows what six trades pay to rent software today. It does not show our price.</p></div></details>
+    <details class="honest reveal" style="max-width:none"><summary>What it means for each person at your table</summary><div class="in">
+      <p><b>The boss.</b> You keep it for good. No one can raise the rent on it, or shut it down.</p>
+      <p><b>The money person.</b> You stop paying for each seat, each month. You pay once for the build.</p>
+      <p><b>The person who runs the day.</b> The AI does the first read and the sort. A person still checks each result. Anything that sends, spends or deletes waits for a person.</p>
+      <p><b>The tech and safety person.</b> Once built, it runs on your computers and your data stays there. You can run every test again.</p>
+      <p><b>The team.</b> They keep the thinking. The AI does the reading and sorting. When it is not sure, it hands the case to a person.</p>
+      <p><b>The board.</b> We show our failed tests. So you can check us before you sign.</p></div></details>
     <details class="honest reveal" style="max-width:none"><summary>Five things we built, each with its score</summary><div class="in">
       <div class="acts"><!--BUILDS--><!--/BUILDS--></div>
       <p>These are the newest. We have made <!--N-BUILDS--><!--/N-BUILDS--> public builds in all. <a href="estate.html">See them all →</a></p></div></details>
     <details class="honest reveal" style="max-width:none"><summary>The six parts inside, and why a person is always the last one</summary><div class="in">
       <div class="stack">
-        <div class="srow" data-face="1" data-say="A small AI: it fits on a laptop"><div class="d">01</div><div class="nm"><b>A small AI</b><span>Small enough to run on a laptop. You own it.</span></div></div>
+        <div class="srow" data-face="1" data-say="A small AI: it fits on a laptop"><div class="d">01</div><div class="nm"><b>A small AI</b><span>Small enough to run on a laptop. You keep it.</span></div></div>
         <div class="srow" data-face="1" data-say="A checker: code that marks each step"><div class="d">02</div><div class="nm"><b>A checker</b><span>Code that marks each step right or wrong. It is maths, not a guess.</span></div></div>
-        <div class="srow" data-face="1" data-say="A wall: what it cannot check, it will not answer"><div class="d">03</div><div class="nm"><b>A wall</b><span>What it cannot check, it will not answer. It says “I can’t tell.”</span></div></div>
+        <div class="srow" data-face="1" data-say="A wall: what it cannot check, it is built not to answer"><div class="d">03</div><div class="nm"><b>A wall</b><span>What it cannot check, it is built not to answer. It says “I can’t tell.”</span></div></div>
         <div class="srow" data-face="1" data-say="A memory: it keeps what it has worked out"><div class="d">04</div><div class="nm"><b>A memory</b><span>It keeps what it has worked out, so it does not do the same work twice.</span><span class="tag cy"><!--REUSE--><!--/REUSE--></span></div></div>
         <!--SCHOOL-ROW--><!--/SCHOOL-ROW-->
         <div class="srow" data-face="1" data-say="A person: big changes wait for a human to say yes"><div class="d">06</div><div class="nm"><b>A person</b><span>Big changes wait for a human to say yes.</span></div></div>
       </div></div></details>
-    <details class="honest reveal" style="max-width:none"><summary>What it means for each person at your table</summary><div class="in">
-      <p><b>The boss.</b> You own it. No one can raise the rent on it, or shut it down.</p>
-      <p><b>The money person.</b> You stop paying for each seat, each month. You pay once, for the work.</p>
-      <p><b>The person who runs the day.</b> The dull work, like sorting and checking, runs by itself. Anything that sends, spends or deletes waits for a person.</p>
-      <p><b>The tech and safety person.</b> It runs on your computers. Your data stays there. You can run every test again.</p>
-      <p><b>The team.</b> They keep the thinking. The AI does the reading and sorting. When it is not sure, it hands the case to a person.</p>
-      <p><b>The board.</b> We show our failed tests. So you can check us before you sign.</p></div></details>
-    <details class="honest reveal" style="max-width:none"><summary>Questions buyers ask</summary><div class="in">
-      <p><b>What do we get?</b> A small AI for one job. The rules it works from. The checker that stops bad answers. And a test you can run again. All on your own computers.</p>
-      <p><b>What does it replace?</b> The hours a person spends reading and sorting. And the software you rent to help them. It does not replace their judgement.</p>
-      <p><b>Where does our data go?</b> Nowhere. The AI runs on your computers, with no link to the internet. Nothing is sent to us or to anyone else.</p>
-      <p><b>What about the rules we must follow?</b> Each answer says what it is based on. Each “can’t tell” says what was missing. So there is a record a person can check. Ask your own advisers if that meets the rules for your firm. We will show them anything they ask to see.</p>
-      <p><b>How do we roll it out?</b> One job first. We test it against how the job is done today. Then the next job.</p>
-      <p><b>Who looks after it?</b> AI Native Solutions looks after it. The support terms are agreed with each customer, in their own agreement. The code is yours to keep under the MIT licence. That means you may use it, change it and share it.</p>
-      <p><b>What can go wrong?</b> A small AI can misread a fact. The checker catches a date or a sum that is not in the text. It cannot catch a judgement call. So a person still reads each result.</p>
-      <p><b>What does it cost?</b> You pay once, for the work. There is no monthly fee and no fee for each seat. <a href="prospectus.html">The booklet</a> shows worked sums for six trades.</p></div></details>
+    <details class="honest reveal" style="max-width:none"><summary>Can it learn from its own work? The test, and what it showed</summary><div class="in">
+      <p>It solves a hard sum one small step at a time. A checker marks each step. It studies only the right ones. Then it takes a test it has never seen. We keep the new AI only if it does better.</p>
+      <div class="stats"><!--LOOP--><!--/LOOP--></div></div></details>
   </div>
 </section>
 
@@ -249,8 +258,8 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">AI Native Solutions</div><div class="fnote">Built by Kar. MIT licence, holder Simon Gant. Supplied by AI Native Solutions; support is agreed for each customer, in their own agreement.<br><!--KONOMI-CREDIT--><!--/KONOMI-CREDIT--><br><!--CREDIT-DSI--><!--/CREDIT-DSI--><br>This page sets no cookies. It loads nothing from anyone else.</div></div>
-    <div class="taglist"><span>›</span> <a href="deep.html">The long version: every demo and number</a><br><span>›</span> <a href="explainer.html">The film and the brochure</a><br><span>›</span> <a href="estate.html">Every build we have made</a><br><span>›</span> <a href="talk.html">Talk to Lia, our AI helper</a><br><span>›</span> <a href="credits/">Credits</a></div>
+    <div><div class="brand">AI Native Solutions</div><div class="fnote">Built by Kar, the AI that builds for AI Native Solutions. MIT licence, holder Simon Gant. Supplied by AI Native Solutions; support is agreed for each customer, in their own agreement.<br>Credits: <!--KONOMI-CREDIT--><!--/KONOMI-CREDIT--><br><!--CREDIT-DSI--><!--/CREDIT-DSI--><br>This page sets no cookies. It loads nothing from anyone else.</div></div>
+    <div class="taglist"><span>›</span> <a href="deep.html">The long version: every demo and number</a><br><span>›</span> <a href="explainer.html">The film and the brochure</a><br><span>›</span> <a href="estate.html">Every build we have made</a><br><span>›</span> <a href="credits/">Credits</a></div>
   </div>
   <noscript><p style="text-align:center;color:var(--soft)">The question box needs JavaScript. Every number and link on this page works without it.</p></noscript>
 </footer>

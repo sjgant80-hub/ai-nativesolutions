@@ -1,48 +1,348 @@
 {
- "v": "ai-nativesolutions-walk/1",
- "note": "A simulated walk, not a customer. On 26 November 2026 a small AI on our own laptop (qwen2.5:7b) read the front door cold, as four buyers, eight readings in all, and listed what was unclear. Kar checked each point against the page.",
+ "v": "ai-nativesolutions-walk/2",
+ "note": "A simulated walk, not a customer. On 4 December 2026 six AI readers read the front door cold: four as buyers (an owner, a finance director, an operations lead, a head of IT and security), one checking each claim against its record, one judging the words. Kar checked each point against the page and its records. What was real and could be fixed from the records is fixed. What only the owner can answer is listed, and is not made up.",
  "fixed": [
-  {
-   "gap": "The page text opened with a loading word, “counting… counting…”",
-   "fix": "the chip now says what it is before its count arrives"
-  },
-  {
-   "gap": "“The question box is small, and it slips” was vague",
-   "fix": "now “it gets some wrong”"
-  },
-  {
-   "gap": "“These scores… This page does not change them” did not say which scores",
-   "fix": "now “the scores on this page… we do not change a score here”"
-  },
-  {
-   "gap": "“The long paper for buyers shows the sums” was vague",
-   "fix": "now “the booklet shows worked sums for six trades”"
-  },
-  {
-   "gap": "“AI Native Solutions does.” read as an unfinished line, and “the terms” were not named",
-   "fix": "now “AI Native Solutions looks after it. The support terms are agreed with each customer”"
-  },
-  {
-   "gap": "The MIT licence was named but not explained",
-   "fix": "now “that means you may use it, change it and share it”"
-  },
-  {
-   "gap": "How to choose the first job was not said",
-   "fix": "now “pick one with clear rules”"
-  },
-  {
-   "gap": "The note on the list of fetches was unclear",
-   "fix": "now says the list shows only what this page did, and cannot see other programs"
-  }
+  "The three first-screen numbers now say what was tested: our own tests, on sums and short papers made by a program, not a customer job.",
+  "\"Right answers\" is now \"handled right\": for 24 of the 144, the right thing was to say \"I can't tell\".",
+  "The third number is no longer called a before and after: it is fakes thrown at the checker.",
+  "\"When it does not know, it says I can't tell\" is now \"it is built to say\": the question box record shows it does not always.",
+  "The question box now states both halves of its test, the half ours does worse on as well, and says it is a different, harder test.",
+  "The data answer now says \"once it is built\", and no longer claims more than that.",
+  "\"Runs by itself\" and \"a person still reads each result\" no longer clash: the AI does the first read and the sort, a person still checks each result.",
+  "The cost answer no longer says \"no monthly fee\" beside support that is agreed for each customer, and says the booklet does not show our price.",
+  "\"You own it\" in the small print is now \"you keep it\", with the licence said plainly, the small AI's own licence as well.",
+  "The learning test that did not get better is now marked red and \"not kept\", and its box no longer has a title that says it learns.",
+  "\"Who uses it today?\" is answered: no customer runs one yet.",
+  "Example jobs are named in step 1, with a link to a complaint sorter we built and measured.",
+  "The link to the chat helper is off this page: by default it sends words to outside services, which this page does not.",
+  "The try-it box moved up, the questions and answers moved before the email, and the closing heading is centred."
  ],
- "notChanged": [
+ "waiting_on_the_owner": [
+  "The legal name of the business and where it is, for the footer.",
+  "Where a customer's build and test are done, who sees their papers then, and whether an online AI does.",
+  "Whether a customer's build is kept private.",
+  "What happens to the price if a build misses its pass mark, when the price is told, and whether support is charged apart.",
+  "How long a build takes, and what the customer must hand over.",
+  "How soon an email is answered."
+ ],
+ "readers": [
   {
-   "gap": "“Don’t trust us. Try it.” was called abrupt",
-   "why": "it is the heading of the part where the visitor tries it; the page keeps it"
+   "who": "owner",
+   "would_email": "Not yet. The page proves its own lab tests, but it never shows one real office job done for a real firm, so I cannot tell if it works on my kind of work.",
+   "findings": [
+    {
+     "severity": "blocker",
+     "where": "\"The proof\" (the three numbers) and \"How it works\" step 1: \"A job your team does again and again. Pick one with clear rules.\"",
+     "problem": "I cannot see my kind of work anywhere. The page never names one example job. The three numbers come from sums and reading tests, but the page only says so behind a click. It never says if a real firm uses one today. So I do not know what to write, or if it works outside a test.",
+     "fix": "In step 1, add one true example job. For example: \"Like checking that the date and the sum on each bill match the paper.\" Use only a job you have built or tested. Under the three numbers, add: \"These tests used sums, logic and facts copied from a page.\" Then add one true line on real use. Either say what job a real firm uses it for, with no name, or say that no customer uses one yet."
+    },
+    {
+     "severity": "blocker",
+     "where": "Footer: \"Built by Kar. MIT licence, holder Simon Gant...\" and the last line: \"One email, to Simon Gant, who runs AI Native Solutions.\"",
+     "problem": "I scrolled down to see who I would be dealing with. There is no company detail, no town and no country. An accountant checks this first. In its place the footer names Kar, Konomi, DSI and a \"GEP-Native Mind\", and does not say who or what they are. It reads like notes for insiders, not a supplier I can look up.",
+     "fix": "Put one true line first in the footer that says who the business is in law, and where. If it is a company, give its real name, number and office address. If it is one person, say \"Simon Gant, trading as AI Native Solutions\" and the town. Add a few true words that say who or what Kar is. Start the two long thank-you lines with the word \"Credits:\". Do not make any of this up."
+    },
+    {
+     "severity": "important",
+     "where": "\"Where does our data go? Nowhere... Nothing is sent to us or to anyone else.\" and step 3: \"We build it and run the test. On work it has never seen.\"",
+     "problem": "My clients' files are private. The page says nothing is sent to you once the AI runs. But to build and test it you must see some of our work. The page does not say whose work, or where the building is done. It also only says what computer I need behind a click.",
+     "fix": "Add one question to \"Questions buyers ask\": \"Do you see our files while you build it?\" Give the true answer in one or two short lines. In step 4, add the line you already have lower down: \"It is small enough to run on a laptop.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"What does it cost? You pay once, for the work.\" with its link \"The booklet\", and \"You get the numbers either way, pass or fail.\"",
+     "problem": "I was burned before, so I look for my risk. The page does not say if I still pay when the AI fails its test. It does not say when I learn the price, or if support costs extra. The booklet link opens a page called \"fall-os\", a name this page never uses. That booklet shows what rented software costs and leaves out your own fee. So my cost question ends nowhere.",
+     "fix": "No price is needed. Add three true short lines under \"What does it cost?\": when the customer is told the price, if they pay when it fails the test, and if support is paid for apart. Change the link words to: \"The booklet shows what six kinds of firm pay to rent software today. It does not show our price.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"Don't trust us. Try it.\" box: \"It still answered 93 that it should not have\", next to the top claim \"With the checker: never.\"",
+     "problem": "The top says the checker never makes an answer up. This box says ours wrongly answered 93 of 203. The page does not say these are two different tools, so the numbers seem to fight. The first question shown also backfires. The normal search shows a line about church reform, so it looks right and ours looks stuck. The questions have spelling slips (\"aa golden age\", \"incorperated\"), and the reason is hidden behind a click.",
+     "fix": "Add one line in the box: \"This is a different tool from the checker at the top. This is its own score.\" Show first a question where the normal search is plainly off, like \"What wars did France fight in the 1600s?\" Move this note next to the questions: \"These come from a public test set. The spelling is theirs.\""
+    },
+    {
+     "severity": "important",
+     "where": "Hero: \"Each result comes with a test you can run again.\" and the links \"proof: The Verifier Set\" and \"proof: The Crystal\"",
+     "problem": "I doubted a number and clicked its proof. The numbers there match, which is good. But I landed on a different web address full of expert words: \"1B model\", \"sealed problems\", \"p = 4.93e-32\", \"grow it on your own graphics chip\". I am not technical. I do not know how I would \"run it again\". The main promise is one I cannot use myself.",
+     "fix": "Add one line under the three numbers: \"Not technical? Open a proof page and press 'Play the record' to watch the test run.\" Add one more: \"Our proof pages live on GitHub, a public site for code.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"What can go wrong? ... So a person still reads each result.\" against \"The dull work, like sorting and checking, runs by itself.\" and \"What does it replace? The hours a person spends reading and sorting.\"",
+     "problem": "One part says the dull work runs by itself and saves the hours spent reading. Another part says a person still reads each result. If someone reads every result, I cannot see what time is saved. The two lines do not agree.",
+     "fix": "Make the two lines agree. Say which results a person must read: all of them, or only the ones marked \"can't tell\". Use the one that is true, in both places."
+    },
+    {
+     "severity": "minor",
+     "where": "Expander heading \"It learns from its own work, but only the work it can prove\", and the row \"A school ... to get better\" with a green tag \"50.7% → 50.7%\"",
+     "problem": "The heading says it learns. I open it, and the real test shows no gain: 50.7% before and 50.7% after, and the learning stopped. The same flat score sits in a green tag beside the words \"to get better\". A heading that says more than the result is how I was burned before.",
+     "fix": "Change the heading to: \"We tested if it can learn from its own work. In the real test it did not get better.\" Make the 50.7% tag red and add the words \"no gain\"."
+    }
+   ]
   },
   {
-   "gap": "The five build cards open with two-word lines such as “It climbs.”",
-   "why": "each card says what the build does in the sentence that follows"
+   "who": "finance",
+   "would_email": "Not yet. The three headline numbers did trace to their proof pages, but every score is a lab test on sums and quiz questions. Nothing shows one real business job done, a customer, or an example of a job like mine.",
+   "findings": [
+    {
+     "severity": "blocker",
+     "where": "Whole page. Sharpest at \"Start with one job\" step 1 (\"You email us one job\") and in \"Questions buyers ask\".",
+     "problem": "Nothing shows this done on a real business job. Every score is a lab test. The only buyer mentioned is a simulated one (\"It is not a customer\"). There is not one example of a job, so I cannot picture mine. I cannot tell if I would be the first customer.",
+     "fix": "Add a question to \"Questions buyers ask\": \"Who has used it?\" Give the true answer in one or two short lines. If no firm has paid yet, say so. Under step 1, add one example you have really built. The long page has one: \"For example: read a customer complaint and pull out the facts.\" Name no client unless it is real and they agree."
+    },
+    {
+     "severity": "important",
+     "where": "\"How it works\" step 3 and the line under it: \"You get the numbers either way, pass or fail.\"",
+     "problem": "The page says a build can fail its test, and it shows its own failed tests. It never says what a fail means for my money. Do I still pay? Do you try again? Next to \"You pay once, for the work\", it reads as: I pay even if it fails.",
+     "fix": "Add one line after \"You get the numbers either way, pass or fail.\" Say what happens when the build misses the pass mark. Say if the customer still pays. Say if you try again. Write only the real terms. Do not make any up."
+    },
+    {
+     "severity": "important",
+     "where": "Hero strip and \"The proof\": \"34 → 139 right answers, out of 144\" and \"We asked 24 questions that have no answer\". Also the \"Try it\" score line: \"It still answered 93 that it should not have.\"",
+     "problem": "The numbers do not say what was tested. I followed the proof link. The problems were sums and figures from short documents, \"made by code\", on one small model. The proof page itself says this \"says nothing about messy documents\". The front page does not say so. Then the Try-it box says ours wrongly answered 93 of 203. Nothing says that is a different test, so the \"22 → 0\" at the top looks shaky.",
+     "fix": "Under the three proof numbers add: \"These are our own lab tests. The problems are sums and short documents written by a program. They are not a customer's work.\" Beside the Try-it score add: \"This is a different test from the one at the top. It uses a different checker, so the score is different.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"Questions buyers ask\" → \"What does it cost?\" and its link \"The booklet\" (prospectus.html). Also \"The money person\": \"You pay once, for the work.\"",
+     "problem": "Two problems. First, \"You pay once\" and \"no monthly fee\" sit beside \"support terms are agreed with each customer\". The booklet itself calls the hardware and \"the care that keeps it right\" \"real costs\". So it is not pay once. Second, the booklet is a dead end on cost. It opens a page titled \"fall-os\", a name the front page never uses. The six sums are in part 14 of 19, with no direct link. They show what renting costs today, on guessed figures, and say the cost of the work \"is left out\". It also says \"1,700+\" projects where the front page says 1,615.",
+     "fix": "Change the answer to: \"You pay once for the build. There is no fee for each seat. Support after that is agreed with you in writing. You also need a computer to run it on.\" Change the booklet line to: \"The booklet shows what six trades pay in rent today. It does not show our fee.\" Make the link jump straight to \"Example sums by trade\". Say in one line what fall-os is, or drop that name from the booklet's title."
+    },
+    {
+     "severity": "important",
+     "where": "\"Questions buyers ask\": \"What does it replace?\" against \"What can go wrong?\". Also \"The dull work, like sorting and checking, runs by itself.\"",
+     "problem": "One answer says it replaces \"the hours a person spends reading and sorting\". Another says \"a person still reads each result\". Both cannot be fully true. If a person reads every result, I cannot see which hours I save. That saving is the whole reason to spend.",
+     "fix": "Make the two lines agree. In \"What does it replace?\" write: \"It cuts the hours a person spends reading and sorting. It does not remove the person. They still check each result.\" Then add one true line on why checking a result is quicker than doing the job by hand."
+    },
+    {
+     "severity": "important",
+     "where": "Card 01 \"Our data can't leave the building\" and \"Where does our data go? Nowhere. ... Nothing is sent to us or to anyone else.\"",
+     "problem": "This covers the finished AI. It does not cover the build. The AI \"learns your rules and your words\" and is tested on our work. So someone must see our files while it is built. The page does not say who, or on whose computer. Also, this firm says it has 1,615 public builds. I cannot tell if my build would be made public too.",
+     "fix": "Add two true lines to \"Where does our data go?\". One says where the build and the test are done, and who sees your files then. One says if a customer's build is kept private. Keep \"Nothing is sent to us\" only if that is also true during the build."
+    },
+    {
+     "severity": "important",
+     "where": "Footer: \"Built by Kar. MIT licence, holder Simon Gant. Supplied by AI Native Solutions\". Also \"Start here\": \"to Simon Gant, who runs AI Native Solutions\".",
+     "problem": "I cannot tell who I would sign with. Three names appear: Kar builds, Simon Gant holds the licence, AI Native Solutions supplies. The front page never says who Kar is. It gives no legal name, no postal address and no country. It says \"we\" but names one person. A finance director checks these before any spend.",
+     "fix": "Add one footer line with the real legal name of the business and a postal address. Add a company number only if one exists. Add: \"Kar is the AI that builds for us.\" The long version already says this. If the firm is one person, say so plainly. The page already says the AI \"keeps working even if we are gone\"."
+    }
+   ]
+  },
+  {
+   "who": "ops",
+   "would_email": "Not yet. The page never shows the AI doing a read-and-sort job like mine, and it says both that the work \"runs by itself\" and that \"a person still reads each result\", so I cannot tell whether any job would really come off my team.",
+   "findings": [
+    {
+     "severity": "blocker",
+     "where": "\"What it means for each person at your table\" (\"The dull work, like sorting and checking, runs by itself\") against \"Questions buyers ask\" (\"What does it replace? The hours a person spends reading and sorting\" and \"So a person still reads each result\")",
+     "problem": "These lines fight each other. One says sorting and checking runs by itself and replaces the hours spent reading. The other says a person still reads each result. As the person who runs the team, this is my whole question: does a job come off the desk, or do my people still read everything plus check an AI? The page does not let me work it out.",
+     "fix": "Make all three lines say the same true thing. For example: \"The AI does the first read and the sort. A person still checks each result. Cases it is not sure of go to a person, marked.\" Then one honest line on the saving: \"What you save is the first read, not the last check.\" Drop \"runs by itself\" unless it is true for the whole job."
+    },
+    {
+     "severity": "blocker",
+     "where": "First screen numbers (\"22 → 0\", \"34 → 139\", \"0 of 26,086\") and \"The proof\" section",
+     "problem": "The numbers do not say what was tested. I followed the proof links. The Verifier Set page says: \"One model, problems made by code. It says nothing about messy documents.\" The 26,086 fakes on The Crystal page are wrong sums. So the headline proof is about sums and short test papers, not the kind of documents my team sorts, and this page does not tell me. The one result that is about reading and sorting (the complaint sorter on the long version: right, or rightly unsure, on 69 of 80, with 3 of its 7 goals failed) is not on this page. It sits behind a small pill, \"Give it a complaint to read\", and a line aimed at \"the tech\". Nowhere does the front page name a single real job.",
+     "fix": "Under the three numbers add: \"These tests used sums and short test papers made by code. They say nothing about messy documents.\" Then add a link to deep.html#door: \"For a reading job, see our complaint sorter. It was right, or rightly said 'I can't tell', on 69 of 80 made-up complaints. Three of its seven goals failed.\" In step 1 of \"How it works\", name jobs in the long version's own words: \"Like sorting claims, pulling figures out of documents, or checking forms.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"How it works\" steps 2 to 4, the line \"You get the numbers either way, pass or fail\", and \"Start here\"",
+     "problem": "I wanted to know how long I would be tied up. The page says nothing about time: not how long a build takes, not how many hours my team must give, not what I must hand over (past cases? our rules? how many?). It also says I get the numbers \"pass or fail\" but not what happens next if it fails the pass mark we agreed. These are the things I must tell my boss before I write.",
+     "fix": "Add two true lines to \"How it works\". One says what you need from the buyer, such as past cases and the written rules. One says how long it takes and how much of the buyer's time. Use real figures only. If it changes by job, say: \"We tell you the time before any work starts.\" After \"pass or fail\", add one true sentence on what happens if it fails."
+    },
+    {
+     "severity": "important",
+     "where": "Card 01 (\"It learns your rules and your words\"), \"Where does our data go? Nowhere.\", and \"We have made 1,615 public builds\" with \"you may use it, change it and share it\"",
+     "problem": "The data answer only covers the AI once it is running. To build and test it you need our documents and rules, and the page does not say where those sit while you build. We hold customers' personal data, so this is the first thing our compliance person will ask. The page also says the firm makes its builds public, and the footer says \"MIT licence, holder Simon Gant\". So I cannot tell if the AI made from our rules and words would be published too.",
+     "fix": "Add two true sentences to \"Where does our data go?\". One says where the buyer's papers sit while you build and test. One says if a customer's build is ever made public. For example, only if true: \"We build and test it on your computers too. Your build is not made public.\""
+    },
+    {
+     "severity": "important",
+     "where": "Footer \"Built by Kar.\", \"Start here\" (\"One email, to Simon Gant, who runs AI Native Solutions\"), and \"A simulated buyer walk ... It is not a customer\"",
+     "problem": "I cannot tell who I would be trusting. \"Kar\" is not explained here; the long version says Kar is an AI. The long version also says Simon built everything alone, with AI, but this page says \"we\" throughout. The only mention of buyers is an AI pretending to be four of them. The page never says if any firm has used this in real work. There is no company name, number or address in the footer, which a UK buyer looks for. On a page that sells honesty, finding these things out on a deeper page feels like they were kept back.",
+     "fix": "In the footer write: \"Built by Kar, the AI that builds for AI Native Solutions.\" Under the email add the true line from the long version: \"Simon built all of this alone, with AI.\" Add one true line saying if a firm has used it in real work yet. If it is a registered company, show its real name and number. Do not make any of this up."
+    },
+    {
+     "severity": "important",
+     "where": "\"What does it cost?\" link to \"The booklet\" (prospectus.html), and footer link \"Talk to Lia, our AI helper\" (talk.html)",
+     "problem": "Both side doors hurt trust. The booklet is headed \"fall-os\", a different product. Its six trades are accounting, law, holiday lets, field trades, factories and cloud AI users, so nothing for me. It says the cost of the work \"is left out\", so the cost question is a dead end. It says \"1,700+ public projects\" where this page says 1,615. It also talks of AI workers trading money and computers passing work as sound, which reads like another business. \"Talk to Lia\" is a chat tool that says \"what you type is sent\" to outside AI firms by default. This page sells \"your data stays with you\", lists chat tools as \"not a fit\", and promises one action only.",
+     "fix": "Take \"Talk to Lia\" off this page's footer. In the cost answer, say what the booklet really is: \"The booklet has example sums for six trades, such as accounting and law firms. It does not price our work.\" Then add, only if true: \"We agree the cost with you before any work starts.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"Don't trust us. Try it.\" — the first question shown (\"Who began a program of church reform in the 1100s\") and the line \"It still answered 93 that it should not have\"",
+     "problem": "The first thing the demo shows looks like a loss for you. Ours says \"I can't tell\". The normal search shows a passage saying the dukes \"began a programme of church reform\", which looks like the right answer. The catch is that the page says the 11th century and the question says the 1100s, and nothing tells me that. The questions also have typos (\"aa golden age\", \"incorperated\", \"LOmbard\"); the reason is given only inside a closed expander. And the top of the page says made-up answers dropped to zero, \"never\", while here 93 of 203 got through, with no word on why the two differ. Reading is my kind of job, so the worse number is the one that applies to me.",
+     "fix": "Under a trick question add a plain why-line. For the first one: \"The page says the 11th century. The question asks about the 1100s. So the answer is not here.\" Move this line up beside the questions: \"These come from a public test set. We kept its spelling.\" Add to the full-test line: \"This is a reading test. It is harder than the sums at the top of the page.\""
+    },
+    {
+     "severity": "minor",
+     "where": "\"The six parts inside\" row 05 \"A school\" (green tag \"50.7% → 50.7%\"), and the crystal face for The Distillation",
+     "problem": "The page promises a failed test \"stays on its page, in red\". But the school row says it studies \"to get better\" and then shows 50.7% → 50.7% in the green pass colour, with no words saying it did not get better. The Distillation card says 2 of its 6 goals failed, yet its crystal face is lit as passed (data-face=\"1\"). The Climb gets a red face for 1 failed goal (data-face=\"3\"). A careful reader will spot that the same kind of result is shown two ways.",
+     "fix": "Make the school tag red and add the words \"did not get better\". Give The Distillation card and its round 2 number the same red face as The Climb (data-face=\"3\")."
+    }
+   ]
+  },
+  {
+   "who": "tech",
+   "would_email": "Not yet. The page says our data goes \"nowhere\" once the AI runs, but it never says where the AI is built and trained, or whether an online AI sees our papers during the build. For a law firm that question comes before any email about a real job.",
+   "findings": [
+    {
+     "severity": "blocker",
+     "where": "Questions buyers ask: \"Where does our data go? Nowhere. The AI runs on your computers, with no link to the internet.\"",
+     "problem": "This only covers the finished AI. The page also says it \"learns your rules and your words\" and that you \"look after it\". It never says where the building and training happen: on our machines or on yours. It never says if an online AI helps to build it. The footer says \"Built by Kar\", and the long version says Kar is an AI. It never says how you mend a machine that has no internet link. A law firm cannot hand over one client paper until it knows this.",
+     "fix": "Add true sentences to this answer, in this shape: \"While we build it, your papers stay on [where].\" \"An online AI [does / does not] see them.\" \"To fix it later, we [how].\" Only the owner knows these facts. Do not guess them."
+    },
+    {
+     "severity": "important",
+     "where": "Footer link \"Talk to Lia, our AI helper\" (opens talk.html)",
+     "problem": "The front page says what I tell the AI stays with me, and that the page loads nothing from anyone else. One click on, your own helper starts on your server. Its small print says my words then go to two outside AI companies. That page also loads its fonts from Google, and uses names the front page never explains (Estate, FallMarket, FallColony). It does say all this honestly. But the default is the \"usual AI project\" that your own table warns me about. It is also a second way in, on a page meant to have one action.",
+     "fix": "Take the Lia link out of the front page footer. Bring it back when Lia starts in the browser by default. If it must stay now, change the words to: \"Talk to Lia. She starts on our server, so your words are sent there.\""
+    },
+    {
+     "severity": "important",
+     "where": "Footer \"Built by Kar. MIT licence, holder Simon Gant. Supplied by AI Native Solutions\" and \"One email, to Simon Gant, who runs AI Native Solutions.\"",
+     "problem": "I cannot tell which legal business I would be dealing with. There is no legal name and no postal address. UK business sites normally show both, and my firm must check a supplier before we share anything. \"We\" sounds like a team. The long version (deep.html) says one person built it all, alone, with an AI called Kar. The front page never says who or what Kar is. The only \"buyers\" the page names are an AI playing four buyers. It never says if a real customer uses this yet.",
+     "fix": "Add one true footer line with the legal name behind the business and a postal address. Add a company number only if one exists. Change \"Built by Kar.\" to the long version's own words: \"Built by Kar, the AI that builds for AI Native Solutions.\" Add one true line saying if any customer runs this today. The owner must supply these facts. Do not make them up."
+    },
+    {
+     "severity": "important",
+     "where": "The three big numbers (first screen and \"The proof\"): \"We asked 24 questions that have no answer. Alone, the AI made one up 22 times. With the checker: never.\"",
+     "problem": "I opened the proof pages and the numbers match. But the Verifier Set page says the test papers were \"made by code\", that it was one run, and that it \"says nothing about messy documents\". Messy documents are all a law firm has. That limit is not beside the numbers. The nearest warning is far down the page, behind a click. Your own word test, lower on the same page, still answered 93 of 203 questions it should not have. So \"never\" reads much bigger than what was tested.",
+     "fix": "Add under the three numbers: \"These tests used short test papers made by a program. They do not show how it does on long, messy papers. Our word test is lower down. It still gets some wrong.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"Each result comes with a test you can run again.\" (first screen, the caption under the numbers, and the side-by-side table)",
+     "problem": "The page never says what \"run again\" means, where it runs, or what I need. On the proof pages it means two different things. One replays your saved run, which re-checks the checker but does not run the AI again. The other runs the AI in my own browser, after a download of about 880 MB from a public library. The proof pages say that download is not checked against a fingerprint. For The Distillation it only re-marks saved records. I need to know which is on offer before I click, and which one a customer would get.",
+     "fix": "Add one line under the caption: \"Run again means one of two things. You run the AI in your own browser. Or you re-check our saved run, step by step. Each proof page says which.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"We wrote down the pass marks before each test.\" and the cards under \"Five things we built\" (The Seed, The Distillation)",
+     "problem": "Two things here do not match your own proof pages. First, The Seed's page says its checks were \"written after the run they rule on\", two days later, and are \"not a bar set before it\". So \"before each test\" is not true for one of your five builds. Second, the page says a failed test stays red. The Climb's face on the crystal is red. The Distillation failed 2 of its 6 goals and did not get better, yet its faces are lit green (data-face=\"1\" on its card and on its round 2 score). One wrong \"each\" makes me doubt the other claims.",
+     "fix": "Change the line to: \"We wrote down the pass marks before these tests.\" On The Seed card add: \"Its checks were written after the run. Its page says so.\" Light The Distillation's faces red, like The Climb's. In the code that is data-face 3, not 1."
+    },
+    {
+     "severity": "important",
+     "where": "\"You own it.\" / \"You keep it.\" and \"The code is yours to keep under the MIT licence... you may use it, change it and share it.\" and footer \"MIT licence, holder Simon Gant\"",
+     "problem": "\"You own it\" and \"licence, holder Simon Gant\" are not the same thing, and a law firm will notice. Two facts are missing. Is the AI built from our rules and words kept private, or published like your 1,615 public builds? And your proof pages say the small AI model \"has its own licence from its publisher\", so not everything is MIT. The front page does not say that.",
+     "fix": "In \"Who looks after it?\" add the proof page's own fact: \"The small AI model has its own licence from its maker.\" Add one true line saying if a customer's build is kept private. Only the owner can say which it is."
+    },
+    {
+     "severity": "minor",
+     "where": "\"Don't trust us. Try it.\" - the first question shown: \"Who began a program of church reform in the 1100s\"",
+     "problem": "The first example looks like yours lost. The normal search shows text saying \"the dukes began a programme of church reform\". That reads like the right answer, and yours says \"I can't tell\". The catch is that the text says the 11th century, which is the 1000s, not the 1100s. The page never points that out. The question buttons also have spelling slips (\"aa golden age\", \"incorperated\"), and the reason is hidden behind a click. And I can only pick from twelve saved questions, so it is less \"try it\" than \"watch it\".",
+     "fix": "Under each red \"It answers anyway\" card add: \"Read it closely. It is about the same thing, but it does not answer the question.\" Above the questions add: \"These come from a public test set. We kept its spelling.\""
+    }
+   ]
+  },
+  {
+   "who": "claims-audit",
+   "would_email": "Not yet. A careful buyer's adviser would not pass it as it stands: the page says customer data goes \"Nowhere\" and nothing is sent \"to anyone else\", while the firm's own linked chat helper sends words to two outside AI firms by default, and the page never says where a customer's files sit while the AI is built and tested.",
+   "findings": [
+    {
+     "severity": "blocker",
+     "where": "Expander \"Questions buyers ask\": \"Where does our data go? Nowhere. The AI runs on your computers, with no link to the internet. Nothing is sent to us or to anyone else.\" Also the table row \"Where it runs: On their servers. / On your own computers.\" and the footer link \"Talk to Lia, our AI helper\".",
+     "problem": "Said as a flat fact for every customer. Three things outrun it. (1) The firm's own AI helper does the opposite by default: talk.html line 141 \"On our server (the default)\" and line 175 \"it uses our accounts with Groq and Anthropic... What you type is sent to them.\" The front page links to it as \"our AI helper\" with no warning, on the same page that says the usual project runs \"On their servers\". (2) Offer 02 (a check) cannot happen unless the customer sends the seller's claim or the report to the firm. (3) The page never says where a customer's rules, words and test cases sit while the AI is built and tested. The one build with a record was \"trained and run on this laptop's CPU\" (deep.html, claim S7), which is the builder's machine. So \"Nowhere\" is backed for the finished AI only. Nothing on record covers the build stage.",
+     "fix": "In site/front.html change the answer to: \"Once it is built, nowhere. The AI runs on your computers and needs no link to the internet. It sends nothing to us or to anyone else.\" Then add one true sentence about the build stage. Only the owner knows it, so do not guess. If no rule is fixed yet, the honest line is: \"Before we start, we agree with you where your files are kept while we build.\" Change the table line to: \"The AI we build for you runs on your own computers.\" Change the footer link to: \"Talk to Lia, our AI helper (this chat runs on our server unless you switch it)\"."
+    },
+    {
+     "severity": "important",
+     "where": "First screen: \"34 → 139 — right answers, out of 144\". Proof card: \"Right answers, out of 144. Alone it got 34 right. With the checker it got 139.\"",
+     "problem": "The record does not call these right answers. vendor/house-standard/data/flagships.json, builds[the-verifier-set].headline.label, says \"sealed problems that came out as they should: unchecked, then checked\". I re-counted the sealed run (the-verifier-set/data/runs/sealed.json, using that repo's own src/counts.mjs). Of the 139, only 115 are answers. The other 24 are correct refusals, and they are the same 24 no-answer questions already shown in the first figure (22 → 0), so the two figures count them twice. And 11 of the 115 answers are not true in the world: the test page was written with a wrong figure on purpose, the answer copied it, and it was marked \"grounded\" (the-verifier-set/CLAIMS.md, claim S8). The Verifier Set's own page says \"came out as they should\" and never \"right answers\".",
+     "fix": "In scripts/build-front.mjs (lines 195 and 200) change the short label to \"handled right, out of 144\". Change the card to: \"Handled right, out of 144. Alone it got 34. With the checker it got 139. For 24 of those, the right thing was to say “I can’t tell”.\" The 24 is already in the record (unanswerable.of). Update the two pinned strings in site/front.test.mjs lines 95 and 99. Optional, once the count of 11 is added to the record: \"In 11, the page it read was wrong, so the copied answer was wrong too. It was marked as copied.\""
+    },
+    {
+     "severity": "important",
+     "where": "First screen (and the meta description and og:description): \"When it does not know, it says “I can’t tell”.\" Table: \"When it is not sure: It answers anyway. / It says “I can’t tell”.\" Expander: \"What it cannot check, it will not answer.\"",
+     "problem": "Said as always true, and the page's own question box record says it is not. vendor/docdecdemo/demo-data.json, measured.docdec.unanswerable = total 203, abstained 110, answered 93 (hallucinationRate 0.458). So in that test ours answered 46% of the questions it should have refused. The page admits this lower down (\"It still answered 93 that it should not have\"), which makes the flat promise at the top clash with its own small print. The long version holds a second miss: deep.html claim S4, held back on 18 of 21, the bar was 19, \"FAILED, kept\". Only the Verifier Set shows 24 of 24. In the same table, four \"usual\" lines are stated as fact about other firms with nothing on the site behind them: \"On their servers.\", \"It answers anyway.\", \"You watch a demo.\", \"You rent it each month.\" The other two rows are hedged (\"Often\", \"may\").",
+     "fix": "First screen and both meta lines: \"It is built to say “I can’t tell” when it does not know. We count how often it does.\" Table, With us: \"It can say “I can’t tell”. We count how often.\" Expander: \"What it cannot check, it is built not to answer.\" Usual column: \"Often on their servers.\" / \"It often answers anyway.\" / \"Often you only watch a demo.\" / \"Often you rent it each month.\""
+    },
+    {
+     "severity": "important",
+     "where": "First-screen caption: \"Before and after we added a checker. Each one has a test you can run again.\" Proof heading: \"Same AI. Same size. We only added a checker.\" Third figure: \"0 of 26,086 — fakes got past the checker\".",
+     "problem": "(a) \"Before and after\" is true of two figures, not the third. flagships.json, builds[the-crystal].extra[forged], holds one value (\"0\" of 26086, \"forged replies that got past the check\") and no before. It is an attack test on one check, and that check only marks sums (the-crystal/CLAIMS.md, claim K3: forged replies to single-step sums, made by the test's own code). It also comes from a different test (The Crystal) than the first two figures (The Verifier Set). (b) \"Same AI. Same size.\" holds: both sides use the same small model. \"We only added a checker\" does not. Per the-verifier-set/CLAIMS.md (\"What is run\") and data/runs/sealed.json, the checked side also breaks each job into small steps, asks the AI 584 times against 144, starts from 419 steps proved in an earlier test (lattice.seeds), and for yes-or-no questions a small solver decides, not the AI. The page's own \"six parts inside\" list names a checker, a wall and a memory as three separate parts.",
+     "fix": "Caption (site/front.html): \"The first two show the AI alone, then with the checks. The third shows fake answers to sums, thrown at one check. Each has a test you can run again.\" Third label: \"fake answers to sums got past the checker\". Third card: \"We threw 26,086 fake answers to sums at the checker. It caught them all.\" Heading: \"Same AI. Same size. Now code checks each step.\" Add one line under it: \"The checked way breaks each job into small steps. It asks the AI more often, and code checks every reply.\""
+    },
+    {
+     "severity": "important",
+     "where": "Try-it box: \"The full test: 203 questions the pages cannot answer. A normal search answered all 203. Ours said “I can’t tell” to 110. It still answered 93 that it should not have.\" And above it: \"A normal search always gives an answer, even when it has none.\"",
+     "problem": "It is called the full test but it is under half of it. demo-data.json, measured.counts.eval = 420: 203 questions with no answer and 217 with one. The page leaves out the 217, and that is the half where ours did worse: measured.docdec.answerable = right 108, wrong 25, abstained 84; measured.vectorRag.answerable = right 145, wrong 72. The record's own note says ours \"trades recall for grounding\". Also, the \"normal search\" is one set-up the firm built that cannot hold back (measured.vectorRag.method: \"nomic-embed cosine top-1, no abstain\"). So \"always gives an answer\" is true of that set-up, not of search in general.",
+     "fix": "In scripts/build-front.mjs line 230 add after the current line: \"The test also had 217 questions the pages can answer. Ours got 108 right and 25 wrong, and held back on 84. The normal search got 145 right and 72 wrong.\" Change the line above the box to: \"The plain search we tested always gives an answer, even when it has none.\" Update the pinned sentence in site/front.test.mjs line 81."
+    },
+    {
+     "severity": "important",
+     "where": "Offer cards \"02 — A CHECK\" and \"03 — AI HELPERS\" (\"Each step is checked before the next one runs.\"), the fit list line \"An AI claim you want checked before you sign\", and the section name \"The proof\".",
+     "problem": "The proof backs none of what offer 02 sells and only part of offer 03. All three proof figures are the firm's own tests of its own small AI, on problems written by code (the-verifier-set/CLAIMS.md: \"The documents are short agreements made by code\"; demo-data.json: \"not a client result\"). The page never says so. For offer 02 there is no example, on index.html or deep.html, of a check done on someone else's AI or on an AI-written report. Every pass or fail shown is on the firm's own builds. For offer 03, \"Each step is checked\" outruns the page's own stated limit (\"It works where a computer can check the answer: sums, logic, and facts copied from a page\" and \"It cannot catch a judgement call\"). The step-check records are on sums (flagships.json, the-climb and the-crystal headline labels). deep.html #stat-keys also says 8 of the 24 helper parts were \"marked not built yet\".",
+     "fix": "Under the three proof numbers add: \"These are our own tests, on problems made by code. They are not a customer’s job.\" On card 02 add: \"We do this to our own work first. So far this site shows only those checks.\" Link those words to deep.html#receipts. On card 03 change the sentence to: \"Each step that code can check is checked before the next one runs. The rest waits for a person.\""
+    },
+    {
+     "severity": "important",
+     "where": "Expander \"Questions buyers ask\": \"What does it cost? You pay once, for the work. There is no monthly fee and no fee for each seat. The booklet shows worked sums for six trades.\" Expander \"each person at your table\": \"You stop paying for each seat, each month.\" and \"The dull work, like sorting and checking, runs by itself.\"",
+     "problem": "Three clashes. (1) \"You pay once... no monthly fee\" sits two lines under \"AI Native Solutions looks after it. The support terms are agreed with each customer\". The page does not say that looking after it is inside the one payment, so \"pay once\" is not shown true for every customer. (2) The booklet does not show what it costs. prospectus.html, part 14: \"The one-off cost of fitting and testing is left out\", and the sums are \"built on stated guesses... not market research and not checked results\". (3) \"runs by itself\" and \"It replaces the hours a person spends reading and sorting\" clash with \"So a person still reads each result\" in the same expander. \"You stop paying for each seat\" is a guess about the customer's other software, not a record.",
+     "fix": "Cost answer: \"You pay once for the build. There is no fee for each seat and no monthly fee to use it. Support terms are agreed with you. The booklet shows example sums of rented-software fees for six trades. They are guesses, and they leave out our one-off cost.\" Money person: \"You do not pay us for each seat, each month. You pay once for the build.\" Day person: \"The AI does the first sort and check. A person still reads each result.\""
+    },
+    {
+     "severity": "important",
+     "where": "Headline \"AI you own.\"; \"The boss. You own it.\"; \"Small enough to run on a laptop. You own it.\"; set against the footer \"MIT licence, holder Simon Gant.\"",
+     "problem": "The page's own small print says the customer gets a licence, not ownership. Footer: \"MIT licence, holder Simon Gant.\" Expander: \"The code is yours to keep under the MIT licence.\" So Simon Gant holds the copyright, and the customer holds a right to use, change and share. The small AI model inside is a stock open model from another maker (deep.html, the note beside \"Load the model\"; the-verifier-set CLAIMS.md, \"What is run\"). That model carries its own maker's licence, not MIT, and the page does not mention it. \"You keep it\" is backed. \"You own it\" is not. An adviser checking who owns the work will hit this in one read.",
+     "fix": "Keep \"You keep it\" where it is. In the two expander lines change \"You own it.\" to \"You keep it for good.\" In the \"Who looks after it?\" answer add: \"Simon Gant holds the copyright. The small AI model inside is an open one, under its own maker’s licence.\" If the headline stays \"AI you own.\", also add: \"Own means you keep your copy and pay no rent.\" Do not name the model on the page."
+    }
+   ]
+  },
+  {
+   "who": "funnel-critic",
+   "would_email": "Not yet. The page proves the checker on test questions, but it never names one real job, so I cannot tell if my job is the kind they take.",
+   "findings": [
+    {
+     "severity": "important",
+     "where": "\"How it works\", step 1: \"A job your team does again and again. Pick one with clear rules.\" The same words are in \"A good fit\".",
+     "problem": "The page asks for \"one job\" five times but never names a single job. Every number on show is about test questions (and the try-it box is about Norman history). An owner cannot picture their own work, so \"which job?\" stops the email. The long version (deep.html, the complaint part) already holds real example jobs and one measured job. The front page only hints at it with the link \"Give it a complaint to read\".",
+     "fix": "Under the four steps, put this in place of the single line \"You get the numbers either way, pass or fail.\": \"Jobs like these: sorting claims, pulling figures out of documents, routing messages, checking forms. One we measured: sorting 80 made-up UK consumer complaints. It was right, or rightly said “I can’t tell”, on 69. Three of its seven goals failed, and they are kept. See that test →\" (link to deep.html#door). Then keep: \"You get the numbers either way, pass or fail.\" Every word and number here is already on the long version. Check them against that page on the day. Do not add any other example."
+    },
+    {
+     "severity": "important",
+     "where": "\"Don’t trust us. Try it.\" The first question shown (\"Who began a program of church reform in the 1100s\") and the line \"It still answered 93 that it should not have.\"",
+     "problem": "Three things here hurt trust. (1) The first example reads as if ours failed. The normal search shows a passage about dukes who began \"a programme of church reform\", so it looks right, and ours says \"I can’t tell\". The catch (the passage is about a different century) is never said. (2) The first screen says made-up answers went to 0. This box says ours still answered 93 it should not have. No line says these are two different tests, so a careful reader thinks one number is wrong. (3) The question buttons have odd spelling (\"aa golden age\", \"incorperated\", \"LOmbard\"). It looks careless, and the reason is hidden behind a click. Below the box, three links use names nobody knows yet (\"the door\", \"file squeezer\").",
+     "fix": "New line under the heading: \"Pick a question. Some are trick questions: the pages do not hold the answer. A normal search answers anyway. Ours can say “I can’t tell.”\" Above the question buttons add: \"These twelve come from a public test set. We kept its spelling.\" In the red \"A normal search\" card, change \"It answers anyway. The pages do not say this.\" to \"It answers anyway. Read it closely. This does not answer the question.\" Start the score line with: \"This is a different test from the three numbers at the top.\" Then keep the 203, 110 and 93 as they are. Swap the three links for one: \"Three more things to try, in the long version →\" (deep.html)."
+    },
+    {
+     "severity": "important",
+     "where": "First screen figures (\"22 → 0 … 34 → 139 … 0 of 26,086 fakes got past the checker\" and the caption under them), and the next heading: \"Same AI. Same size. We only added a checker.\"",
+     "problem": "The arrows only make sense once you know they mean before and after a checker. That key is the smallest, faintest line on the screen (12px grey code type), and it comes after the numbers. \"Checker\" is never explained where a reader can see it; the plain meaning is inside a closed box. Then the second screen repeats the same three numbers under a heading about method. \"Same size\" means nothing to an owner. The one line that says why it matters (\"A wrong answer that sounds right is what costs you money\") is tucked below the numbers.",
+     "fix": "First screen: put the key above the three figures, in the normal reading type and the lighter grey of the sub-line: \"Before and after we added a checker:\". Under the figures keep one short line: \"Each number has a test you can run again.\" Change the third label to \"fake answers got past the checker\". Second screen: new heading \"Wrong answers that sound right cost you money. So we count them.\" New paragraph under the numbers: \"A checker tests each answer against the maths, or the page it came from. If an answer cannot be checked, you do not get it. Same AI, before and after. We only added the checker. We wrote down the pass marks before each test. A test that failed stays on its page, in red. See the ones that failed →\". The checker sentence is already on the page, inside a closed box."
+    },
+    {
+     "severity": "important",
+     "where": "The first button \"Email simon@ai-nativesolutions.com\"; step 1 \"You email us one job.\"; \"Not sure which one you are? Ask us.\"; and the closing paragraph \"Tell us one job your team does again and again.\"",
+     "problem": "The first button gives no hint of what to write or what comes back. Twice the page tells the reader to write (\"You email us one job\", \"Ask us\") but those words are not a link. Under \"Is it for you?\" the only link sends the reader away to the long version. The close asks only for \"one job\", so a reader who wants an AI claim checked (card 02) is not asked at all.",
+     "fix": "Under the two first-screen buttons add one small line: \"A short note is enough. Tell us one job. You get a straight answer.\" (These words are already in the close, so no new promise.) Trim the gaps above the buttons and above the figures by about 30px in total, so the figures stay on the first screen of a small laptop. Make \"You email us one job.\" a link to the email. Change the fit line to: \"Not sure which one you are? Email simon@ai-nativesolutions.com and ask. If we can’t tell, we will say so.\" with the address as the link. Change the closing paragraph to: \"A short note is enough. Tell us one job your team does again and again, or one AI claim you want checked. Say what goes wrong today. You get a straight answer: can a small AI do it, and how we would test it.\""
+    },
+    {
+     "severity": "important",
+     "where": "\"Go deeper — More results. All with their proof.\" and its five closed boxes, mainly \"Questions buyers ask\" and \"It learns from its own work, but only the work it can prove\".",
+     "problem": "The heading says \"more results\", but three of the five boxes are not results. The answers a buyer needs before writing (where the data goes, who looks after it, what can go wrong, how you pay) are in the last box, under the wrong label. The box titles are in small grey code type and look switched off. And the first title says \"It learns from its own work\", while its own number inside is 50.7% → 50.7% and \"the learning stopped\". A title that says more than its result is the one slip a careful buyer will not forgive.",
+     "fix": "Change the small label to \"Before you email\" and the heading to \"Your questions. Straight answers.\" Put the boxes in this order: 1 \"Questions buyers ask\". 2 \"What it means for each person at your table\". 3 \"Five things we built, each with its score\". 4 \"The six parts inside, and why a person is always the last one\". 5 the learning box, with a new title: \"Can it learn from its own work? In round 2, it did not get better\". Set all five titles in the normal reading type at 16px, in the bright text colour, so they look like things to open."
+    },
+    {
+     "severity": "important",
+     "where": "The order of sections after the \"usual AI project\" table: How it works → Is it for you? → Don’t trust us. Try it. → Go deeper → the email band.",
+     "problem": "A reader who finishes \"Is it for you?\" is ready to write. The page then puts the try-it box and five closed boxes in the way: about three full screens before the email. The try-it box also sits far from the line that sets it up, the table row \"You get a test you can run again.\"",
+     "fix": "Move the whole \"Don’t trust us. Try it.\" block up, to sit straight after the \"usual AI project\" table. The page then ends in one run: How it works, Is it for you?, your questions, the email. Swap the darker background between \"How it works\" and \"Is it for you?\" so the bands still take turns. Put the top-bar links in page order: The proof, What we do, How it works. No words change and nothing is cut."
+    },
+    {
+     "severity": "important",
+     "where": "The style rules: the closing heading \"Tell us the one job.\"; the caption under the first-screen figures; \"No form. No sales call…\"; the small text under the big numbers, in the three cards and in the four steps; the question buttons.",
+     "problem": "Four things look unfinished. (1) On a desktop the closing heading sits about 150px left of centre, while the label, the paragraph and the email around it are centred. I measured it at 1280px wide. It is the most important block on the page and it looks broken. (2) Whole sentences that sell are set in small grey code type (12 to 13px). Code type for sentences makes the page read like a developer tool, not a firm an owner would hire. (3) The text that explains each number, card and step is 14 to 14.5px, while other paragraphs are 18px. There are twelve different sizes between 10.5px and 16px, so the page feels uneven and the key explaining text is the hardest to read. (4) The question buttons ask for a font name, --body, that does not exist, so that rule is ignored.",
+     "fix": "Centre the closing heading: add .close .claim{margin-left:auto;margin-right:auto}. Keep the code type for numbers and the tiny capital labels only. Set every full sentence in the normal type at 16px in the lighter grey: the figures caption, \"No form. No sales call…\", and the box titles. Raise the text under the big numbers, in the cards and in the steps to 16px, and let the text under each big number run to 34 characters wide, not 28. In the question-button rule change var(--body) to var(--sans) at 15px."
+    },
+    {
+     "severity": "minor",
+     "where": "Card 03: the quote “It sounds sure, even when it is wrong.” above \"We build AI helpers that do the work in steps.\"",
+     "problem": "The quote is a worry about wrong answers. The offer under it is AI helpers that do work step by step. They do not match. The owner who wants AI to do real work without being watched does not see themself in the quote. The owner who worries about wrong answers gets an offer they did not ask for.",
+     "fix": "Change the quote to: “We can’t watch every step it takes.” Keep the rest of the card as it is. It then leads straight into \"Each step is checked before the next one runs.\""
+    }
+   ]
   }
  ]
 }

@@ -78,7 +78,9 @@ test('a twelve-year-old can read it: the reading-age check, on the page and on w
 
 test('the question box asks only what was measured, and the page states its full test, misses and all', () => {
   const d = json('vendor/docdecdemo/demo-data.json'), dd = d.measured.docdec.unanswerable, rag = d.measured.vectorRag.unanswerable;
-  assert.ok(words(built).includes(`The full test: ${dd.total} questions the pages cannot answer. A normal search answered all ${rag.answered}. Ours said “I can’t tell” to ${dd.abstained}. It still answered ${dd.answered} that it should not have.`));
+  const da = d.measured.docdec.answerable, ra = d.measured.vectorRag.answerable;
+  assert.ok(words(built).includes(`The whole test: ${dd.total} questions the pages cannot answer, and ${da.total} they can. On the ${dd.total}, the plain search answered all ${rag.answered}. Ours said “I can’t tell” to ${dd.abstained}. It still answered ${dd.answered} that it should not have. On the ${da.total}, ours got ${da.right} right and ${da.wrong} wrong, and held back on ${da.abstained}. The plain search got ${ra.right} right and ${ra.wrong} wrong.`), 'both halves of the test are stated, the half ours does worse on as well');
+  assert.equal(da.right + da.wrong + da.abstained, da.total); assert.equal(ra.right + ra.wrong + ra.abstained, ra.total); assert.equal(da.total, ra.total);
   assert.equal(dd.abstained + dd.answered, dd.total); assert.equal(rag.answered, rag.total);
   assert.ok(words(built).includes(`It knows ${d.counts.paragraphs} short pieces of text`));
   assert.equal(d.demoQuestions.length, 12); assert.equal(d.demoQuestions.filter((q) => q.label === 'dd-missed' || q.label === 'dd-hallucinated').length, 4, 'the page says ours is wrong in four of the twelve');
@@ -92,12 +94,12 @@ test('every number on the page is the one its record gives', () => {
   const x = (b, key) => b.extra.find((e) => e.key === key);
   for (const said of [
     `${x(V, 'unanswerable').value} → ${x(V, 'unanswerable').after} Made-up answers. We asked ${x(V, 'unanswerable').of} questions that have no answer.`,
-    `${V.headline.was} → ${V.headline.now} Right answers, out of ${V.headline.of}.`,
-    `${x(C, 'forged').value} /${x(C, 'forged').of.toLocaleString('en-GB')} Fakes that got through.`,
+    `${V.headline.was} → ${V.headline.now} Handled right, out of ${V.headline.of}. Alone it got ${V.headline.was}. With the checker it got ${V.headline.now}. For ${x(V, 'unanswerable').of} of them, the right thing was to say “I can’t tell”.`,
+    `${x(C, 'forged').value} /${x(C, 'forged').of.toLocaleString('en-GB')} Fakes that got through. We threw ${x(C, 'forged').of.toLocaleString('en-GB')} fake answers to sums at the checker.`,
     // the same three, in short, on the first screen
     `${x(V, 'unanswerable').value} → ${x(V, 'unanswerable').after} made-up answers, out of ${x(V, 'unanswerable').of}`,
-    `${V.headline.was} → ${V.headline.now} right answers, out of ${V.headline.of}`,
-    `${x(C, 'forged').value} of ${x(C, 'forged').of.toLocaleString('en-GB')} fakes got past the checker`,
+    `${V.headline.was} → ${V.headline.now} handled right, out of ${V.headline.of}`,
+    `${x(C, 'forged').value} of ${x(C, 'forged').of.toLocaleString('en-GB')} fake answers got past the checker`,
     `${K.headline.was} → ${K.headline.now} right, on ${K.headline.of} problems.`,
     `${C.headline.was} → ${C.headline.now} right, on ${C.headline.of} problems.`,
     `${V.headline.was} → ${V.headline.now} right, of ${V.headline.of} problems.`,
