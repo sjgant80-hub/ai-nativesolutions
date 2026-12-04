@@ -194,6 +194,11 @@ const unans = extra(V, 'unanswerable'), forged = extra(C, 'forged'), sealed = ex
 const receipts = stat(arrow(unans.value, unans.after), '<b>Made-up answers.</b> We asked ' + unans.of + ' questions that have no answer. Alone, the AI made one up ' + esc(unans.value) + ' times. With the checker: ' + (unans.after === '0' ? 'never' : esc(unans.after) + ' times') + '.', V.live, 'proof: The Verifier Set', 1, 'Made-up answers: ' + unans.value + ' alone, ' + unans.after + ' with the checker')
   + stat(arrow(V.headline.was, V.headline.now), '<b>Right answers, out of ' + V.headline.of + '.</b> Alone it got ' + esc(V.headline.was) + ' right. With the checker it got ' + esc(V.headline.now) + '.', V.live, 'proof: The Verifier Set', 1, 'Right answers: ' + V.headline.was + ' alone, ' + V.headline.now + ' with the checker, of ' + V.headline.of)
   + stat('<span class="' + (forged.value === '0' ? 'now' : 'bad') + '">' + esc(forged.value) + '</span>' + small(num(forged.of)), '<b>Fakes that got through.</b> We threw ' + num(forged.of) + ' fake answers at the checker. ' + (forged.value === '0' ? 'It caught them all.' : esc(forged.value) + ' got through.'), C.live, 'proof: The Crystal', forged.value === '0' ? 1 : 3, 'Fakes that got through: ' + forged.value + ' of ' + num(forged.of));
+// the same three results, in short, for the first screen: each one a link down to its full card and its proof
+const fig = (n, lab) => '\n      <a class="fig" href="#proof"><b>' + n + '</b><span>' + lab + '</span></a>';
+const strip = fig(esc(unans.value) + ' → ' + esc(unans.after), 'made-up answers, out of ' + unans.of)
+  + fig(esc(V.headline.was) + ' → ' + esc(V.headline.now), 'right answers, out of ' + V.headline.of)
+  + fig(esc(forged.value) + ' of ' + num(forged.of), 'fakes got past the checker');
 const SEALING = '<span class="tag gd">sealing now</span>';
 const dev = FL.dev && FL.dev.cold ? FL.dev.cold : null;
 const loop = (L.headline
@@ -233,7 +238,7 @@ const learnLine = L.headline
   : 'The learning test is still running. Its score goes on this page when it is done, pass or fail.';
 const FRONT = {
   'HOUSE-STYLE': '<style>\n' + houseCss + '\n</style>',
-  RECEIPTS: receipts + '\n    ', LOOP: loop + '\n    ', BUILDS: builds + '\n    ', 'SCHOOL-ROW': schoolRow,
+  'HERO-STRIP': strip + '\n    ', RECEIPTS: receipts + '\n    ', LOOP: loop + '\n    ', BUILDS: builds + '\n    ', 'SCHOOL-ROW': schoolRow,
   REUSE: reuse + '% of its reading kept, in a speed test', FAILS: fails, 'READ-ON': Number(day[3]) + ' ' + MONTHS[Number(day[2]) - 1] + ' ' + day[1],
   'DOC-N': String(DOCDEC.counts.paragraphs), 'LEARN-LINE': learnLine, 'ASK-SCORE': askScore, 'N-BUILDS': num(counted.builds), 'KONOMI-CREDIT': esc(F.credits.konomi) + '.',
   'CREDIT-DSI': dsiCredit,

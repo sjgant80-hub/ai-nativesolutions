@@ -14,7 +14,9 @@ const net = startLedger();
 // when it failed. The page says which, in its own markup; this only reads it.
 const faces = [...document.querySelectorAll('[data-face]')].slice(0, CRYSTAL.FACES).map((el) => ({ el, state: Number(el.dataset.face) || 0, say: el.dataset.say || '' }));
 const rest = $('facet').textContent;
-const crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
+// on a wide screen the crystal sits low on the right, clear of the headline; on a narrow one it sits above the words
+const centre = (w, h) => (w > 820 ? [1.52 * Math.min(2.2, w / h), -0.6, -1.9] : [0, 0.55, 0]);
+const crystal = CRYSTAL.mount($('crystal'), { energy: 0.9, centre });
 if (crystal) {
   crystal.setFaces(Array.from({ length: CRYSTAL.FACES }, (_, i) => (faces[i] ? faces[i].state : 0)));
   crystal.onHover((i) => { const f = faces[i]; $('facet').innerHTML = f ? '<b>' + safe(f.say) + '</b>' + (f.state === 2 ? ' · still being tested' : f.state === 3 ? ' · a goal failed, and is kept' : '') : safe(rest); });

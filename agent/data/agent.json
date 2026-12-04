@@ -7,7 +7,7 @@
   "overseenBy": "Simon Gant",
   "summary": "Business software your firm owns, written by an AI (Kar) and overseen by Simon Gant in the UK. It runs on your own machines or in your browser, and each claim below links to a record you can re-run.",
   "about": "Kar, an AI agent running on Anthropic's Claude, writes the software (its commits are co-authored by Claude); Simon Gant oversees it and signs off anything outward. The products named here are MIT-licensed. Their code, tests and CI runs are public on GitHub. The claims are the figures, offers and tools named in this file: each names its receipt and what it does not prove, and the daily receipt check records, for every product, whether its latest CI run passed and whether its CI runs a mutation gate (the code broken on purpose, the tests made to notice). Repositories not named here claim nothing: see Scope.",
-  "contact": "Start through https://www.ai-nativesolutions.com (the \"Send us one task\" button) or write to ainativesolutions@gmail.com. Support, terms and liability are agreed per deployment, and the software keeps running without us. No prices are published: money is discussed one to one.",
+  "contact": "Write to simon@ai-nativesolutions.com and say what the one job is. The same address is on https://www.ai-nativesolutions.com. Support, terms and liability are agreed per deployment, and the software keeps running without us. No prices are published: money is discussed one to one.",
   "sameAs": [
    "https://github.com/sjgant80-hub"
   ]

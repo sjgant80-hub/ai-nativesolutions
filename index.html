@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Native Solutions — AI you own</title>
-<meta name="description" content="Small AI that runs on your own computers. It says “I don’t know” when it doesn’t know, and it shows its work so you can check it. Try it on this page: nothing you type leaves your computer.">
+<title>AI Native Solutions — AI you own. Answers you can check.</title>
+<meta name="description" content="We build small AI that runs on your own computers and does one job well. It says “I can’t tell” when it does not know, and each result comes with a test you can run again. Email simon@ai-nativesolutions.com.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#02070c">
-<meta property="og:title" content="AI Native Solutions — AI you own">
-<meta property="og:description" content="Small AI that runs on your own computers, tells the truth, and shows its work. Try it on the page.">
+<meta property="og:title" content="AI Native Solutions — AI you own. Answers you can check.">
+<meta property="og:description" content="Small AI that runs on your own computers, says “I can’t tell” when it does not know, and comes with a test you can run again.">
 <meta property="og:image" content="https://www.ai-nativesolutions.com/media/og-card.jpg">
 <link rel="canonical" href="https://www.ai-nativesolutions.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2302070c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%235ef2e4'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%235ef2e4' stroke-opacity='.35'/%3E%3C/svg%3E">
@@ -173,8 +173,54 @@ footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
 </style><!--/HOUSE-STYLE-->
 <style>
-/* this page's own few parts: the counter in the corner, the steps, and the question box */
-#net-chip{position:absolute;top:14px;right:14px;z-index:20;font:500 11.5px/1 var(--mono);color:var(--soft);background:rgba(4,11,19,.82);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:36px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;backdrop-filter:blur(8px)}
+/* this page's own parts: the bar at the top, the email, the side-by-side table, the counter, and the question box */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:11px var(--gutr) 11px var(--gut);background:rgba(2,7,12,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line2)}
+.topbar .mark{font:600 14px/1 var(--sans);letter-spacing:.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar nav{display:flex;gap:22px}
+.topbar nav a{font:500 13.5px/1 var(--sans);color:var(--soft);text-decoration:none;padding:8px 0}
+.topbar nav a:hover{color:var(--ink)}
+.topbar .mail{font:500 13px/1 var(--mono);color:var(--cyan);text-decoration:none;white-space:nowrap;padding:9px 14px;border:1px solid var(--cyan-dim);border-radius:999px}
+.topbar .mail:hover{border-color:var(--cyan);background:rgba(73,232,200,.08)}
+@media (max-width:820px){.topbar nav{display:none}}
+@media (max-width:480px){.topbar .mark{display:none}.topbar{justify-content:center}.topbar .mail{font-size:12px}}
+[id]{scroll-margin-top:70px}
+.hero .wrap{padding-top:84px}
+.hero h1{max-width:none;font-size:clamp(40px,7.4vw,92px)}
+.hero h1 span{display:block}
+@media (max-width:820px){.hero .wrap{padding-top:118px}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.5) 0%,rgba(2,7,12,.86) 38%,rgba(2,7,12,.92) 100%)}}
+@media (max-width:480px){.hero .eyebrow{font-size:11px;letter-spacing:.14em}.figs{gap:16px 28px}}
+.figs{display:flex;flex-wrap:wrap;gap:18px 44px;margin:38px 0 0;padding:22px 0 0;border-top:1px solid var(--line);max-width:780px}
+.fig{display:flex;flex-direction:column;gap:8px;text-decoration:none}
+.fig b{font:700 clamp(22px,2.7vw,31px)/1 var(--mono);letter-spacing:-.02em;color:var(--cyan);white-space:nowrap}
+.fig span{font:500 13px/1.4 var(--sans);color:var(--soft)}
+.fig:hover span{color:var(--ink)}
+.figcap{font:500 12px/1.5 var(--mono);color:var(--muted);margin:14px 0 34px}
+.note{font-size:15px;line-height:1.6;color:var(--soft);max-width:560px;margin:18px 0 0}
+.act p.keep{flex:none;font-size:13.5px;color:var(--ink);border-top:1px solid var(--line2);padding-top:14px;margin-top:18px}
+.act p.keep b{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-right:6px}
+.act a.go{text-decoration:none}.act a.go:hover{text-decoration:underline}
+.fit .card ul{margin:0;padding:0;list-style:none}
+.fit .card li{position:relative;padding:9px 0 9px 22px;border-top:1px solid var(--line2);color:var(--soft);font-size:15.5px;line-height:1.5}
+.fit .card li:first-child{border-top:0}
+.fit .card li::before{content:'';position:absolute;left:2px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--cyan)}
+.fit .card.no li::before{background:none;border:1px solid var(--muted)}
+.fit{margin-top:40px}.fit .card{padding:22px 24px}.fit .card.yes h4{color:var(--cyan)}
+.bigmail{display:inline-block;font-family:var(--display);font-weight:500;font-size:clamp(21px,4.6vw,50px);line-height:1.15;letter-spacing:-.01em;color:var(--cyan);text-decoration:none;border-bottom:1px solid var(--cyan-dim);padding-bottom:6px;margin:30px 0 0;overflow-wrap:anywhere}
+.bigmail:hover{border-color:var(--cyan)}
+.close{background:radial-gradient(90% 130% at 50% 100%,#0a1826 0%,var(--bg) 64%);border-top:1px solid var(--line2)}
+.who{font:500 13px/1.6 var(--mono);color:var(--muted);margin:22px 0 0}
+.vs{border-top:1px solid var(--line);margin:30px 0 0}
+.vr{display:grid;grid-template-columns:minmax(130px,.8fr) 1fr 1.1fr;gap:6px 22px;padding:16px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+.vr b{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vr .them{color:var(--muted);font-size:16px}
+.vr .us{color:var(--ink);font-size:17px;font-weight:600}
+.vr .us::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);margin:0 10px 2px 0}
+.vr.vh span{font:600 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.vr.vh .us::before{display:none}.vr.vh .us{font:600 12px/1.4 var(--mono);color:var(--cyan)}
+@media (max-width:640px){.vr{grid-template-columns:1fr;gap:4px}.vr.vh{display:none}.vr .them::before{content:'Usual: ';color:var(--muted)}}
+.close{text-align:center}.close .lede{margin-left:auto;margin-right:auto}.close .cta{justify-content:center}
+details.honest .in .stats,details.honest .in .acts,details.honest .in .stack{margin:14px 0 6px}
+#net-chip{position:absolute;top:64px;right:14px;z-index:20;font:500 11.5px/1 var(--mono);color:var(--soft);background:rgba(4,11,19,.82);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:36px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;backdrop-filter:blur(8px)}
 #net-chip:hover{border-color:var(--cyan);color:var(--ink)}
 #net-chip i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 #net-chip-short{display:none}
@@ -201,31 +247,30 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
 <script type="module" src="site/front.mjs"></script>
 </head>
 <body>
+<div class="topbar">
+  <a class="mark" href="#top">AI Native Solutions</a>
+  <nav aria-label="On this page"><a href="#what">What we do</a><a href="#proof">The proof</a><a href="#how">How it works</a></nav>
+  <a class="mail" href="mailto:simon@ai-nativesolutions.com?subject=One%20job">simon@ai-nativesolutions.com</a>
+</div>
 <button id="net-chip" type="button" aria-haspopup="dialog" title="See what this page sent and fetched"><i></i><span id="net-chip-text">what this page sends</span><span id="net-chip-short">sent</span></button>
 
 <header class="hero" id="top">
   <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one result we can prove: green when it passed, gold while it is still being tested, red when it failed."></canvas>
   <div class="hero-shade"></div>
   <div class="wrap">
-    <p class="eyebrow">AI Native Solutions</p>
-    <h1>AI you <em>own.</em></h1>
-    <p class="sub">It runs on your own computers. It says “I don’t know” when it doesn’t know. And it shows its work, so you can check it.</p>
-    <div class="cta"><a class="btn primary" href="#proof">See the proof →</a><a class="btn ghost" href="#try">Try it yourself</a></div>
+    <p class="eyebrow">For owners who must trust the answer</p>
+    <h1><span>AI you <em>own.</em></span> <span>Answers you can <em>check.</em></span></h1>
+    <p class="sub">We build small AI that runs on your own computers and does one job well. When it does not know, it says “I can’t tell”. Each result comes with a test you can run again.</p>
+    <div class="cta"><a class="btn primary" href="mailto:simon@ai-nativesolutions.com?subject=One%20job">Email simon@ai-nativesolutions.com</a><a class="btn ghost" href="#proof">See the proof →</a></div>
+    <div class="figs"><!--HERO-STRIP-->
+      <a class="fig" href="#proof"><b>22 → 0</b><span>made-up answers, out of 24</span></a>
+      <a class="fig" href="#proof"><b>34 → 139</b><span>right answers, out of 144</span></a>
+      <a class="fig" href="#proof"><b>0 of 26,086</b><span>fakes got past the checker</span></a>
+    <!--/HERO-STRIP--></div>
+    <p class="figcap">Before and after we added a checker. Each one has a test you can run again.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">Each lit face is one result. Point at one.</p>
 </header>
-
-<section class="pad" id="what">
-  <div class="wrap">
-    <p class="kline reveal">What we make</p>
-    <h2 class="claim reveal">Most AI guesses. <b>Ours checks.</b></h2>
-    <div class="acts">
-      <div class="act reveal"><span class="num">01</span><h3>You own it.</h3><p>It lives on your own computers. No one can switch it off. No one can change the deal.</p></div>
-      <div class="act reveal"><span class="num">02</span><h3>It tells the truth.</h3><p>When it does not know, it says “I can’t tell.” It does not make things up.</p></div>
-      <div class="act reveal"><span class="num">03</span><h3>You can check it.</h3><p>Each result on this page links to its proof. You can run the test again yourself.</p></div>
-    </div>
-  </div>
-</section>
 
 <section class="pad alt" id="proof">
   <div class="wrap">
@@ -236,58 +281,65 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
       <div class="stat reveal" data-face="1" data-say="Right answers: 34 alone, 139 with the checker, of 144"><div class="n"><span class="was">34</span><span class="arrow">→</span><span class="now">139</span></div><div class="lab"><b>Right answers, out of 144.</b> Alone it got 34 right. With the checker it got 139.</div><a class="src" href="https://sjgant80-hub.github.io/the-verifier-set/">proof: The Verifier Set ↗</a></div>
       <div class="stat reveal" data-face="1" data-say="Fakes that got through: 0 of 26,086"><div class="n"><span class="now">0</span><span class="was" style="font-size:.42em"> /26,086</span></div><div class="lab"><b>Fakes that got through.</b> We threw 26,086 fake answers at the checker. It caught them all.</div><a class="src" href="https://sjgant80-hub.github.io/the-crystal/">proof: The Crystal ↗</a></div>
     <!--/RECEIPTS--></div>
-    <p class="lede reveal">We wrote down the pass marks before each test. A test that failed stays on its page, in red.</p>
+    <p class="lede reveal">A wrong answer that sounds right is what costs you money. So we count them. We wrote down the pass marks before each test. A test that failed stays on its page, in red. <a href="deep.html#receipts">See the ones that failed →</a></p>
   </div>
 </section>
 
-<section class="pad" id="learns">
+<section class="pad" id="what">
   <div class="wrap">
-    <p class="kline reveal">It teaches itself</p>
-    <h2 class="claim reveal">It learns from its own work. <b>But only the work it can prove.</b></h2>
+    <p class="kline reveal">What we do</p>
+    <h2 class="claim reveal">Three ways we help. <b>Which one is you?</b></h2>
     <div class="acts">
-      <div class="act reveal"><span class="num">01</span><h3>It works.</h3><p>It solves a hard sum one small step at a time.</p></div>
-      <div class="act reveal"><span class="num">02</span><h3>A checker marks each step.</h3><p>Right steps are kept. Wrong steps are thrown away.</p></div>
-      <div class="act reveal"><span class="num">03</span><h3>It studies the right ones.</h3><p>Then it takes a test it has never seen. We keep the new AI only if it does better.</p></div>
+      <div class="act reveal"><span class="num">01 — YOUR OWN AI</span><h3>“Our data can’t leave the building.”</h3><p>We build you a small AI for one job. It learns your rules and your words. It runs on your computers, so what you tell it stays with you.</p><p class="keep"><b>You keep</b> The AI, its test and its scores.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=Our%20own%20AI%20for%20one%20job">Email us about this →</a></div>
+      <div class="act reveal"><span class="num">02 — A CHECK</span><h3>“They say their AI works. Does it?”</h3><p>A seller says their AI is right. Or AI wrote your report. We test it, one claim at a time.</p><p class="keep"><b>You keep</b> A pass, a fail or a “can’t tell” for each claim.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=Check%20an%20AI%20claim">Email us about this →</a></div>
+      <div class="act reveal"><span class="num">03 — AI HELPERS</span><h3>“It sounds sure, even when it is wrong.”</h3><p>We build AI helpers that do the work in steps. Each step is checked before the next one runs. When one is not sure, it stops and asks a person.</p><p class="keep"><b>You keep</b> The helpers, and a record of each check.</p><a class="go" href="mailto:simon@ai-nativesolutions.com?subject=AI%20helpers%20with%20checks">Email us about this →</a></div>
     </div>
-    <div class="stats"><!--LOOP-->
-      <div class="stat reveal" data-face="1" data-say="Its real test, round 2. 50.7% before this round of study, 50.7% after"><div class="n"><span class="was">50.7%</span><span class="arrow">→</span><span class="now">50.7%</span></div><div class="lab"><b>Its real test, round 2.</b> On 229 new problems, it got 50.7% right before this round of study, and 50.7% after. <span class="bad">It did not get better, so that round was dropped and the learning stopped.</span></div><a class="src" href="https://sjgant80-hub.github.io/the-distillation/">proof: The Distillation ↗</a></div>
-      <div class="stat reveal" data-face="2" data-say="The practice run: 31 right, then 44, of 89. Not a score we claim"><div class="n"><span class="was">31</span><span class="arrow">→</span><span class="wait">44</span></div><div class="lab"><b>The practice run</b>, on 89 new problems. It helped us set up the real test. It is not a score we claim. <span class="tag gd">not a claim</span></div><a class="src" href="https://sjgant80-hub.github.io/the-distillation/">the practice run: The Distillation ↗</a></div>
-      <div class="stat reveal" data-face="1" data-say="No change to the AI without a person saying yes"><div class="n"><span class="now">0</span></div><div class="lab"><b>Changes to the AI with no person saying yes.</b> A new version waits for a human.</div><a class="src" href="https://sjgant80-hub.github.io/the-distillation/#loop">proof: the lock on new versions ↗</a></div>
-    <!--/LOOP--></div>
   </div>
 </section>
 
-<section class="pad alt" id="builds">
+<section class="pad alt" id="why">
   <div class="wrap">
-    <p class="kline reveal">Five things we built</p>
-    <h2 class="claim reveal">Each one does a single job. <b>Each one shows its score.</b></h2>
-    <div class="acts"><!--BUILDS-->
-      <a class="act reveal" href="https://sjgant80-hub.github.io/the-climb/" data-face="3" data-say="The Climb: 36.5% right at first, 70.8% after the climb. 1 goal failed, and is kept"><span class="num">01 — THE CLIMB</span><h3>It climbs.</h3><p>It fails a hard sum. So it breaks the sum into small steps, and checks each one. <b style="color:var(--ink)">36.5% → 70.8%</b> right, on 96 problems. <span class="bad">1 of its 8 goals failed. It is kept, in red.</span></p><span class="go">Open the proof →</span></a>
-      <a class="act reveal" href="https://sjgant80-hub.github.io/the-crystal/" data-face="1" data-say="The Crystal: 31.0% right at first, 85.7% grown piece by piece"><span class="num">02 — THE CRYSTAL</span><h3>It grows the answer.</h3><p>It builds the answer from pieces it has proved. A piece it cannot prove melts away. <b style="color:var(--ink)">31.0% → 85.7%</b> right, on 84 problems.</p><span class="go">Open the proof →</span></a>
-      <a class="act reveal" href="https://sjgant80-hub.github.io/the-verifier-set/" data-face="1" data-say="The Verifier Set: 34 right alone, 139 with the checker"><span class="num">03 — THE VERIFIER SET</span><h3>It will not lie.</h3><p>Each answer is checked against the maths, or the page it came from. If it cannot be checked, you do not get it. <b style="color:var(--ink)">34 → 139</b> right, of 144 problems.</p><span class="go">Open the proof →</span></a>
-      <a class="act reveal" href="https://sjgant80-hub.github.io/the-seed/" data-face="1" data-say="The Seed: 3 of 5 pieces passed, 2 thrown away"><span class="num">04 — THE SEED</span><h3>It plants itself.</h3><p>A few small files that grow working software, one checked piece at a time. <b style="color:var(--ink)">3 of 5</b> pieces passed. 2 failed and were thrown away.</p><span class="go">Open the proof →</span></a>
-      <a class="act reveal" href="https://sjgant80-hub.github.io/the-distillation/" data-face="1" data-say="The Distillation: 50.7% before it studied, 50.7% after"><span class="num">05 — THE DISTILLATION</span><h3>It learns until the gains stop.</h3><p>It studies only its own proved work. Then it takes a test it has never seen. <b style="color:var(--ink)">50.7% → 50.7%</b> right, on 229 problems. <span class="bad">2 of its 6 goals failed. They are kept, in red.</span></p><span class="go">Open the proof →</span></a>
-    <!--/BUILDS--></div>
-    <p class="lede reveal">These are the newest. We have made <!--N-BUILDS-->1,615<!--/N-BUILDS--> public builds in all. <a href="estate.html">See them all →</a></p>
+    <p class="kline reveal">Why it is not the same</p>
+    <h2 class="claim reveal">The usual AI project. <b>And what you get here.</b></h2>
+    <div class="vs reveal">
+      <div class="vr vh"><span></span><span>The usual AI project</span><span class="us">With us</span></div>
+      <div class="vr"><b>Where it runs</b><span class="them">On their servers.</span><span class="us">On your own computers.</span></div>
+      <div class="vr"><b>When it is not sure</b><span class="them">It answers anyway.</span><span class="us">It says “I can’t tell”.</span></div>
+      <div class="vr"><b>How you know it works</b><span class="them">You watch a demo.</span><span class="us">You get a test you can run again.</span></div>
+      <div class="vr"><b>Who owns it</b><span class="them">You rent it each month.</span><span class="us">You keep it.</span></div>
+      <div class="vr"><b>The pass mark</b><span class="them">Often set after the test.</span><span class="us">Written down before the test.</span></div>
+      <div class="vr"><b>When a test fails</b><span class="them">You may never hear of it.</span><span class="us">It stays on the page, in red.</span></div>
+    </div>
   </div>
 </section>
 
 <section class="pad" id="how">
   <div class="wrap">
     <p class="kline reveal">How it works</p>
-    <h2 class="claim reveal">Six parts. <b>A person is always the last one.</b></h2>
+    <h2 class="claim reveal">Start with <b>one job.</b></h2>
     <div class="stack reveal">
-      <div class="srow" data-face="1" data-say="A small AI: it fits on a laptop"><div class="d">01</div><div class="nm"><b>A small AI</b><span>Small enough to run on a laptop. You own it.</span></div></div>
-      <div class="srow" data-face="1" data-say="A checker: code that marks each step"><div class="d">02</div><div class="nm"><b>A checker</b><span>Code that marks each step right or wrong. It is maths, not a guess.</span></div></div>
-      <div class="srow" data-face="1" data-say="A wall: what it cannot check, it will not answer"><div class="d">03</div><div class="nm"><b>A wall</b><span>What it cannot check, it will not answer. It says “I can’t tell.”</span></div></div>
-      <div class="srow" data-face="1" data-say="A memory: it keeps what it has worked out"><div class="d">04</div><div class="nm"><b>A memory</b><span>It keeps what it has worked out, so it does not do the same work twice.</span><span class="tag cy"><!--REUSE-->94% of its reading kept, in a speed test<!--/REUSE--></span></div></div>
-      <!--SCHOOL-ROW--><div class="srow" data-face="1" data-say="A school: it studies its own proved work"><div class="d">05</div><div class="nm"><b>A school</b><span>It studies its own proved work to get better.</span><span class="tag cy">50.7% → 50.7%</span></div></div><!--/SCHOOL-ROW-->
-      <div class="srow" data-face="1" data-say="A person: big changes wait for a human to say yes"><div class="d">06</div><div class="nm"><b>A person</b><span>Big changes wait for a human to say yes.</span></div></div>
+      <div class="srow"><div class="d">1</div><div class="nm"><b>You email us one job.</b><span>A job your team does again and again. Pick one with clear rules.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>We agree the test first.</b><span>How does the job go today? What must the AI get right? We write the pass mark down before we build.</span></div></div>
+      <div class="srow"><div class="d">3</div><div class="nm"><b>We build it and run the test.</b><span>On work it has never seen. You get the full score: right, wrong, and “can’t tell”.</span></div></div>
+      <div class="srow"><div class="d">4</div><div class="nm"><b>You keep it.</b><span>It runs on your computers. It keeps working even if we are gone.</span></div></div>
     </div>
+    <p class="lede reveal">You get the numbers either way, pass or fail.</p>
   </div>
 </section>
 
-<section class="pad alt proof" id="try">
+<section class="pad alt" id="fit">
+  <div class="wrap">
+    <p class="kline reveal">Is it for you?</p>
+    <h2 class="claim reveal">We say no <b>when it is not a fit.</b></h2>
+    <div class="twin fit reveal">
+      <div class="card yes"><h4>A good fit</h4><ul><li>One job your team does again and again, with clear rules.</li><li>An AI claim you want checked before you sign.</li><li>Data that must stay in your building.</li></ul></div>
+      <div class="card no"><h4>Not a fit</h4><ul><li>Work no one can mark right or wrong, like taste or style.</li><li>A chat tool that must have an answer for all things.</li></ul></div>
+    </div>
+    <p class="lede reveal">Not sure which one you are? Ask us. If we can’t tell, we will say so. Do you look after the tech? <a href="deep.html">The long version has each test, and how to run it again →</a></p>
+  </div>
+</section>
+
+<section class="pad proof" id="try">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don’t trust us.</span><br><span class="b">Try it.</span></h2>
     <p class="sub2 reveal">Pick a question. A normal search always gives an answer, even when it has none. Ours can say “I can’t tell.”</p>
@@ -308,22 +360,39 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
       <p><b>Nothing is claimed early.</b> <!--LEARN-LINE-->The learning test has been run twice. In round 2 it got 50.7% right before this round of study and 50.7% after, on 229 new problems. It did not get better, so that round was dropped and the learning stopped. That is one kind of problem. Its own page shows every round, and where it did not get better.<!--/LEARN-LINE--></p>
       <p><b>Some of our tests failed.</b> <!--FAILS-->The Climb failed 1 of its 8 goals. The Distillation failed 2 of its 6 goals. Each failed goal is still on its page, in red. <a href="deep.html#receipts">The long version lists more.</a><!--/FAILS--></p>
       <p><b>The scores on this page were read on <!--READ-ON-->28 November 2026<!--/READ-ON-->.</b> Each score comes from the page that proves it. We do not change a score here.</p>
-      <p><b>A simulated buyer walk.</b> A small AI on our own laptop read this page cold, as four buyers, and listed what was unclear. It is not a customer. What was real is fixed. <a href="site/data/walk.json">The record.</a></p></div></details>
+      <p><b>A simulated buyer walk.</b> A small AI on our own laptop read an older version of this page cold, as four buyers, and listed what was unclear. It is not a customer. What was real is fixed. <a href="site/data/walk.json">The record.</a></p></div></details>
   </div>
 </section>
 
-<section class="pad" id="start">
+<section class="pad alt" id="more">
   <div class="wrap">
-    <p class="kline reveal">Start here</p>
-    <h2 class="claim reveal">Start with <b>one job.</b></h2>
-    <p class="lede reveal">Tell us one job your team does again and again. Pick one with clear rules. We test if a small AI you own can do that job. You get the numbers either way.</p>
-    <div class="cta reveal" style="margin:26px 0 34px"><a class="btn primary" href="mailto:ainativesolutions@gmail.com?subject=One%20job">Send us the job</a><a class="btn ghost" href="talk.html">Talk to Lia first</a></div>
-    <div class="stack reveal">
-      <div class="srow"><div class="d">1</div><div class="nm"><b>We measure today.</b><span>How long does the job take now? How often does it go wrong?</span></div></div>
-      <div class="srow"><div class="d">2</div><div class="nm"><b>We build one small AI.</b><span>It learns your own rules and your own words, for that one job.</span></div></div>
-      <div class="srow"><div class="d">3</div><div class="nm"><b>We test it on new work.</b><span>Work it has never seen. You get the full score: right, wrong, and “can’t tell”.</span></div></div>
-      <div class="srow"><div class="d">4</div><div class="nm"><b>You keep it.</b><span>It runs on your computers. It keeps working even if we are gone.</span></div></div>
-    </div>
+    <p class="kline reveal">Go deeper</p>
+    <h2 class="claim reveal">More results. <b>All with their proof.</b></h2>
+    <details class="honest reveal" style="max-width:none"><summary>It learns from its own work, but only the work it can prove</summary><div class="in">
+      <p>It solves a hard sum one small step at a time. A checker marks each step. It studies only the right ones. Then it takes a test it has never seen. We keep the new AI only if it does better.</p>
+      <div class="stats"><!--LOOP-->
+      <div class="stat reveal" data-face="1" data-say="Its real test, round 2. 50.7% before this round of study, 50.7% after"><div class="n"><span class="was">50.7%</span><span class="arrow">→</span><span class="now">50.7%</span></div><div class="lab"><b>Its real test, round 2.</b> On 229 new problems, it got 50.7% right before this round of study, and 50.7% after. <span class="bad">It did not get better, so that round was dropped and the learning stopped.</span></div><a class="src" href="https://sjgant80-hub.github.io/the-distillation/">proof: The Distillation ↗</a></div>
+      <div class="stat reveal" data-face="2" data-say="The practice run: 31 right, then 44, of 89. Not a score we claim"><div class="n"><span class="was">31</span><span class="arrow">→</span><span class="wait">44</span></div><div class="lab"><b>The practice run</b>, on 89 new problems. It helped us set up the real test. It is not a score we claim. <span class="tag gd">not a claim</span></div><a class="src" href="https://sjgant80-hub.github.io/the-distillation/">the practice run: The Distillation ↗</a></div>
+      <div class="stat reveal" data-face="1" data-say="No change to the AI without a person saying yes"><div class="n"><span class="now">0</span></div><div class="lab"><b>Changes to the AI with no person saying yes.</b> A new version waits for a human.</div><a class="src" href="https://sjgant80-hub.github.io/the-distillation/#loop">proof: the lock on new versions ↗</a></div>
+    <!--/LOOP--></div></div></details>
+    <details class="honest reveal" style="max-width:none"><summary>Five things we built, each with its score</summary><div class="in">
+      <div class="acts"><!--BUILDS-->
+      <a class="act reveal" href="https://sjgant80-hub.github.io/the-climb/" data-face="3" data-say="The Climb: 36.5% right at first, 70.8% after the climb. 1 goal failed, and is kept"><span class="num">01 — THE CLIMB</span><h3>It climbs.</h3><p>It fails a hard sum. So it breaks the sum into small steps, and checks each one. <b style="color:var(--ink)">36.5% → 70.8%</b> right, on 96 problems. <span class="bad">1 of its 8 goals failed. It is kept, in red.</span></p><span class="go">Open the proof →</span></a>
+      <a class="act reveal" href="https://sjgant80-hub.github.io/the-crystal/" data-face="1" data-say="The Crystal: 31.0% right at first, 85.7% grown piece by piece"><span class="num">02 — THE CRYSTAL</span><h3>It grows the answer.</h3><p>It builds the answer from pieces it has proved. A piece it cannot prove melts away. <b style="color:var(--ink)">31.0% → 85.7%</b> right, on 84 problems.</p><span class="go">Open the proof →</span></a>
+      <a class="act reveal" href="https://sjgant80-hub.github.io/the-verifier-set/" data-face="1" data-say="The Verifier Set: 34 right alone, 139 with the checker"><span class="num">03 — THE VERIFIER SET</span><h3>It will not lie.</h3><p>Each answer is checked against the maths, or the page it came from. If it cannot be checked, you do not get it. <b style="color:var(--ink)">34 → 139</b> right, of 144 problems.</p><span class="go">Open the proof →</span></a>
+      <a class="act reveal" href="https://sjgant80-hub.github.io/the-seed/" data-face="1" data-say="The Seed: 3 of 5 pieces passed, 2 thrown away"><span class="num">04 — THE SEED</span><h3>It plants itself.</h3><p>A few small files that grow working software, one checked piece at a time. <b style="color:var(--ink)">3 of 5</b> pieces passed. 2 failed and were thrown away.</p><span class="go">Open the proof →</span></a>
+      <a class="act reveal" href="https://sjgant80-hub.github.io/the-distillation/" data-face="1" data-say="The Distillation: 50.7% before it studied, 50.7% after"><span class="num">05 — THE DISTILLATION</span><h3>It learns until the gains stop.</h3><p>It studies only its own proved work. Then it takes a test it has never seen. <b style="color:var(--ink)">50.7% → 50.7%</b> right, on 229 problems. <span class="bad">2 of its 6 goals failed. They are kept, in red.</span></p><span class="go">Open the proof →</span></a>
+    <!--/BUILDS--></div>
+      <p>These are the newest. We have made <!--N-BUILDS-->1,615<!--/N-BUILDS--> public builds in all. <a href="estate.html">See them all →</a></p></div></details>
+    <details class="honest reveal" style="max-width:none"><summary>The six parts inside, and why a person is always the last one</summary><div class="in">
+      <div class="stack">
+        <div class="srow" data-face="1" data-say="A small AI: it fits on a laptop"><div class="d">01</div><div class="nm"><b>A small AI</b><span>Small enough to run on a laptop. You own it.</span></div></div>
+        <div class="srow" data-face="1" data-say="A checker: code that marks each step"><div class="d">02</div><div class="nm"><b>A checker</b><span>Code that marks each step right or wrong. It is maths, not a guess.</span></div></div>
+        <div class="srow" data-face="1" data-say="A wall: what it cannot check, it will not answer"><div class="d">03</div><div class="nm"><b>A wall</b><span>What it cannot check, it will not answer. It says “I can’t tell.”</span></div></div>
+        <div class="srow" data-face="1" data-say="A memory: it keeps what it has worked out"><div class="d">04</div><div class="nm"><b>A memory</b><span>It keeps what it has worked out, so it does not do the same work twice.</span><span class="tag cy"><!--REUSE-->94% of its reading kept, in a speed test<!--/REUSE--></span></div></div>
+        <!--SCHOOL-ROW--><div class="srow" data-face="1" data-say="A school: it studies its own proved work"><div class="d">05</div><div class="nm"><b>A school</b><span>It studies its own proved work to get better.</span><span class="tag cy">50.7% → 50.7%</span></div></div><!--/SCHOOL-ROW-->
+        <div class="srow" data-face="1" data-say="A person: big changes wait for a human to say yes"><div class="d">06</div><div class="nm"><b>A person</b><span>Big changes wait for a human to say yes.</span></div></div>
+      </div></div></details>
     <details class="honest reveal" style="max-width:none"><summary>What it means for each person at your table</summary><div class="in">
       <p><b>The boss.</b> You own it. No one can raise the rent on it, or shut it down.</p>
       <p><b>The money person.</b> You stop paying for each seat, each month. You pay once, for the work.</p>
@@ -343,10 +412,20 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
   </div>
 </section>
 
+<section class="pad close" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Tell us <b>the one job.</b></h2>
+    <p class="lede reveal">A short note is enough. Say what the job is, and what goes wrong today. You get a straight answer: can a small AI do it, and how we would test it.</p>
+    <p class="reveal" style="margin:0"><a class="bigmail" href="mailto:simon@ai-nativesolutions.com?subject=One%20job">simon@ai-nativesolutions.com</a></p>
+    <p class="who reveal">No form. No sales call. One email, to Simon Gant, who runs AI Native Solutions.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap frow">
     <div><div class="brand">AI Native Solutions</div><div class="fnote">Built by Kar. MIT licence, holder Simon Gant. Supplied by AI Native Solutions; support is agreed for each customer, in their own agreement.<br><!--KONOMI-CREDIT-->Powered by the Konomi architecture, created by Thomas Frumkin.<!--/KONOMI-CREDIT--><br><!--CREDIT-DSI-->Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).<!--/CREDIT-DSI--><br>This page sets no cookies. It loads nothing from anyone else.</div></div>
-    <div class="taglist"><span>›</span> <a href="deep.html">The long version: every demo and number</a><br><span>›</span> <a href="explainer.html">The film and the brochure</a><br><span>›</span> <a href="estate.html">Every build we have made</a><br><span>›</span> <a href="credits/">Credits</a></div>
+    <div class="taglist"><span>›</span> <a href="deep.html">The long version: every demo and number</a><br><span>›</span> <a href="explainer.html">The film and the brochure</a><br><span>›</span> <a href="estate.html">Every build we have made</a><br><span>›</span> <a href="talk.html">Talk to Lia, our AI helper</a><br><span>›</span> <a href="credits/">Credits</a></div>
   </div>
   <noscript><p style="text-align:center;color:var(--soft)">The question box needs JavaScript. Every number and link on this page works without it.</p></noscript>
 </footer>

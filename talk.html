@@ -172,7 +172,7 @@ h1 { font-family: 'Playfair Display'; font-weight: 700; font-size: clamp(28px, 4
   </div>
 
   <div class="honest-strip" id="disclosureBox" style="display:none;margin-top:24px;">
-    <strong>Where your words go.</strong> This chat can run three ways. <strong>On our server</strong> (the default): it uses our accounts with Groq and Anthropic, so you need no key. What you type is sent to them. <strong>In your browser</strong>: it loads a model of about 1.9 GB into this tab. The first load takes a few minutes. After that, nothing you type leaves your computer. <strong>With your own key</strong>: it uses your own OpenAI, Anthropic or Groq key, kept only in this browser. Our tools themselves always run on your own computer. Only this chat gives you the choice. On our server you can send 50 messages a day. Email works too: <a href="mailto:ainativesolutions@gmail.com" style="color:var(--gold)">ainativesolutions@gmail.com</a>.
+    <strong>Where your words go.</strong> This chat can run three ways. <strong>On our server</strong> (the default): it uses our accounts with Groq and Anthropic, so you need no key. What you type is sent to them. <strong>In your browser</strong>: it loads a model of about 1.9 GB into this tab. The first load takes a few minutes. After that, nothing you type leaves your computer. <strong>With your own key</strong>: it uses your own OpenAI, Anthropic or Groq key, kept only in this browser. Our tools themselves always run on your own computer. Only this chat gives you the choice. On our server you can send 50 messages a day. Email works too: <a href="mailto:simon@ai-nativesolutions.com" style="color:var(--gold)">simon@ai-nativesolutions.com</a>.
   </div>
 
   <div class="foot">
@@ -527,7 +527,7 @@ async function sendMessage(prefillText) {
       await sendServer(liveDiv);
     }
   } catch (e) {
-    liveDiv.innerHTML = '<div class="agent-name">Lia</div><p style="color:var(--danger)">Something went wrong: ' + esc(e.message) + '</p><p style="font-size:13px;color:var(--muted)">Try a different engine, or email <a href="mailto:ainativesolutions@gmail.com" style="color:var(--gold)">ainativesolutions@gmail.com</a>.</p>';
+    liveDiv.innerHTML = '<div class="agent-name">Lia</div><p style="color:var(--danger)">Something went wrong: ' + esc(e.message) + '</p><p style="font-size:13px;color:var(--muted)">Try a different engine, or email <a href="mailto:simon@ai-nativesolutions.com" style="color:var(--gold)">simon@ai-nativesolutions.com</a>.</p>';
   }
   streaming = false; $('#sendBtn').disabled = false;
 }

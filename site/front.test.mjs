@@ -94,6 +94,10 @@ test('every number on the page is the one its record gives', () => {
     `${x(V, 'unanswerable').value} → ${x(V, 'unanswerable').after} Made-up answers. We asked ${x(V, 'unanswerable').of} questions that have no answer.`,
     `${V.headline.was} → ${V.headline.now} Right answers, out of ${V.headline.of}.`,
     `${x(C, 'forged').value} /${x(C, 'forged').of.toLocaleString('en-GB')} Fakes that got through.`,
+    // the same three, in short, on the first screen
+    `${x(V, 'unanswerable').value} → ${x(V, 'unanswerable').after} made-up answers, out of ${x(V, 'unanswerable').of}`,
+    `${V.headline.was} → ${V.headline.now} right answers, out of ${V.headline.of}`,
+    `${x(C, 'forged').value} of ${x(C, 'forged').of.toLocaleString('en-GB')} fakes got past the checker`,
     `${K.headline.was} → ${K.headline.now} right, on ${K.headline.of} problems.`,
     `${C.headline.was} → ${C.headline.now} right, on ${C.headline.of} problems.`,
     `${V.headline.was} → ${V.headline.now} right, of ${V.headline.of} problems.`,
@@ -119,4 +123,22 @@ test('every number on the page is the one its record gives', () => {
   assert.ok(stats.length >= 5);
   for (const s of stats) assert.match(s, /<a class="src" href="https:\/\/sjgant80-hub\.github\.io\/[a-z-]+\/(#[a-z]+)?">/, 'a result with no proof one click away');
   assert.ok(!/[£€$]\s?\d/.test(text), 'a price on the page');
+});
+
+test('one way in: the email address, the same one everywhere, with no form and no older address', () => {
+  const MAIL = 'simon@ai-nativesolutions.com';
+  const links = [...shown(built).matchAll(/href="mailto:([^"?]+)(\?subject=[^"]*)?"/g)];
+  assert.ok(links.length >= 5, 'the address is a link in the bar, on the first screen, on each offer and at the close');
+  for (const m of links) { assert.equal(m[1], MAIL); assert.ok(m[2] && m[2].length > 12, 'each mail link carries a subject line'); }
+  assert.ok(words(built).includes(MAIL), 'the address is on the page as words a person can copy');
+  // the first screen: the address is the main button, and three results sit under it
+  const hero = built.slice(built.indexOf('<header class="hero"'), built.indexOf('</header>'));
+  assert.match(hero, /<a class="btn primary" href="mailto:simon@ai-nativesolutions\.com\?subject=[^"]+">Email simon@ai-nativesolutions\.com<\/a>/);
+  assert.equal((hero.match(/<a class="fig" href="#proof">/g) || []).length, 3, 'three results on the first screen, each a link to its proof');
+  // the close: the address itself is the big line
+  assert.match(built, /<a class="bigmail" href="mailto:simon@ai-nativesolutions\.com\?subject=[^"]+">simon@ai-nativesolutions\.com<\/a>/);
+  // no older address anywhere a visitor or an AI reader lands (the retired pages in legacy/ are kept as they were)
+  for (const f of ['index.html', 'deep.html', 'explainer.html', 'credits/index.html', 'talk.html', 'konomi.html', 'classic.html', 'os.html', 'ai.html', 'llms.txt', 'llms-full.txt', 'manifest.json', 'agent/facts.json']) {
+    assert.ok(!/@gmail\.com/.test(read(f)), f + ' still shows an older address');
+  }
 });
