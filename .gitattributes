@@ -8,3 +8,4 @@
 *.mp4 binary
 *.webm binary
 *.mp3 binary
+vendor/light/** -text
