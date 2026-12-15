@@ -12,18 +12,22 @@
 //                throw as the calls they replace did.
 //   · open       a file whose first bytes are not the LIGHT vault magic is read as it is, so old JSON and JSONL still load.
 //                A store is a one-entry LIGHT vault ('LVT1', entry 'store'): any LIGHT tool opens it.
+//   · never worse a write that LIGHT would make larger (a file of a few dozen bytes) is written plain: LIGHT where it wins. The result says which.
+//   · v2         the dictionary is dict/v2.dict, the public dictionary with every line that names a locally run model, a local path or a private
+//                repository left out. A machine that still holds data written under the withdrawn v1 can name that dictionary (makeStore's third
+//                argument, or LIGHT_LEGACY_DICT, a list of paths): it then READS v1 data and WRITES v2. The public repositories hold v2 only.
 //
 //   channels   pack(value) → { ok, bytes }          unpack(bytes) → { ok, value, format }
 //              packBytes(bytes)                     unpackBytes(bytes) → { ok, bytes, format }   format: 'light' | 'plain'
 //   a file     readStore(path, fallback) → { ok, value, format, missing?, why? }      loadStore(path, fallback) → value
-//              writeStore(path, value) → { ok, in, out, why? }
+//              writeStore(path, value) → { ok, in, out, format, why? }         format: 'light' | 'plain' (what was written)
 //   lines      readLines(path) → { ok, value:[…], bad, format }   writeLines(path, records)   appendLines(path, records)
 //              (appendLines reads the whole store and rewrites it: right for the estate's small growing stores, wrong for a
 //              hot log)
-//   bytes      readBytes(path) · writeBytes(path, bytes)
+//   bytes      readBytes(path) · writeBytes(path, bytes)      inspectBytes(bytes) → { format, dictId?, current? }      upgrade(path) → re-encode one LIGHT file under this dictionary
 //   drop-ins   loadJson(path) · saveJson(path, value)
-//   makeStore(dict, kit?) → the same calls, over a chosen dictionary (null = none) and, for the tests, a chosen vault kit; the
-//              default export set uses dict/v1.txt
+//   makeStore(dict, kit?, legacy?) → the same calls, over a chosen dictionary (null = none), for the tests a chosen vault kit, and a list of
+//              older dictionaries to read; the default export set uses dict/v2.dict and the dictionaries LIGHT_LEGACY_DICT names
 // ════════════════════════════════════════════════════════════════
 import { readFileSync, writeFileSync, renameSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -42,13 +46,25 @@ export function loadDict(url) {
   try { return new Uint8Array(readFileSync(url)); } catch { return null; }
 }
 
+/** The dictionaries a comma-separated list of paths names (those that are not there are left out): the older ones a machine still holds. */
+export function loadLegacy(spec) {
+  return String(spec || '').split(',').map((p) => p.trim()).filter((p) => p !== '').map((p) => loadDict(p)).filter((d) => d !== null);
+}
+
 export const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
-export function makeStore(dict, kit = { pack: vpack, unpack: vunpack }) {
+export function makeStore(dict, kit = { pack: vpack, unpack: vunpack }, legacy = []) {
   const id = dict instanceof Uint8Array && dict.length > 0 ? dictIdOf(dict) : 0;
   let primed = null;
   const model = () => (primed ??= prime(dict));
-  const dictFor = (d) => (d === id ? model() : null);
+  const old = new Map((Array.isArray(legacy) ? legacy : []).filter((d) => d instanceof Uint8Array && d.length !== 0).map((d) => [dictIdOf(d), d]));
+  const oldPrimed = new Map();
+  const dictFor = (d) => {
+    if (d === id) return model();
+    if (!old.has(d)) return null;
+    if (!oldPrimed.has(d)) oldPrimed.set(d, prime(old.get(d)));
+    return oldPrimed.get(d);
+  };
 
   function fromLight(buf) {
     if (!(buf instanceof Uint8Array)) return fail('not bytes');
@@ -89,16 +105,42 @@ export function makeStore(dict, kit = { pack: vpack, unpack: vunpack }) {
     if (typeof path !== 'string' || path === '') return fail('no path');
     const l = toLight(bytes);
     if (!l.ok) return l;
+    // LIGHT where it wins: a file LIGHT would make larger is kept as it is (bytes that begin like a vault are never left plain: they would be read as one)
+    const plain = l.bytes.length >= bytes.length && !isLight(bytes);
+    const data = plain ? bytes : l.bytes;
     const tmp = path + '.' + process.pid + '.tmp';
     try {
       mkdirSync(dirname(path), { recursive: true });
-      writeFileSync(tmp, l.bytes);
+      writeFileSync(tmp, data);
       renameSync(tmp, path);
     } catch (e) {
       try { rmSync(tmp, { force: true }); } catch { /* nothing more to clean */ }
       return fail('write failed: ' + reason(e));
     }
-    return { ok: true, in: bytes.length, out: l.bytes.length };
+    return { ok: true, in: bytes.length, out: data.length, format: plain ? 'plain' : 'light' };
+  }
+
+  /** what bytes are: plain, or a LIGHT vault and the dictionary id it names (current: it is this store's own) */
+  function inspectBytes(buf) {
+    if (!(buf instanceof Uint8Array) || !isLight(buf) || buf.length < 9) return { format: 'plain' };
+    const dictId = new DataView(buf.buffer, buf.byteOffset, buf.byteLength).getUint32(5);
+    return { format: 'light', dictId, current: dictId === 0 || dictId === id };
+  }
+
+  /** re-encode one LIGHT file written under an older dictionary, under this one; the new file is read back and must equal the old one's bytes before it replaces it */
+  function upgrade(path) {
+    let raw;
+    try { raw = new Uint8Array(readFileSync(path)); } catch (e) { return { ok: false, why: 'could not read: ' + reason(e) }; }
+    const i = inspectBytes(raw);
+    if (i.format !== 'light' || i.current) return { ok: true, changed: false, was: i.format };
+    const b = fromLight(raw);
+    if (!b.ok) return b;
+    const w = writeBytes(path, b.bytes);
+    if (!w.ok) return w;
+    const back = readBytes(path);
+    if (!back.ok) return fail('the upgraded file did not read back');
+    if (!same(back.bytes, b.bytes)) return fail('the upgraded file did not read back the same');
+    return { ok: true, changed: true, was: 'light', in: b.bytes.length, out: w.out };
   }
 
   function readStore(path, fallback) {
@@ -154,9 +196,9 @@ export function makeStore(dict, kit = { pack: vpack, unpack: vunpack }) {
     if (!w.ok) throw new Error('light-store: ' + path + ': ' + w.why);
   }
 
-  return { id, pack, unpack, packBytes: toLight, unpackBytes: fromLight, readBytes, writeBytes, readStore, loadStore, writeStore, readLines, writeLines, appendLines, loadJson, saveJson };
+  return { id, pack, unpack, packBytes: toLight, unpackBytes: fromLight, readBytes, writeBytes, inspectBytes, upgrade, readStore, loadStore, writeStore, readLines, writeLines, appendLines, loadJson, saveJson };
 }
 
-const S = makeStore(loadDict(new URL('./dict/v1.txt', import.meta.url)));
+const S = makeStore(loadDict(new URL('./dict/v2.dict', import.meta.url)), undefined, loadLegacy(process.env.LIGHT_LEGACY_DICT));
 export const STORE_ID = S.id;
-export const { pack, unpack, packBytes, unpackBytes, readBytes, writeBytes, readStore, loadStore, writeStore, readLines, writeLines, appendLines, loadJson, saveJson } = S;
+export const { pack, unpack, packBytes, unpackBytes, readBytes, writeBytes, inspectBytes, upgrade, readStore, loadStore, writeStore, readLines, writeLines, appendLines, loadJson, saveJson } = S;

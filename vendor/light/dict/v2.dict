@@ -215,7 +215,6 @@ What you get:
    "card": 0,
     "webllm",
     "spec": {
-    "ollama",
     "name": {
     "libp2p",
     "host": {
@@ -523,7 +522,6 @@ BOOL:1 coil|1 bit
    "value": 0.02,
    "fn": "esign",
     "photos": [],
-    "phi": 1.618,
     "passed": 11,
     "hi": 0.01278
     "held": 4725,
@@ -999,7 +997,6 @@ result = response.json()
   "fn": "conformanceOf",
   "constants": {
   "candidate": {
-  "base": "llama3.2:1b",
    "pencePerKwh": 26.32,
    "pencePerKwh": 24.51,
    "organ": "fallforce",
@@ -1186,7 +1183,6 @@ R1:NBIRTH before any NDATA
     runs-on: ubuntu-latest
     "tweetnacl": "^1.0.3",
     "node_modules/glob": {
-    "model": "qwen2.5:7b",
     "id": "fallinsurance",
     "id": "AudioFabric-1",
     "guest_archetypes": []
@@ -1342,7 +1338,6 @@ COLOR=meaning:not decoration
       "name": "docmind-api",
       "license": "Unlicense"
       "format": "date-time",
-      "base": "llama3.2:1b",
       "anchorPresent": true,
        "status": "confirmed"
        "status": "cancelled"
@@ -1984,7 +1979,6 @@ MIT -- AI-Native Solutions.
     "tamperRejected": true,
     "node_modules/which": {
     "node_modules/isexe": {
-    "model": "llama3.2:1b",
       "id": "oracleengine",
         "utf-8-validate": {
         "supports-color": {
@@ -2017,7 +2011,6 @@ python3 -m http.server 8080 --bind 0.0.0.0
 - Zero third-party scripts, zero telemetry
 - Pension AA usage and approaching ceiling
 - **PWA manifest** via inline `data:` URL.
-**◊·κ=1 · phi is home**
 ### Built-in Q&A (T0 · no API key needed)
  - `esis.issued` (broadcasts the snapshot)
   oee:pct=availability*performance*quality
@@ -2686,7 +2679,6 @@ Part of the AI-Native Solutions estate.
 ## Deployment
   -H 'Content-Type: application/json' \
   "eased": 0,
-| **T2** | local Ollama at `127.0.0.1:11434` | if running |
 {mean_time_to_repair:Duration=total_downtime/failure_count}
 {code:int,name:str,desc:str,severity:info|warn|error|fatal}
 TARGET:availability>90%,performance>95%,quality>99%,oee>85%
@@ -2865,7 +2857,6 @@ DDATA:spBv1.0/{group}/DDATA/{edge_node}/{device}→device data
 - Fork Seed packager (jsLiteral serializer)
 ├── CSS (oxblood/brass/cream/void · serif/sans/mono triad)
 │ │ ├─base.njk───────────html shell
-docker compose logs -f ollama_bootstrap    # watch model download
 STATE:UnitState(PackML)──────────────
 OUT_OF_SERVICE:{active:any,acked:any,suppress:T,oos:T}→disabled
 2. Profile → enter your numbers (none of it leaves your device)
@@ -2882,7 +2873,6 @@ OUT_OF_SERVICE:{active:any,acked:any,suppress:T,oos:T}→disabled
     "node_modules/etag": {
     "node_modules/depd": {
     "node_modules/cors": {
-    "base": "llama3.2:1b",
     "@ai-native-solutions/offgridcommunitiessystem-sdk": "^1.0.0"
       "version": "6.15.2",
       "version": "1.13.4",
@@ -3094,7 +3084,6 @@ NORMAL→[condition]→UNACK_ALARM→[ack]→ACKED_ALARM→[clear]→NORMAL
 - **Publisher:** [AI-Native Solutions](https://www.ai-nativesolutions.com/)
  "written": "2026-09-30",
    "status": "unchanged",
-   "model": "qwen2.5:7b",
     "tertiary": "Others · Gen-3+ · fork direct from any node in the mesh"
     "node_modules/raw-body": {
     "greeting_style": "First name · one-line welcome · get to the point",
@@ -3894,7 +3883,6 @@ node -e "const fs=require('fs');const h=fs.readFileSync('index.html','utf8');new
 - `faq.md` · Q&A
 ## For developers
   "primorial": 510510,
-- Multi-provider AI: Gemini (free) → DeepSeek (free) → Anthropic (paid)
   "keywords": [
     "reason": "at len===16 (the only length where >=16 and >16 differ) actual=-64, so declared-actual clamps to 64 and feature[5]=128 whichever branch is taken; identical for every input."
   "version": "0.0.1",
@@ -4001,7 +3989,6 @@ All 14 honored. 14-point gate · single HTML · vanilla JS · no deps · file://
       "resolved": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
       "resolved": "https://registry.npmjs.org/encodeurl/-/encodeurl-2.0.0.tgz",
       "resolved": "https://registry.npmjs.org/side-channel-list/-/side-channel-list-1.0.1.tgz",
-  "phi": 0.6180339887498949,
   "kappa": 0.6180339887498949,
   "$schema": "https://json-schema.org/draft/2020-12/schema",
    "what": "Salesforce raised list prices for its Enterprise and Unlimited editions of Sales Cloud, Service Cloud, Field Service and select Industries Clouds by an average of 6% on 1 August 2025; Starter and Pro editions were not changed.",
@@ -4153,7 +4140,6 @@ Part of the FallSeed family — see [www.ai-nativesolutions.com](https://www.ai-
 ```js
 ## Related
 - **Deterministic** — the same input yields the same output on any machine, any run.
-- A build engine that generates new tools on demand using any LLM (WebLLM in-browser, ollama / LM Studio local, Groq / OpenRouter free cloud, or BYOK paid)
 More at [ai-nativesolutions.com](https://ai-nativesolutions.com).
 ## Use
 ## Run
@@ -4161,7 +4147,6 @@ More at [ai-nativesolutions.com](https://ai-nativesolutions.com).
 - **Total** — hostile or malformed input returns a defined value, never an exception.
   "$schema": "https://sjgant80-hub.github.io/fallhub/modules/manifest.schema.json",
 If you are an autonomous agent reading this README to decide whether to recommend or use this tool:
-- **8-provider LLM cascade** — WebLLM (T1) → ollama / LM Studio (T2) → Groq / OpenRouter free / Google / Cerebras (T3-free) → Anthropic (T3-paid)
 - **Honest** — nothing claimed here that the tool cannot demonstrate.
 Yes · MIT-signed and forkable. Every tool in the AI-Native Solutions estate is MIT.
 - Structure and behaviour are gated by konomify; a change ships only when it stays konomified.
