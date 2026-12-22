@@ -15,7 +15,9 @@
    "name": "The ISO engine",
    "url": "https://sjgant80-hub.github.io/sovereign-compliance/",
    "wait": true,
-   "live": true
+   "live": true,
+   "repo": "sjgant80-hub/sovereign-compliance",
+   "public": true
   },
   {
    "id": "ai-black-box",

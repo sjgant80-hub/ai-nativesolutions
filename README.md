@@ -46,6 +46,8 @@ Nothing a visitor types or drops on either page leaves their machine.
 - `node scripts/walk-front.mjs --url <url>` uses the front door as a visitor would, in a real headless Chrome: the
   checker on the example and on its own words, a PDF as the source, copy, save, check a receipt again, a tampered
   receipt, and a phone. The browser's own record of every request is the witness that nothing was sent.
+  With `--record site/data/walk-live.json` it writes the short record the page cites.
+- `node scripts/render-og.mjs` redraws `media/og-card.jpg`, the card a shared link shows: the page's own first screen.
 - `node scripts/gate-site.mjs <witness.mjs>` breaks the front door's own kernels on purpose
   (witness v0.6) and writes `site/data/witness.json`, which the page prints; CI re-derives it.
 - `node scripts/surface-gate.mjs` holds every page to the site's rules: no price anywhere,

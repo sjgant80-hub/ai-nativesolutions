@@ -35,7 +35,7 @@ const SOURCES = [
   // byte for byte (the reader, the review that cites a line or refuses, the receipt, its exact arithmetic and LIGHT),
   // the list of that kernel's hashes, and the records of Sovereign Law's newest run. `ref` takes the commit GitHub
   // holds (after a fetch), never a local checkout another session may be working in.
-  { id: 'sovereign-law', repo: 'sjgant80-hub/sovereign-law', licence: 'MIT', ref: 'origin/main', what: 'Sovereign Law\'s engine, whole and byte for byte: the reader, the review that quotes a line or refuses, the receipt, its exact sums and LIGHT; the list of its file fingerprints; and the records of its newest run',
+  { id: 'sovereign-law', repo: 'sjgant80-hub/sovereign-law', licence: 'MIT', ref: 'origin/main', what: 'Sovereign Law\'s engine, whole and byte for byte: the reader, the review that quotes a line or refuses, the receipt, its exact sums and LIGHT; the list of its file fingerprints; and the record of its newest run',
     files: ['kernels/defensible/VENDOR-HASHES.json',
       'kernels/defensible/src/claims.mjs', 'kernels/defensible/src/inflate.mjs', 'kernels/defensible/src/pdffont.mjs', 'kernels/defensible/src/pdfsyntax.mjs', 'kernels/defensible/src/pdftext.mjs',
       'kernels/defensible/src/protocol.mjs', 'kernels/defensible/src/read.mjs', 'kernels/defensible/src/receipt.mjs', 'kernels/defensible/src/review.mjs', 'kernels/defensible/src/scale.mjs',
@@ -43,13 +43,13 @@ const SOURCES = [
       'kernels/defensible/vendor/fifth-number/src/seam.mjs', 'kernels/defensible/vendor/fifth-number/src/value.mjs', 'kernels/defensible/vendor/fifth-number/src/zerodiv.mjs',
       'kernels/defensible/vendor/light/NOTICE', 'kernels/defensible/vendor/light/SOURCE.json', 'kernels/defensible/vendor/light/codec.mjs', 'kernels/defensible/vendor/light/dict/v2.dict',
       'kernels/defensible/vendor/light/light-store.mjs', 'kernels/defensible/vendor/light/packet.mjs', 'kernels/defensible/vendor/light/sha256.mjs', 'kernels/defensible/vendor/light/vault.mjs',
-      'data/run.json', 'data/published.json', 'data/gates.json', 'data/regimes/index.json'] },
+      'data/run.json', 'data/published.json'] },
   { id: 'sovereign-compliance', repo: 'sjgant80-hub/sovereign-compliance', licence: 'MIT', ref: 'origin/main', what: 'Sovereign Compliance: its own list of the engine\'s file fingerprints (the same engine, by that list), and the records of its newest run',
-    files: ['kernels/defensible/VENDOR-HASHES.json', 'data/run.json', 'data/published.json', 'data/gates.json', 'data/regimes/index.json'] },
-  { id: 'ai-black-box', repo: 'sjgant80-hub/ai-black-box', licence: 'MIT', ref: 'origin/main', what: 'The AI Black Box: the record of its sealed run, whether that run is published, and its gate',
-    files: ['data/run.json', 'data/published.json', 'data/gates.json'] },
-  { id: 'git-revert-for-ai', repo: 'sjgant80-hub/git-revert-for-ai', licence: 'MIT', ref: 'origin/main', what: 'Git Revert for AI: the record of its sealed erasure run, which runs are published, and its gate',
-    files: ['data/run-e1.json', 'data/published.json', 'data/gates.json'] },
+    files: ['kernels/defensible/VENDOR-HASHES.json', 'data/run.json', 'data/published.json', 'data/regimes/index.json'] },
+  { id: 'ai-black-box', repo: 'sjgant80-hub/ai-black-box', licence: 'MIT', ref: 'origin/main', what: 'The AI Black Box: the record of its sealed run, and whether that run is published',
+    files: ['data/run.json', 'data/published.json'] },
+  { id: 'git-revert-for-ai', repo: 'sjgant80-hub/git-revert-for-ai', licence: 'MIT', ref: 'origin/main', what: 'Git Revert for AI: the record of its sealed erasure run, and which runs are published',
+    files: ['data/run-e1.json', 'data/published.json'] },
 ];
 // third-party builds (downloaded once from the npm registry's CDN; pinned the same way)
 const THIRD = [

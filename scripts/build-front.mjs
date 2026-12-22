@@ -267,6 +267,8 @@ if (engineFiles.length === 0 || MAN.count !== engineFiles.length || engineFiles.
 const ENGINE = CHK.engineOf(MAN).kernels;
 if (!/^[0-9a-f]{32}$/.test(ENGINE)) refuse('the engine has no name');
 const slTree = (path) => 'https://github.com/' + SLP.repo + '/tree/' + SLP.commit + '/' + path;
+const CMP = pins.sources.find((s) => s.id === 'sovereign-compliance');
+if (!CMP || !/^[0-9a-f]{40}$/.test(CMP.commit || '')) refuse('vendor/SOURCES.json holds no pinned Sovereign Compliance: run node scripts/vendor-site.mjs --only sovereign-compliance');
 
 // the doors: a product is linked only if its page answered when last asked (1b)
 const DOORS = json('site/data/doors.json');
@@ -275,7 +277,7 @@ const askedOn = longDate(DOORS.checked, 'the doors record');
 const ISO = doorOf('sovereign-compliance'), lawDoor = doorOf('sovereign-law');
 const isoDoor = ISO.live === true
   ? '<a class="go" href="' + esc(ISO.url) + '"' + face(1, 'Governance: Sovereign Compliance is live') + '>Open Sovereign Compliance →</a>'
-  : '<a class="go" href="' + esc(lawDoor.url) + '#matrix">See the rules Sovereign Law proves →</a><span class="go wait"' + face(2, 'Governance: Sovereign Compliance is sealing now') + '>Sovereign Compliance: ' + SEALING + '</span>';
+  : '<a class="go" href="' + esc(lawDoor.url) + '#matrix">See the duties Sovereign Law sets out →</a><span class="go wait"' + face(2, 'Governance: Sovereign Compliance is sealing now') + '>Sovereign Compliance: ' + SEALING + '</span>';
 const isoUse = ISO.live === true
   ? '<a class="use" href="' + esc(ISO.url) + '"><b>Sovereign Compliance</b><span>rules for ISO and audits</span><span class="tag cy">live</span></a>'
   : '<div class="use wait"><b>Sovereign Compliance</b><span>rules for ISO and audits</span>' + SEALING + '</div>';
@@ -284,23 +286,21 @@ const isoLine = ISO.live === true
   : 'Sovereign Compliance is not live yet. Its page opens when its tests are in. Until then it has no link here. Each other link on this page opened when we last asked, on ' + askedOn + '.';
 
 // each product's own record, at the commit pinned: a figure is shown only when that product says its run is published
-const LAW = { run: json('vendor/sovereign-law/data/run.json'), pub: json('vendor/sovereign-law/data/published.json'), regimes: json('vendor/sovereign-law/data/regimes/index.json') };
+const LAW = { run: json('vendor/sovereign-law/data/run.json'), pub: json('vendor/sovereign-law/data/published.json') };
 const BOX = { run: json('vendor/ai-black-box/data/run.json'), pub: json('vendor/ai-black-box/data/published.json') };
 const REV = { run: json('vendor/git-revert-for-ai/data/run-e1.json'), pub: json('vendor/git-revert-for-ai/data/published.json') };
 // Sovereign Compliance: its own list of the engine's files must be, file for file, Sovereign Law's (one engine in both).
 // If it ever is not, "the same checker, in three places" is no longer true: the build stops and the page is rewritten
-const COMP = { run: json('vendor/sovereign-compliance/data/run.json'), pub: json('vendor/sovereign-compliance/data/published.json'), manifest: json('vendor/sovereign-compliance/kernels/defensible/VENDOR-HASHES.json') };
+const COMP = { run: json('vendor/sovereign-compliance/data/run.json'), pub: json('vendor/sovereign-compliance/data/published.json'), regimes: json('vendor/sovereign-compliance/data/regimes/index.json'), manifest: json('vendor/sovereign-compliance/kernels/defensible/VENDOR-HASHES.json') };
 if (Object.keys(COMP.manifest.files || {}).length !== engineFiles.length || engineFiles.some((f) => COMP.manifest.files[f] !== MAN.files[f])) refuse('Sovereign Compliance does not carry, file for file, the engine Sovereign Law carries: the front door says it is the same checker in three places, and that must be rewritten');
 const whole = (...n) => n.every((x) => Number.isInteger(x) && x >= 0);
 const notYet = 'Its newest run is ' + SEALING + '.';
-const lawOn = LAW.pub.run === true, ls = LAW.run.sample || {}, l6 = LAW.run.s6 || {}, lawSets = Array.isArray(LAW.regimes.sets) ? LAW.regimes.sets : [];
-if (lawOn && !whole(ls.docs, ls.citations, ls.invented, l6.rows, l6.proven, l6.regimes)) refuse('Sovereign Law\'s published run does not hold the figures the front door shows');
-if (lawSets.length === 0) refuse('Sovereign Law\'s record names no set of rules');
+const lawOn = LAW.pub.run === true, ls = LAW.run.sample || {}, toPerson = (ls.by || {})['For a person'];
+if (lawOn && !(whole(ls.docs, ls.citations, ls.invented, toPerson) && toPerson <= ls.docs)) refuse('Sovereign Law\'s published run does not hold the figures the front door shows');
 const lawChip = lawOn ? '<b>' + ls.citations + '</b> quotes across ' + ls.docs + ' test papers. <b' + (ls.invented === 0 ? '' : ' class="bad"') + '>' + ls.invented + '</b> made up.' : notYet;
-const lawRules = lawOn ? '<b>' + l6.proven + ' of ' + l6.rows + '</b> duties proven, from ' + l6.regimes + ' books of rules.' : notYet;
-const cby = (COMP.run.sample || {}).by || {}, cs4 = COMP.run.s4 || {}, chard = (COMP.run.s5 || {}).hard || {}, compOn = ISO.live === true && COMP.pub.run === true;
-if (compOn && !(whole(cby.total, cby.evidenced, cby.refused, cby.toAPerson, cs4.standards) && cby.evidenced + cby.refused + cby.toAPerson === cby.total)) refuse('Sovereign Compliance\'s published run does not hold the figures the front door shows, or they do not add up');
-const rulesChip = compOn ? '<b>' + cby.total + '</b> duties across ' + cs4.standards + ' standards. In its test: ' + cby.evidenced + ' proven, ' + cby.refused + ' refused, ' + cby.toAPerson + ' sent to a person.' : ISO.live === true ? notYet : lawRules;
+const cby = (COMP.run.sample || {}).by || {}, cs4 = COMP.run.s4 || {}, chard = (COMP.run.s5 || {}).hard || {}, compSets = Array.isArray(COMP.regimes.sets) ? COMP.regimes.sets : [], compOn = ISO.live === true && COMP.pub.run === true;
+if (compOn && !(whole(cby.total, cby.evidenced, cby.refused, cby.toAPerson, cs4.standards) && cby.evidenced + cby.refused + cby.toAPerson === cby.total && compSets.length === cs4.standards)) refuse('Sovereign Compliance\'s published run does not hold the figures the front door shows, or they do not add up');
+const rulesChip = compOn ? '<b>' + cby.total + '</b> duties across ' + cs4.standards + ' standards. In its test: ' + cby.evidenced + ' matched to proof, ' + cby.refused + ' refused, ' + cby.toAPerson + ' sent to a person.' : notYet;
 const lawReds = Array.isArray((LAW.run.s3 || {}).reds) ? LAW.run.s3.reds.filter((r) => r && typeof r.text === 'string' && r.text !== '') : [];
 const compRed = compOn && whole(chard.planted, chard.found) && chard.found < chard.planted
   ? ' Sovereign Compliance keeps its own: <span class="bad">it found ' + chard.found + ' of ' + chard.planted + ' proofs that were written in other words.</span> It matches words, not meaning. <a href="' + esc(ISO.url) + '">See it on its page →</a>'
@@ -319,19 +319,27 @@ const revertChip = revOn ? '<b' + (gone === people.length ? '' : ' class="bad"')
 // the mint's own receipt, from the facts file: it beat the AI it grew from and lost to a bigger one. The sentence says
 // both, so if the record ever says otherwise the build stops and the sentence is rewritten by a person
 if (!(whole(RR.probes, RR.vsBase.node, RR.vsBase.base, RR.vsBigger.node, RR.vsBigger.other) && RR.vsBase.node > RR.vsBase.base && RR.vsBigger.other > RR.vsBigger.node)) refuse('the mint receipt in facts.json changed: the front door\'s sentence about it must be rewritten');
-const mintChip = 'A small AI made there got <b>' + RR.vsBase.node + ' of ' + RR.probes + '</b> right. The AI it grew from got ' + RR.vsBase.base + '. <span class="bad">A bigger AI got ' + RR.vsBigger.other + ': ours lost.</span>';
+const mintChip = 'A small AI made there got <b>' + RR.vsBase.node + ' of ' + RR.probes + '</b> right on a test it had never seen. The AI it grew from got ' + RR.vsBase.base + '. <span class="bad">A bigger AI got ' + RR.vsBigger.other + ': ours lost.</span>';
 // this page's own gate: every site kernel, the checker's among them (site/data/witness.json, re-derived in CI)
 const ownGate = (witness.kernels || []).find((k) => k.file === 'site/kernel/claimcheck.mjs');
 if (!ownGate) refuse('site/data/witness.json has no record for the checker: run node scripts/gate-site.mjs <witness.mjs>');
 const gateChip = '<b' + (gateTotal[0] === gateTotal[1] ? '' : ' class="bad"') + '>' + gateTotal[0] + ' of ' + gateTotal[1] + '</b> planted faults caught in this site’s own ' + (witness.kernels || []).length + ' cores.';
 const gateLine = 'In this site’s own ' + (witness.kernels || []).length + ' cores, ' + gateTotal[0] + ' of ' + gateTotal[1] + ' breaks were caught. In the checker’s own core, ' + ownGate.killed + ' of ' + ownGate.total + '. <a href="deep.html#stat-gate">See each one →</a>';
 // one core, three places: the figures under the drawing
-const lego = stat('<span class="now">' + engineFiles.length + '</span>' + small(MAN.count), (ISO.live === true ? '<b>Files of the engine, the same in all three.</b> Sovereign Law, Sovereign Compliance and this page, byte for byte.' : '<b>Files of the engine, the same.</b> This page runs Sovereign Law’s own, byte for byte.'), slTree('kernels/defensible'), 'proof: the engine’s files', 1, 'One engine: ' + engineFiles.length + ' of ' + MAN.count + ' files the same, byte for byte')
+const lego = stat('<span class="now">' + engineFiles.length + '</span>' + small(MAN.count), ISO.live === true ? '<b>Files of the engine, the same in all three places,</b> byte for byte.' : '<b>Files of the engine, the same.</b> This page runs Sovereign Law’s own, byte for byte.', slTree('kernels/defensible'), 'proof: the engine’s files', 1, 'One engine: ' + engineFiles.length + ' of ' + MAN.count + ' files the same, byte for byte')
   + (lawOn
-    ? stat('<span class="now">' + l6.proven + '</span>' + small(l6.rows), '<b>Duties proven, from ' + l6.regimes + ' books of rules.</b> One engine reads them all.', lawDoor.url + '#matrix', 'proof: Sovereign Law', 1, l6.proven + ' of ' + l6.rows + ' duties proven, from ' + l6.regimes + ' books of rules')
-    : '\n      <div class="stat reveal"' + face(2, 'Sovereign Law’s newest run is sealing now') + '><div class="n"><span class="wait">—</span></div><div class="lab"><b>Duties proven.</b> Its newest run is being read again. The score goes here when it is done. ' + SEALING + '</div><a class="src" href="' + esc(lawDoor.url) + '#matrix">watch it: Sovereign Law ↗</a></div>')
-  + stat('<span class="now">' + lawSets.length + '</span>', '<b>Data files hold those rules.</b> A new book of rules is a new data file. The engine is not touched.', slTree('data/regimes'), 'proof: the rule files', 1, lawSets.length + ' data files hold the rules: the engine is not touched');
+    ? stat('<span class="now">' + toPerson + '</span>' + small(ls.docs), '<b>Test papers sent to a person.</b> In Sovereign Law, the engine would not call them itself.', lawDoor.url, 'proof: Sovereign Law', 1, 'In Sovereign Law the engine sent ' + toPerson + ' of ' + ls.docs + ' test papers to a person')
+    : '\n      <div class="stat reveal"' + face(2, 'Sovereign Law’s newest run is sealing now') + '><div class="n"><span class="wait">—</span></div><div class="lab"><b>Test papers sent to a person.</b> Sovereign Law’s newest run is being read again. ' + SEALING + '</div><a class="src" href="' + esc(lawDoor.url) + '">watch it: Sovereign Law ↗</a></div>')
+  + (compOn ? stat('<span class="now">' + compSets.length + '</span>', '<b>Standards in Sovereign Compliance.</b> A new one is a new data file: the engine is not touched.', 'https://github.com/' + CMP.repo + '/tree/' + CMP.commit + '/data/regimes', 'proof: its data files', 1, compSets.length + ' standards, each one data file: the engine is not touched') : '');
 
+// the two walks of this page, neither by a customer: a real browser's (site/data/walk-live.json, written by
+// scripts/walk-front.mjs from the live page), and the simulated buyers' (site/data/walk.json: what AI readers raised,
+// and what Kar found when each point was checked against the page and its records)
+const WL = json('site/data/walk-live.json'), WR = json('site/data/walk.json');
+if (!(whole(WL.passed, WL.total, WL.requests, WL.toAnotherSite, WL.carryingAnythingUp) && WL.total > 0 && Array.isArray(WL.steps) && WL.steps.length === WL.total && WL.steps.filter((s) => s.passed === true).length === WL.passed)) refuse('site/data/walk-live.json does not hold a walk that adds up: run node scripts/walk-front.mjs --url <the live page> --record site/data/walk-live.json');
+const walkLine = 'On ' + longDate(WL.at, 'the walk record') + ' a real browser used the live page as a visitor would. ' + (WL.passed === WL.total ? '' : '<span class="bad">') + WL.passed + ' of ' + WL.total + ' steps passed.' + (WL.passed === WL.total ? '' : '</span>') + ' It saw ' + WL.requests + ' requests: ' + WL.toAnotherSite + ' to another site, and ' + WL.carryingAnythingUp + ' that carried anything up. <a href="site/data/walk-live.json">The record.</a>';
+if (WR.v !== 'ai-nativesolutions-walk/3' || !Array.isArray(WR.readers) || WR.readers.length === 0 || !whole(WR.raised) || !Array.isArray(WR.fixed) || !Array.isArray(WR.not_real) || !Array.isArray(WR.waiting_on_the_owner)) refuse('site/data/walk.json is not a record of the simulated buyer walk');
+const readersLine = 'On ' + longDate(WR.at, 'the buyer walk record') + ' ' + WR.readers.length + ' AI readers read this page cold: ' + WR.readers.map(esc).join(', ') + '. They are not customers. They raised ' + WR.raised + ' points, and each was checked against the page and its records. ' + WR.fixed.length + ' fixes were made. The rest did not hold, and the record says why. ' + WR.waiting_on_the_owner.length + ' older questions still wait for the owner, and are listed. <a href="site/data/walk.json">The record.</a>';
 const FRONT = {
   'HOUSE-STYLE': '<style>\n' + houseCss + '\n</style>',
   'ENGINE-ID': ENGINE.slice(0, 12), 'N-ENGINE': String(engineFiles.length), 'N-PINS': String(pinCount),
@@ -340,7 +348,7 @@ const FRONT = {
   LEGO: lego + '\n    ', RECEIPTS: receipts + '\n    ', LOOP: loop + '\n    ', BUILDS: builds + '\n    ', 'SCHOOL-ROW': schoolRow,
   REUSE: reuse + '% of its reading kept, in a speed test', FAILS: fails, 'LAW-REDS': lawRedLine,
   'RUNS-ON': runsOn, COUNTED: longDate(estateRaw.generated, 'the estate record'),
-  'LEARN-LINE': learnLine, 'N-BUILDS': num(counted.builds),
+  'LEARN-LINE': learnLine, 'N-BUILDS': num(counted.builds), 'WALK-LINE': walkLine, 'READERS-LINE': readersLine,
   'KONOMI-CREDIT': esc(F.credits.konomi) + '.', 'CREDIT-GEP': esc(F.credits.garyDSIGEP), 'CREDIT-DSI': dsiCredit,
 };
 const front = fill('site/front.html', FRONT);

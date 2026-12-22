@@ -82,7 +82,7 @@
       "repo": "sjgant80-hub/sovereign-law",
       "commit": "f768b7d1442032054627c0755445352ae74ba029",
       "licence": "MIT",
-      "what": "Sovereign Law's engine, whole and byte for byte: the reader, the review that quotes a line or refuses, the receipt, its exact sums and LIGHT; the list of its file fingerprints; and the records of its newest run",
+      "what": "Sovereign Law's engine, whole and byte for byte: the reader, the review that quotes a line or refuses, the receipt, its exact sums and LIGHT; the list of its file fingerprints; and the record of its newest run",
       "files": {
         "kernels/defensible/VENDOR-HASHES.json": "4a5ed0519125f7c448a94faa9b518255da30c94b244eb9aafd29546b8ef81f8c",
         "kernels/defensible/src/claims.mjs": "e3c7144fc95ef44cf970bfb3f1628bd66f33ac253eaed1d632e53ab8642876e0",
@@ -111,22 +111,19 @@
         "kernels/defensible/vendor/light/sha256.mjs": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1",
         "kernels/defensible/vendor/light/vault.mjs": "827cc46f9782911a7a67a44733bdebb4bd3f3f35de8287afd9b4b064b3f7d0ad",
         "data/run.json": "42a0553dec53bea7d0c0b3ef29b3450238170fe7d57b8fa5f65ff2927c7a4b09",
-        "data/published.json": "a25e94bf766fe651c6e2deaa2144e474f2ce3d708893c89e06ec60ec2d21b2cf",
-        "data/gates.json": "3ef1c9cb39bfce00503d320b95c85666587f3683eeda36c0d2dc85c39d7bdfa1",
-        "data/regimes/index.json": "c3b9462e86f1b303c33cfe48f67201e9a8a8ef994d5398e8d14de0d3622d107b"
+        "data/published.json": "a25e94bf766fe651c6e2deaa2144e474f2ce3d708893c89e06ec60ec2d21b2cf"
       }
     },
     {
       "id": "sovereign-compliance",
       "repo": "sjgant80-hub/sovereign-compliance",
-      "commit": "935c6d026d4fc7c5c0d784065c991bc8f70308bf",
+      "commit": "c09be5f992bc799bb32015356628d4cc85fd7de3",
       "licence": "MIT",
       "what": "Sovereign Compliance: its own list of the engine's file fingerprints (the same engine, by that list), and the records of its newest run",
       "files": {
         "kernels/defensible/VENDOR-HASHES.json": "4a5ed0519125f7c448a94faa9b518255da30c94b244eb9aafd29546b8ef81f8c",
-        "data/run.json": "0db8171cf66d6a834ca29e96efd63db74ecec5d64315a5849a576083f9010986",
+        "data/run.json": "69bcbddf2d2c69d1c5f55e481576c79d95920c99c8e9f5c309a8253e6841633d",
         "data/published.json": "154d0f6b10d7db242366e9bbc7a91db8223225b0649b14f1ccd87e09dd71f9c5",
-        "data/gates.json": "7f880c6ce0980d581794a7c6a6e9d6a78972c50ea2b7f962d20526c8779d315b",
         "data/regimes/index.json": "2dfe8c2b97277ac4b02de0303ce8705401fe397bbada8a015895aa17a894faf6"
       }
     },
@@ -135,11 +132,10 @@
       "repo": "sjgant80-hub/ai-black-box",
       "commit": "5907eb8c6a63f908e125d0654b84203579240655",
       "licence": "MIT",
-      "what": "The AI Black Box: the record of its sealed run, whether that run is published, and its gate",
+      "what": "The AI Black Box: the record of its sealed run, and whether that run is published",
       "files": {
         "data/run.json": "1c7bf826c2061576936f386b79a9bd9d157cf6d795e31059989287d474cfc4d3",
-        "data/published.json": "e55839c2bc78fc8f8f3f917b0e1e929f99bebf63291ae065458334ece52f7484",
-        "data/gates.json": "d83835c6009ac214fb19aae2779bf55bd439d60d296a90248ebc63f9813bea63"
+        "data/published.json": "e55839c2bc78fc8f8f3f917b0e1e929f99bebf63291ae065458334ece52f7484"
       }
     },
     {
@@ -147,11 +143,10 @@
       "repo": "sjgant80-hub/git-revert-for-ai",
       "commit": "aef3603776aaedc80e972f5b24ba2d4395a572f4",
       "licence": "MIT",
-      "what": "Git Revert for AI: the record of its sealed erasure run, which runs are published, and its gate",
+      "what": "Git Revert for AI: the record of its sealed erasure run, and which runs are published",
       "files": {
         "data/run-e1.json": "69882efa896c450a76430964a31353989e9b83d9b14922f4eaa3f6a0e6b7c301",
-        "data/published.json": "ff77675bd3df8e3d537da49287c52c96f21fe1b06a047566dc2e0d8a2e905d06",
-        "data/gates.json": "b974e7ba16a9ced93346550b110af4cdb938265151faad5aa92f62fb5c6bb2d0"
+        "data/published.json": "ff77675bd3df8e3d537da49287c52c96f21fe1b06a047566dc2e0d8a2e905d06"
       }
     },
     {

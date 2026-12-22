@@ -71,15 +71,15 @@
   .hero .wrap{padding-top:98px}.hero h1{font-size:clamp(30px,9.2vw,40px);margin-top:10px}.hero .sub{font-size:15.5px;line-height:1.5;margin-top:14px}
   .hero .glass{margin-top:18px;padding:16px 16px 14px}.chk-title{font-size:21px}.glass .hint{font-size:13.5px;margin-bottom:10px}.hero .glass textarea{min-height:80px}.chk-go{margin-top:10px}}
 .hero details.honest{margin:16px 0 0;max-width:none;background:rgba(4,11,19,.9)}
-.hero .facet{position:static;margin:18px 0 0;pointer-events:auto}
+.hero .facet{position:static;margin:14px 0 0;max-width:none;pointer-events:auto}
 @media (max-width:820px){.hero .facet{display:none}}
 /* the cards: what each line of work is, and its proof */
 .act p.chip{flex:none;font-size:13.5px;line-height:1.5;color:var(--ink);border-top:1px solid var(--line2);padding-top:12px;margin-top:16px}
 .act p.chip b{font-family:var(--mono);font-weight:700;color:var(--cyan)}
-.act a.go{text-decoration:none}.act a.go:hover{text-decoration:underline}
-.act .go+.go{margin-top:8px}
+.act a.go{text-decoration:none;padding:6px 0;margin-top:12px}.act a.go:hover{text-decoration:underline}
+.act .go+.go{margin-top:2px}
 .act .go.wait{color:var(--soft)}
-.act .bad,.lede .bad{color:var(--red)}
+.bad{color:var(--red)}
 .base{font:500 12px/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:60px 0 0}
 .base+.stack{margin-top:18px}
 .srow .nm a{color:var(--cyan);text-decoration:none;white-space:nowrap}
@@ -141,6 +141,7 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     <p class="eyebrow">Sovereign · verifiable · composable <span class="nb">AI-native software</span></p>
     <h1><span>AI that shows its <em>working.</em></span> <span>Or <em>refuses.</em></span></h1>
     <p class="sub">We build AI software for law, rules and trust. You own it, and it runs on your own computers. Each answer shows the line it stands on, or it refuses. Try the checker that sits under all of it.</p>
+    <p class="facet" id="facet" aria-live="polite">Each lit face of the crystal is one result. Point at one.</p>
     <div class="glass" id="check">
       <h2 class="chk-title">Does your source really say that?</h2>
       <p class="hint">Paste a source, and what someone says it says. The checker shows the line, or it refuses. Change the example to your own words.</p>
@@ -156,6 +157,7 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
         <button class="btn ghost" id="chk-clear" type="button">Start again</button>
       </div>
       <p class="out" id="chk-state" role="status" aria-live="polite">Getting the checker ready…</p>
+      <noscript><p class="out">The checker needs JavaScript. Every number and link on this page works without it.</p></noscript>
       <div id="chk-out" data-face="0" data-say="Your own check"></div>
       <div class="row chk-keep">
         <button class="btn ghost" id="chk-copy" type="button" disabled>Copy the result</button>
@@ -174,7 +176,6 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
       <p><b>What it cannot read.</b> A scan has no words in it. So it says it cannot tell, and a person must read those pages. It reads the letters a to z. Other scripts, such as Chinese or Arabic, it does not check. A quote that runs across two pages is refused: check each half.</p>
       <p><b>How much.</b> It checks 40 claims at a time. Each claim can be up to 160 letters. It reads PDF, text and web page files.</p>
       <p><b>What “run it again” means.</b> The receipt names three things: the source, by a fingerprint of it; your claims; and the engine. Put the same three in, and the same receipt comes out, byte for byte. Change one word, and the check fails.</p></div></details>
-    <p class="facet" id="facet" aria-live="polite">Each lit face of the crystal is one result. Point at one.</p>
   </div>
 </header>
 
@@ -183,7 +184,7 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     <p class="kline reveal">AI-native software engineer &amp; founder</p>
     <h2 class="claim reveal">Own it. <b>Check it. Build on it.</b></h2>
     <div class="acts">
-      <div class="act reveal"><span class="num">SOVEREIGN</span><h3>You own it.</h3><p>It runs on your own computers. What you give it stays with you.</p><a class="go" href="#top">See the counter: this page sends nothing ↑</a></div>
+      <div class="act reveal"><span class="num">SOVEREIGN</span><h3>You own it.</h3><p>It runs on your own computers. What you give it stays with you.</p><a class="go" href="#top">See the counter ↑</a></div>
       <div class="act reveal"><span class="num">VERIFIABLE</span><h3>You can check it.</h3><p>Each answer shows its source, or it refuses. Each result comes with a test you can run again.</p><a class="go" href="#check">Try it ↑</a></div>
       <div class="act reveal"><span class="num">COMPOSABLE</span><h3>You can build on it.</h3><p>One checked core makes many products. So each new product starts from proof, not from zero.</p><a class="go" href="#one">See it in three places ↓</a></div>
     </div>
@@ -197,20 +198,20 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     <h2 class="claim reveal">Four lines of work. <b>One base under them all.</b></h2>
     <div class="acts two">
       <div class="act reveal" data-face="1" data-say="Legal: Sovereign Law quotes the page and line, or refuses"><span class="num">01 — LEGAL</span><h3>Sovereign Law</h3><p>A lawyer loads their own case files. Each call is quoted to the page and line, or refused. A person signs off.</p><p class="chip"><!--LAW-CHIP--><!--/LAW-CHIP--></p><a class="go" href="https://sjgant80-hub.github.io/sovereign-law/">Open Sovereign Law →</a></div>
-      <div class="act reveal"><span class="num">02 — GOVERNANCE</span><h3>Sovereign Compliance</h3><p>The same checker, pointed at the rules a firm must keep: ISO, data law, audits. Each duty is tied to the line that proves it, or refused.</p><p class="chip"><!--RULES-CHIP--><!--/RULES-CHIP--></p><!--ISO-DOOR--><!--/ISO-DOOR--></div>
+      <div class="act reveal"><span class="num">02 — GOVERNANCE</span><h3>Sovereign Compliance</h3><p>The same checker, pointed at the rules a firm must keep: ISO, data law, audits. Each duty is tied to its proof, or refused.</p><p class="chip"><!--RULES-CHIP--><!--/RULES-CHIP--></p><!--ISO-DOOR--><!--/ISO-DOOR--></div>
       <div class="act reveal" data-face="1" data-say="AI: small AI you make, run and wind back yourself"><span class="num">03 — AI</span><h3>AI you run yourself</h3><p>Small AI, memory and helpers, on your own computers. Make one for one job. Wind it back when it learns the wrong thing.</p><p class="chip"><!--MINT-CHIP--><!--/MINT-CHIP--></p><p class="chip"><!--REVERT-CHIP--><!--/REVERT-CHIP--></p><a class="go" href="https://sjgant80-hub.github.io/fallforgemint/">Make a small AI →</a><a class="go" href="https://sjgant80-hub.github.io/git-revert-for-ai/">Wind one back →</a></div>
       <div class="act reveal" data-face="1" data-say="Trust: a record of each choice an AI makes, and a test of the tests"><span class="num">04 — TRUST</span><h3>Proof you can run again</h3><p>Receipts, records and the test of the tests. A buyer can check the rest without us.</p><p class="chip"><!--BOX-CHIP--><!--/BOX-CHIP--></p><p class="chip"><!--GATE-CHIP--><!--/GATE-CHIP--></p><a class="go" href="https://sjgant80-hub.github.io/ai-black-box/">Open the black box →</a><a class="go" href="https://sjgant80-hub.github.io/witness/">The test of the tests →</a></div>
     </div>
     <h3 class="base reveal">The base under all four</h3>
     <div class="stack reveal">
-      <div class="srow" data-face="1" data-say="Checked parts: each one taken byte for byte from the build that tests it"><div class="d">01</div><div class="nm"><b>Checked parts</b><span>Each core is tested on its own, then used again. This page runs <!--N-PINS--><!--/N-PINS--> such files, byte for byte. <a href="vendor/SOURCES.json">See them →</a></span></div></div>
+      <div class="srow" data-face="1" data-say="Checked parts: each one taken byte for byte from the build that tests it"><div class="d">01</div><div class="nm"><b>Checked parts</b><span>Each core is tested in its own build, then used again as it is. This site carries <!--N-PINS--><!--/N-PINS--> files that way. <a href="vendor/SOURCES.json">See them →</a></span></div></div>
       <div class="srow" data-face="1" data-say="Checks: each answer is checked against its source, or refused"><div class="d">02</div><div class="nm"><b>Checks</b><span>Each answer is checked against its source, or refused. <a href="https://sjgant80-hub.github.io/the-verifier-set/">See the checks →</a></span></div></div>
       <div class="srow" data-face="1" data-say="Safety: it runs on your computers, behind a signed door"><div class="d">03</div><div class="nm"><b>Safety</b><span>It runs on your computers. A signed door turns fakes away. <a href="deep.html#breach">Try to trick it →</a></span></div></div>
-      <div class="srow" data-face="1" data-say="Proof: each run leaves a receipt anyone can run again"><div class="d">04</div><div class="nm"><b>Proof</b><span>Each run leaves a receipt anyone can run again. <a href="https://sjgant80-hub.github.io/sovereign-law/#receipts">See one →</a></span></div></div>
-      <div class="srow" data-face="1" data-say="Model routing: each job goes to the smallest AI that can pass its test"><div class="d">05</div><div class="nm"><b>Model routing</b><span>Each job goes to the smallest AI that can pass its test. <a href="https://sjgant80-hub.github.io/fallforgemint/">See the sizer →</a></span></div></div>
+      <div class="srow" data-face="1" data-say="Proof: each run leaves a receipt anyone can run again"><div class="d">04</div><div class="nm"><b>Proof</b><span>Each run leaves a receipt anyone can run again. <a href="#check">Make one above ↑</a></span></div></div>
+      <div class="srow" data-face="1" data-say="Model routing: each job gets the smallest AI that can pass its test"><div class="d">05</div><div class="nm"><b>Model routing</b><span>Each job gets the smallest AI that can pass its test. <a href="https://sjgant80-hub.github.io/fallforgemint/">See the sizer →</a></span></div></div>
       <div class="srow" data-face="1" data-say="A person’s yes: big changes wait for a human"><div class="d">06</div><div class="nm"><b>A person’s yes</b><span>Big changes wait for a person to say yes. <a href="https://sjgant80-hub.github.io/capability-router/">See what waits →</a></span></div></div>
     </div>
-    <p class="lede reveal">Each division is built from this base. To copy a product, a rival must first copy the base. That is the moat.</p>
+    <p class="lede reveal">Each division is built from this base. To copy one product, a rival must copy the base. That is the moat.</p>
     <div class="cta reveal"><a class="btn primary" href="mailto:simon@ai-nativesolutions.com?subject=One%20job">Email simon@ai-nativesolutions.com</a><a class="btn ghost" href="#how">How to start →</a></div>
   </div>
 </section>
@@ -239,7 +240,7 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     <h2 class="claim reveal">Hours are not proof. <b>Results are.</b></h2>
     <div class="stats"><!--RECEIPTS--><!--/RECEIPTS--></div>
     <p class="scope reveal">These are our own tests, on sums and short papers made by a program. They are not a customer’s job.</p>
-    <p class="lede reveal">We have built a lot: <!--N-BUILDS--><!--/N-BUILDS--> public builds, counted on <!--COUNTED--><!--/COUNTED-->. That alone proves nothing. No customer runs one yet.</p>
+    <p class="lede reveal">We have built a lot: <a href="estate.html"><!--N-BUILDS--><!--/N-BUILDS--> public builds</a>, counted on <!--COUNTED--><!--/COUNTED-->. That alone proves nothing. The products are live for anyone to try. No customer runs one yet.</p>
     <p class="lede reveal">So judge us on what you can run: the live products, the tests, the receipts. A failed test stays on its page, in red. <a href="deep.html#receipts">See them →</a></p>
   </div>
 </section>
@@ -250,11 +251,11 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     <h2 class="claim reveal">Start with <b>one job.</b></h2>
     <div class="stack reveal">
       <div class="srow"><div class="d">1</div><div class="nm"><b><a href="mailto:simon@ai-nativesolutions.com?subject=One%20job">You email us one job.</a></b><span>One your team does again and again: checking quotes, sorting complaints, pulling figures from papers.</span></div></div>
-      <div class="srow"><div class="d">2</div><div class="nm"><b>We agree the test first.</b><span>We write the pass mark down before we build.</span></div></div>
+      <div class="srow"><div class="d">2</div><div class="nm"><b>We agree the test first.</b><span>What must it get right? We write the pass mark down together, before we build.</span></div></div>
       <div class="srow"><div class="d">3</div><div class="nm"><b>We build it from the base.</b><span>Then we test it on work it has never seen. You get the full score.</span></div></div>
       <div class="srow"><div class="d">4</div><div class="nm"><b>You keep it.</b><span>It runs on your computers, and each result comes with a receipt.</span></div></div>
     </div>
-    <p class="lede reveal">Do you look after the tech? <a href="deep.html">The long version has each test, and how to run it again →</a></p>
+    <p class="lede reveal">Tech lead? <a href="deep.html">The long version has each test, and how to run it again →</a></p>
   </div>
 </section>
 
@@ -265,19 +266,19 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
     <details class="honest reveal"><summary>Questions buyers ask</summary><div class="in">
       <p><b>What do we get?</b> Software that runs on your own computers. The rules it works from. The checker that stops bad answers. And a test you can run again.</p>
       <p><b>Is it a fit for us?</b> A good fit: one job your team does again and again, with clear rules. An AI claim you want checked before you sign. Data that must stay in your building. Not a fit: work no one can mark right or wrong, like taste or style.</p>
-      <p><b>Who uses it today?</b> No customer runs one yet. Each score on this page is from our own tests, and you can run each one again. You would be among the first.</p>
+      <p><b>Who uses it today?</b> No customer runs one yet. The products are live, and anyone can try them. Each score on this page is from our own tests. Each links to the page that proves it, and that page says how to run it again. You would be among the first.</p>
       <p><b>What does it replace?</b> The first read and the sort, which take a person hours. And the software you rent to help them. It does not replace their judgement.</p>
       <p><b>Where does our data go?</b> Once it is built, nowhere. It runs on your computers and needs no link to the internet. It sends nothing to us or to anyone else. Ask us how the build itself is done: we agree that with you in writing first.</p>
-      <p><b>What about the rules we must follow?</b> Each answer says what it is based on. Each refusal says what was missing. So there is a record a person can check. Sovereign Law sets out each duty it answers, quoted from its source. Ask your own advisers if that meets the rules for your firm. We will show them anything they ask to see.</p>
-      <p><b>How do we roll it out?</b> One job first. We test it against how the job is done today. Then the next job.</p>
+      <p><b>What about the rules we must follow?</b> Each answer says what it is based on. Each refusal says what was missing. So there is a record a person can check. You can hold one now: run the checker at the top of this page, and download its receipt. Sovereign Law sets out each duty it answers, quoted from its source. Ask your own advisers if that meets the rules for your firm. We will show them anything they ask to see.</p>
+      <p><b>How do we roll it out?</b> One job first. It works on files you already have, such as PDFs and text. We test it against how the job is done today. Then the next job.</p>
       <p><b>Who looks after it?</b> AI Native Solutions looks after it. The support terms are agreed with each customer, in their own agreement. Our code is yours to keep under the MIT licence: you may use it, change it and share it.</p>
       <p><b>What can go wrong?</b> The checker finds words. It does not judge meaning. A small AI can misread a fact. So a person still checks each result, and signs it off.</p>
       <p><b>What does it cost?</b> No price is printed here. Email us the job. You get the terms in writing before any work starts. <a href="prospectus.html">The booklet</a> shows what six trades pay to rent software today.</p></div></details>
     <details class="honest reveal"><summary>What it means for each person at your table</summary><div class="in">
       <p><b>The boss.</b> You keep it for good. No one can raise the rent on it, or shut it down.</p>
       <p><b>The money person.</b> You keep what we build: the code is yours under the MIT licence. The booklet shows what six trades pay to rent software today.</p>
-      <p><b>The person who runs the day.</b> The AI does the first read and the sort. A person still checks each result. Anything that sends, spends or deletes waits for a person.</p>
-      <p><b>The tech and safety person.</b> It runs on your computers and your data stays there. This page shows the idea: it counts what it sends, and it sends nothing. You can run every test again.</p>
+      <p><b>The person who runs the day.</b> The AI does the first read and the sort, and shows the line each call stands on. A person still checks each result, and signs it off. Anything that sends, spends or deletes waits for a person.</p>
+      <p><b>The tech and safety person.</b> It runs on your computers and your data stays there. This page shows the idea: it counts what it sends, and it sends nothing. Your browser’s own network tab shows the same. You can run every test again.</p>
       <p><b>The person who keeps the rules.</b> Each call is quoted to its source, or refused. Each run leaves a receipt, and the receipt shows who signed off.</p>
       <p><b>The team.</b> They keep the thinking. The AI does the reading and sorting. When it cannot tell, it hands the case to a person.</p>
       <p><b>The board.</b> We show our failed tests. So you can check us before you sign.</p></div></details>
@@ -307,12 +308,14 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
       <p>Can it learn from its own work? It solves a hard sum one small step at a time. A checker marks each step. It studies only the right ones. Then it takes a test it has never seen. We keep the new AI only if it does better.</p>
       <div class="stats"><!--LOOP--><!--/LOOP--></div></div></details>
     <details class="honest reveal"><summary>What this page claims, and what it does not</summary><div class="in">
-      <p><b>Our own tests.</b> Each score here is from our own tests, on work made by a program. No customer runs one yet. You can run each test again.</p>
+      <p><b>Our own tests.</b> Each score here is from our own tests, on work made by a program. No customer runs one yet. Each score links to the page that proves it, and that page says how to run it again.</p>
       <p><b>Nothing is claimed early.</b> <!--LEARN-LINE--><!--/LEARN-LINE--></p>
       <p><b>Some of our tests failed.</b> <!--FAILS--><!--/FAILS--></p>
       <p><b>Our products keep their own failed goals in red.</b> <!--LAW-REDS--><!--/LAW-REDS--></p>
       <p><b>What is live.</b> <!--ISO-LINE--><!--/ISO-LINE--></p>
-      <p><b>When the scores were read.</b> <!--RUNS-ON--><!--/RUNS-ON--> Each score comes from the page that proves it. We do not change a score here.</p></div></details>
+      <p><b>When the scores were read.</b> <!--RUNS-ON--><!--/RUNS-ON--> Each score comes from the page that proves it. We do not change a score here.</p>
+      <p><b>A real browser walked this page.</b> <!--WALK-LINE--><!--/WALK-LINE--></p>
+      <p><b>A simulated buyer walk.</b> <!--READERS-LINE--><!--/READERS-LINE--></p></div></details>
   </div>
 </section>
 
@@ -328,10 +331,9 @@ dialog#ledger .scroll{overflow-x:auto}dialog#ledger .note{font-size:13.5px;color
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">AI Native Solutions</div><div class="fnote">Built by Kar, the AI that builds for AI Native Solutions. MIT licence, holder Simon Gant.<br>Credits: <!--KONOMI-CREDIT--><!--/KONOMI-CREDIT--><br><!--CREDIT-GEP--><!--/CREDIT-GEP--><br>This page sets no cookies. It loads nothing from anyone else.</div></div>
-    <div class="taglist"><span>›</span> <a href="deep.html">The long version: every test and number</a><br><span>›</span> <a href="explainer.html">The film and the brochure</a><br><span>›</span> <a href="estate.html">Every build we have made</a><br><span>›</span> <a href="credits/">Credits</a></div>
+    <div><div class="brand">AI Native Solutions</div><div class="fnote">Built by Kar, the AI that builds for AI Native Solutions. MIT licence, holder Simon Gant.<br>Credits: <!--KONOMI-CREDIT--><!--/KONOMI-CREDIT--><br><!--CREDIT-GEP--><!--/CREDIT-GEP--><br>No cookies. Nothing loaded from anyone else.</div></div>
+    <div class="taglist"><span>›</span> <a href="deep.html">The long version</a><br><span>›</span> <a href="explainer.html">The film and the brochure</a><br><span>›</span> <a href="estate.html">Every build we have made</a><br><span>›</span> <a href="credits/">Credits</a></div>
   </div>
-  <noscript><p style="text-align:center;color:var(--soft)">The checker needs JavaScript. Every number and link on this page works without it.</p></noscript>
 </footer>
 
 <dialog id="ledger" aria-labelledby="ledger-title">

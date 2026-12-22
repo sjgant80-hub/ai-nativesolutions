@@ -177,20 +177,23 @@ test('every number on the page is the one its record gives', () => {
     `${x(Cr, 'forged').value} /${x(Cr, 'forged').of.toLocaleString('en-GB')} Fakes that got through. We threw ${x(Cr, 'forged').of.toLocaleString('en-GB')} fake answers to sums at the checker.`,
     // the four divisions, each with its own record
     `${LAW.sample.citations} quotes across ${LAW.sample.docs} test papers. ${LAW.sample.invented} made up.`,
-    compOn ? `${COMP.sample.by.total} duties across ${COMP.s4.standards} standards. In its test: ${COMP.sample.by.evidenced} proven, ${COMP.sample.by.refused} refused, ${COMP.sample.by.toAPerson} sent to a person.` : `${LAW.s6.proven} of ${LAW.s6.rows} duties proven, from ${LAW.s6.regimes} books of rules.`,
-    `A small AI made there got ${RR.vsBase.node} of ${RR.probes} right. The AI it grew from got ${RR.vsBase.base}. A bigger AI got ${RR.vsBigger.other}: ours lost.`,
+    compOn ? `${COMP.sample.by.total} duties across ${COMP.s4.standards} standards. In its test: ${COMP.sample.by.evidenced} matched to proof, ${COMP.sample.by.refused} refused, ${COMP.sample.by.toAPerson} sent to a person.` : 'Its newest run is sealing now',
+    `A small AI made there got ${RR.vsBase.node} of ${RR.probes} right on a test it had never seen. The AI it grew from got ${RR.vsBase.base}. A bigger AI got ${RR.vsBigger.other}: ours lost.`,
     `${gone} of ${REV.people.length} test customers erased, and proven gone.`,
     `${BOX.caught.toLocaleString('en-GB')} of ${BOX.tampers.toLocaleString('en-GB')} changes to an AI’s record caught.`,
     `${gate[0]} of ${gate[1]} planted faults caught in this site’s own ${W.length} cores.`,
     `In this site’s own ${W.length} cores, ${gate[0]} of ${gate[1]} breaks were caught. In the checker’s own core, ${own.killed} of ${own.total}.`,
     // one core, three places
-    ISO.live === true ? `${Object.keys(MAN.files).length} /${MAN.count} Files of the engine, the same in all three. Sovereign Law, Sovereign Compliance and this page, byte for byte.` : `${Object.keys(MAN.files).length} /${MAN.count} Files of the engine, the same. This page runs Sovereign Law’s own, byte for byte.`,
-    `${LAW.s6.proven} /${LAW.s6.rows} Duties proven, from ${LAW.s6.regimes} books of rules. One engine reads them all.`,
-    `${json('vendor/sovereign-law/data/regimes/index.json').sets.length} Data files hold those rules. A new book of rules is a new data file. The engine is not touched.`,
-    `This page runs ${PINS.sources.reduce((n, s) => n + Object.keys(s.files).length, 0)} such files, byte for byte.`,
+    ISO.live === true ? `${Object.keys(MAN.files).length} /${MAN.count} Files of the engine, the same in all three places, byte for byte.` : `${Object.keys(MAN.files).length} /${MAN.count} Files of the engine, the same. This page runs Sovereign Law’s own, byte for byte.`,
+    // one core, three places: what the engine would not call itself in Sovereign Law, and the standards it reads as data in Sovereign Compliance
+    `${LAW.sample.by['For a person']} /${LAW.sample.docs} Test papers sent to a person. In Sovereign Law, the engine would not call them itself.`,
+    compOn ? `${json('vendor/sovereign-compliance/data/regimes/index.json').sets.length} Standards in Sovereign Compliance. A new one is a new data file: the engine is not touched.` : 'The same checker, in three places.',
+    'Make a receipt on this page, and one in Sovereign Law. Both name the same engine.',
+    `This site carries ${PINS.sources.reduce((n, s) => n + Object.keys(s.files).length, 0)} files that way.`,
     `Sovereign Law’s own: ${Object.keys(MAN.files).length} files, taken byte for byte.`,
     // what was built, and when each score was read
-    `We have built a lot: ${EST.nodes.length.toLocaleString('en-GB')} public builds, counted on ${longDate(EST.generated)}`,
+    `We have built a lot: ${EST.nodes.length.toLocaleString('en-GB')} public builds`,
+    `counted on ${longDate(EST.generated)}`,
     `The five small-AI scores were read on ${longDate(FL.read)}. Sovereign Law’s are from its run of ${longDate(LAW.at)}.` + (compOn ? ` Sovereign Compliance’s are from its run of ${longDate(COMP.at)}.` : ''),
     `${K.headline.was} → ${K.headline.now} right, on ${K.headline.of} problems.`,
     `${Cr.headline.was} → ${Cr.headline.now} right, on ${Cr.headline.of} problems.`,
@@ -222,11 +225,12 @@ test('every number on the page is the one its record gives', () => {
   // repository the engine was taken from
   const stats = [...shown(built).matchAll(/<div class="stat reveal"[^>]*>[\s\S]*?<\/a><\/div>/g)].map((m) => m[0]);
   assert.ok(stats.length >= 8);
-  const pinned = 'https://github.com/' + SLP.repo + '/tree/' + SLP.commit + '/';
+  const pinned = PINS.sources.filter((s) => s.commit && DOORS.doors.some((d) => d.repo === s.repo && d.public === true)).map((s) => 'https://github.com/' + s.repo + '/tree/' + s.commit + '/');
+  assert.ok(pinned.length >= 1 && pinned.some((p) => p.includes('/sovereign-law/')));
   for (const s of stats) {
     const m = /<a class="src" href="([^"]+)">/.exec(s);
     assert.ok(m, 'a result with no proof one click away');
-    assert.ok(/^https:\/\/sjgant80-hub\.github\.io\/[a-z-]+\/(#[a-z]+)?$/.test(m[1]) || m[1].startsWith(pinned), 'a result whose proof is not the estate\'s own: ' + m[1]);
+    assert.ok(/^https:\/\/sjgant80-hub\.github\.io\/[a-z-]+\/(#[a-z]+)?$/.test(m[1]) || pinned.some((p) => m[1].startsWith(p)), 'a result whose proof is not the estate\'s own: ' + m[1]);
   }
   assert.ok(!/[£€$]\s?\d/.test(text), 'a price on the page');
 });
@@ -245,7 +249,8 @@ test('every proof the page links to is a door that opened, and what is not live 
   for (const m of body.matchAll(/href="https:\/\/github\.com\/(sjgant80-hub\/[a-z0-9-]+)\/([^"]*)"/g)) {
     const d = DOORS.doors.find((x) => x.repo === m[1]);
     assert.ok(d && d.public === true, 'the page links to ' + m[1] + ', which the doors record does not show as public');
-    assert.ok(m[2].startsWith('tree/' + SLP.commit + '/'), 'a repository link that is not pinned to the commit vendored');
+    const pin = PINS.sources.find((s) => s.repo === m[1]);
+    assert.ok(pin && m[2].startsWith('tree/' + pin.commit + '/'), 'a repository link that is not pinned to the commit vendored');
   }
   // Sovereign Compliance: linked once its door opens; until then it is shown as sealing, in gold, with no link at all
   const iso = live.get('sovereign-compliance');
@@ -260,6 +265,27 @@ test('every proof the page links to is a door that opened, and what is not live 
     assert.ok(!body.includes('sealing now</span></span>') && !body.includes('<div class="use wait">'), 'a live product is still shown as sealing');
   }
   assert.ok(words(built).includes('opened when we last asked, on ' + longDate(DOORS.checked) + '.'));
+});
+
+test('the two walks of the page are said as their records have them: a real browser\'s, and the simulated buyers\'', () => {
+  const WL = json('site/data/walk-live.json'), WR = json('site/data/walk.json'), text = words(built);
+  // the browser's walk: what it walked, each step, and the browser's own count of requests
+  assert.equal(WL.url, 'https://www.ai-nativesolutions.com/', 'the record is of the live page');
+  assert.equal(WL.steps.length, WL.total); assert.equal(WL.steps.filter((s) => s.passed === true).length, WL.passed);
+  assert.ok(WL.total >= 30, 'the walk uses the whole page');
+  assert.ok(text.includes(`On ${longDate(WL.at)} a real browser used the live page as a visitor would. ${WL.passed} of ${WL.total} steps passed. It saw ${WL.requests} requests: ${WL.toAnotherSite} to another site, and ${WL.carryingAnythingUp} that carried anything up.`));
+  assert.equal(built.includes('<span class="bad">' + WL.passed + ' of ' + WL.total + ' steps passed.</span>'), WL.passed !== WL.total, 'a walk that did not pass whole is shown in red, and only then');
+  assert.equal(WL.engine, C.engineOf(MAN).kernels.slice(0, 12), 'the walk met the engine this build carries');
+  // the simulated buyers: who read, how many points, and what became of them, counted from the record
+  assert.equal(WR.v, 'ai-nativesolutions-walk/3');
+  assert.ok(WR.readers.length >= 4 && WR.fixed.every((f) => typeof f === 'string' && f.length > 30) && WR.not_real.every((n) => n.point && n.why && n.why.length > 30) && WR.waiting_on_the_owner.every((w) => typeof w === 'string' && w.length > 20));
+  assert.ok(WR.raised >= WR.fixed.length, 'more fixes than points raised');
+  assert.ok(text.includes(`On ${longDate(WR.at)} ${WR.readers.length} AI readers read this page cold: ${WR.readers.join(', ')}. They are not customers. They raised ${WR.raised} points, and each was checked against the page and its records. ${WR.fixed.length} fixes were made. The rest did not hold, and the record says why. ${WR.waiting_on_the_owner.length} older questions still wait for the owner, and are listed.`));
+  // each record holds exactly the fields it is meant to, and no address or path of any machine
+  assert.deepEqual(Object.keys(WL).sort(), ['_rule', 'at', 'carryingAnythingUp', 'engine', 'outsideLinksOpened', 'pass', 'passed', 'requests', 'scriptErrors', 'steps', 'toAnotherSite', 'total', 'url', 'v']);
+  assert.deepEqual(Object.keys(WR).sort(), ['also_fixed', 'at', 'fixed', 'not_real', 'note', 'page', 'raised', 'readers', 'v', 'waiting_on_the_owner', 'waiting_since']);
+  for (const s of WL.steps) assert.deepEqual(Object.keys(s).sort(), ['passed', 'step']);
+  for (const f of ['site/data/walk-live.json', 'site/data/walk.json']) assert.ok(!/localhost|127[.]0[.]0[.]1|[A-Z]:[\\/]|[/]Users[/]|[/]home[/]/.test(read(f)), f + ' holds an address or a path of a machine');
 });
 
 test('both credits are on the page word for word, in the footer and where the page says how it is built', () => {

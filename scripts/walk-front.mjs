@@ -5,8 +5,10 @@
 // words of its own, loads a PDF as the source, copies the result, saves the receipt, checks that receipt again, checks
 // a tampered copy, and looks at the page on a phone. The browser itself writes down every request the page makes, so
 // "nothing left your computer" has a witness that is not the page.
-//   node scripts/walk-front.mjs --url <url> [--out <file.json>] [--shots <dir>]
-// A step passes only on an explicit true.
+//   node scripts/walk-front.mjs --url <url> [--out <file.json>] [--shots <dir>] [--record <file.json>]
+// --out writes everything the walk saw; --record writes the short public record the page cites (site/data/walk-live.json):
+// what was walked, when, each step and whether it passed, and the browser's count of requests. It holds no timing, so
+// the same page walked again gives the same record. A step passes only on an explicit true.
 import { chrome, sleep } from './chrome.mjs';
 import { writeFileSync, mkdirSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -16,7 +18,7 @@ import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i < 0 ? d : process.argv[i + 1]; };
-const URL_ = arg('--url', 'http://127.0.0.1:8907/index.html'), OUT = arg('--out', null), SHOTS = arg('--shots', null);
+const URL_ = arg('--url', 'http://127.0.0.1:8907/index.html'), OUT = arg('--out', null), SHOTS = arg('--shots', null), RECORD = arg('--record', null);
 const origin = new URL(URL_).origin;
 const MAN = JSON.parse(readFileSync(join(root, 'vendor/sovereign-law/kernels/defensible/VENDOR-HASHES.json'), 'utf8'));
 const ENGINE = createHash('sha256').update(JSON.stringify(MAN.files), 'utf8').digest('hex').slice(0, 32);
@@ -168,4 +170,11 @@ try { rmSync(work, { recursive: true, force: true }); } catch { /* the temp fold
 result.steps = steps; result.passed = steps.filter((s) => s.ok).length; result.total = steps.length; result.pass = steps.every((s) => s.ok);
 console.log(`\nWALK ${result.pass ? 'PASS' : 'FAIL'}  ${result.passed}/${result.total} steps · requests ${result.requests} · to another site ${(result.offOrigin || []).length} · carrying anything up ${(result.withBody || []).length} · script errors ${(result.problems || []).length}`);
 if (OUT) { writeFileSync(OUT, JSON.stringify(result, null, 1) + '\n'); console.log('wrote ' + OUT); }
+if (RECORD) {
+  const record = { v: 'ai-nativesolutions-walk-live/1', _rule: 'A real headless Chrome used the front door as a visitor would (scripts/walk-front.mjs). The browser itself wrote down every request the page made. Not a customer, and not a person: a machine pressing every control.',
+    url: URL_, at: result.at, engine: result.engine, pass: result.pass, passed: result.passed, total: result.total,
+    requests: result.requests, toAnotherSite: (result.offOrigin || []).length + result.phoneRequests.offOrigin, carryingAnythingUp: (result.withBody || []).length + result.phoneRequests.withBody, scriptErrors: (result.problems || []).length,
+    outsideLinksOpened: result.links, steps: steps.map((s) => ({ step: s.name, passed: s.ok })) };
+  writeFileSync(RECORD, JSON.stringify(record, null, 1) + '\n'); console.log('wrote ' + RECORD);
+}
 process.exit(result.pass ? 0 : 1);

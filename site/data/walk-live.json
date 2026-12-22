@@ -1,0 +1,173 @@
+{
+ "v": "ai-nativesolutions-walk-live/1",
+ "_rule": "A real headless Chrome used the front door as a visitor would (scripts/walk-front.mjs). The browser itself wrote down every request the page made. Not a customer, and not a person: a machine pressing every control.",
+ "url": "https://www.ai-nativesolutions.com/",
+ "at": "2026-12-22",
+ "engine": "67a9bf1100e0",
+ "pass": true,
+ "passed": 39,
+ "total": 39,
+ "requests": 31,
+ "toAnotherSite": 0,
+ "carryingAnythingUp": 0,
+ "scriptErrors": 0,
+ "outsideLinksOpened": 18,
+ "steps": [
+  {
+   "step": "the checker starts by itself and shows the example checked",
+   "passed": true
+  },
+  {
+   "step": "the page loads with no script error",
+   "passed": true
+  },
+  {
+   "step": "the working checker is on the first screen (its top is in view before any scroll)",
+   "passed": true
+  },
+  {
+   "step": "the first screen says what the company is (the headline and one plain line)",
+   "passed": true
+  },
+  {
+   "step": "the example shows a line cited, a claim refused and a half-quote to read",
+   "passed": true
+  },
+  {
+   "step": "a supported claim shows the source's own line, with where it is",
+   "passed": true
+  },
+  {
+   "step": "a refused claim shows no line at all",
+   "passed": true
+  },
+  {
+   "step": "a half-quote the source denies is marked as coming after a \"not\"",
+   "passed": true
+  },
+  {
+   "step": "it says how many claims it checked, and where",
+   "passed": true
+  },
+  {
+   "step": "it says nothing left the computer, read from the counter",
+   "passed": true
+  },
+  {
+   "step": "press Check it on words of our own: each claim gets its own answer",
+   "passed": true
+  },
+  {
+   "step": "Ctrl+Enter in a box runs the check too",
+   "passed": true
+  },
+  {
+   "step": "Copy the result: the text names each claim, its answer, the line, and the engine",
+   "passed": true
+  },
+  {
+   "step": "Download the receipt: a small file that carries the engine's own receipt and the source",
+   "passed": true
+  },
+  {
+   "step": "the receipt names the same engine the page prints beside the checker",
+   "passed": true
+  },
+  {
+   "step": "Start again empties both boxes",
+   "passed": true
+  },
+  {
+   "step": "Check a receipt: the saved file holds, and its source and claims come back",
+   "passed": true
+  },
+  {
+   "step": "a receipt with one word changed is caught",
+   "passed": true
+  },
+  {
+   "step": "a file that is not a receipt is said not to be one",
+   "passed": true
+  },
+  {
+   "step": "Load a file: a PDF is read here, and a claim is cited to its page and line",
+   "passed": true
+  },
+  {
+   "step": "a receipt made from a file carries no copy of the file, and still checks against it",
+   "passed": true
+  },
+  {
+   "step": "Paste words instead: the box comes back, and a receipt made from the file no longer matches",
+   "passed": true
+  },
+  {
+   "step": "the counter at the top says nothing was sent",
+   "passed": true
+  },
+  {
+   "step": "the counter opens, and says so in a sentence",
+   "passed": true
+  },
+  {
+   "step": "the browser saw no request to any other site, through the whole walk",
+   "passed": true
+  },
+  {
+   "step": "the browser saw no request that carried anything up",
+   "passed": true
+  },
+  {
+   "step": "every expander opens and holds words",
+   "passed": true
+  },
+  {
+   "step": "both credits are in the footer and in how it is built",
+   "passed": true
+  },
+  {
+   "step": "the visitor's own check is a face of the crystal",
+   "passed": true
+  },
+  {
+   "step": "every outside link on the page opens (18 of them)",
+   "passed": true
+  },
+  {
+   "step": "every link to another page of this site opens (9 of them)",
+   "passed": true
+  },
+  {
+   "step": "no script error through the whole walk",
+   "passed": true
+  },
+  {
+   "step": "on a phone: the checker starts and shows the example checked",
+   "passed": true
+  },
+  {
+   "step": "on a phone: nothing spills off the side",
+   "passed": true
+  },
+  {
+   "step": "on a phone: the checker begins on the first screen",
+   "passed": true
+  },
+  {
+   "step": "on a phone: every button is big enough to press (40 px or more)",
+   "passed": true
+  },
+  {
+   "step": "on a phone: Check it works on words of our own",
+   "passed": true
+  },
+  {
+   "step": "on a phone: no script error",
+   "passed": true
+  },
+  {
+   "step": "on a phone: no request to another site, and none that carried anything up",
+   "passed": true
+  }
+ ]
+}
