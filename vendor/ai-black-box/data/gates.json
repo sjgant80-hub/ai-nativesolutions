@@ -1,0 +1,103 @@
+{
+ "witness": "v0.7",
+ "total": 473,
+ "killed": 473,
+ "clean": true,
+ "files": {
+  "src/hash.mjs": {
+   "total": 17,
+   "killed": 17,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/wots.mjs": {
+   "total": 12,
+   "killed": 12,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/record.mjs": {
+   "total": 69,
+   "killed": 69,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/forensics.mjs": {
+   "total": 37,
+   "killed": 37,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/tamper.mjs": {
+   "total": 24,
+   "killed": 24,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/synth.mjs": {
+   "total": 17,
+   "killed": 17,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/run.mjs": {
+   "total": 86,
+   "killed": 86,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 46,
+   "killed": 46,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/cost.mjs": {
+   "total": 11,
+   "killed": 11,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims2.mjs": {
+   "total": 14,
+   "killed": 14,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/round2.mjs": {
+   "total": 24,
+   "killed": 24,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims3.mjs": {
+   "total": 21,
+   "killed": 21,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/erase.mjs": {
+   "total": 67,
+   "killed": 67,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/round3.mjs": {
+   "total": 25,
+   "killed": 25,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/light/**": "LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/light.test.mjs) and its store shim, byte for byte; the shim is mutation-gated in house-standard, the codec in konomi-tongue"
+ }
+}

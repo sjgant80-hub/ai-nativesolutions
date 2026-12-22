@@ -73,7 +73,7 @@ test('every module of the front door parses', () => {
 test('every element the code reaches for is on the page', () => {
   const ids = new Set([...page.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   // the short front door's own two modules reach for its own page: site/front.test.mjs holds them to it
-  for (const f of code.filter((x) => !/^site\/front(-ask)?\.mjs$/.test(x))) for (const m of read(f).matchAll(/\$\('([^']+)'\)|getElementById\('([^']+)'\)/g)) {
+  for (const f of code.filter((x) => !/^site\/front(-check)?\.mjs$/.test(x))) for (const m of read(f).matchAll(/\$\('([^']+)'\)|getElementById\('([^']+)'\)/g)) {
     const id = m[1] || m[2];
     assert.ok(ids.has(id) || /^(law-|stat-)/.test(id), f + ' looks for #' + id + ', which the page does not have');
   }

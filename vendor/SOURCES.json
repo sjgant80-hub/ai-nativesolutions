@@ -78,6 +78,83 @@
       }
     },
     {
+      "id": "sovereign-law",
+      "repo": "sjgant80-hub/sovereign-law",
+      "commit": "f768b7d1442032054627c0755445352ae74ba029",
+      "licence": "MIT",
+      "what": "Sovereign Law's engine, whole and byte for byte: the reader, the review that quotes a line or refuses, the receipt, its exact sums and LIGHT; the list of its file fingerprints; and the records of its newest run",
+      "files": {
+        "kernels/defensible/VENDOR-HASHES.json": "4a5ed0519125f7c448a94faa9b518255da30c94b244eb9aafd29546b8ef81f8c",
+        "kernels/defensible/src/claims.mjs": "e3c7144fc95ef44cf970bfb3f1628bd66f33ac253eaed1d632e53ab8642876e0",
+        "kernels/defensible/src/inflate.mjs": "c8bdc18b3dd2583635a7e050c00ba1a246fbf2adeba49783b3a37e393c71e36b",
+        "kernels/defensible/src/pdffont.mjs": "eda92fb8e374cc5ba9df30b647fe54cea2d4c3be53023d80a7d0585498178894",
+        "kernels/defensible/src/pdfsyntax.mjs": "58e9796d6f9b2c6ad4979727936ef502d718cb6b53a74f3b6c961ae5bb5d251f",
+        "kernels/defensible/src/pdftext.mjs": "ea6d05e901726ff00153912ec7c2000b72ca9799796053528412a5b6f8faa609",
+        "kernels/defensible/src/protocol.mjs": "cb92b065bc5bd5ff6aa66599bb9bed8aececa6fe20947675b3d8a3eabfee81c2",
+        "kernels/defensible/src/read.mjs": "834d09c4145807868891997ac982e9bdfc1c2bbc6501e329ed5a12076d665826",
+        "kernels/defensible/src/receipt.mjs": "8a4b21113270fd297a4b9bdb1a11c9d6d79a056e33f757a59204a7ffb05139fd",
+        "kernels/defensible/src/review.mjs": "d78b37b910d6af5f602fe395976441d142da64e3de4c1cb6613f2d50733e197f",
+        "kernels/defensible/src/scale.mjs": "f6ef8ad4378ac506d09918ff74723f22b093bd6d4a1ea8c55e077a88fb422687",
+        "kernels/defensible/vendor/fifth-number/SOURCE.json": "96cba1963afd2233eb0621738d125678bec1fdf71d0b58a49df0162b91ee5a20",
+        "kernels/defensible/vendor/fifth-number/src/cd.mjs": "09e55382e0a46bb8ac3179275017616c7266fc4cc53f70bacb5297d8dd80ff79",
+        "kernels/defensible/vendor/fifth-number/src/rat.mjs": "4be41a4b002ae4ba423da924a5e5d09f96397715387a45ac447740fd8b5cf396",
+        "kernels/defensible/vendor/fifth-number/src/rng.mjs": "7ec0df4f6162e4b8a51b38abd69e0d8b9165d6757d5351acf7db5c90effd7525",
+        "kernels/defensible/vendor/fifth-number/src/seam.mjs": "7d7578d12f5111eb4f244a9078ce4b5725a1fc79beee26aeaa9e77c8df1b317d",
+        "kernels/defensible/vendor/fifth-number/src/value.mjs": "e9f24730d2d8668aa810b4e3175c87ff2cf97c7c9594e7c67957fe583272daaf",
+        "kernels/defensible/vendor/fifth-number/src/zerodiv.mjs": "e24da4f8752904edc1927ccf135218e2d25cd8dc28b827f14c591f4b8df81ca6",
+        "kernels/defensible/vendor/light/NOTICE": "b169e40912aaaa0ed06798f4b7fd238180aa206423257f6965fd49251770e88e",
+        "kernels/defensible/vendor/light/SOURCE.json": "6da106d41b39e7ef7f13a2d1fcde492d812c1ce9d507803acf5afad807ef41e2",
+        "kernels/defensible/vendor/light/codec.mjs": "4f018272a05989fe8fbd0f675e0460b35365710a174a88dbf628165ef21f431d",
+        "kernels/defensible/vendor/light/dict/v2.dict": "f19acf389a8ea75d8b568553b4f7d3ddd0a54a508b084e103fb647b33fb417bf",
+        "kernels/defensible/vendor/light/light-store.mjs": "dad9f715d71b9510924f360af5446873f898937a9c10403dc066d897ee33d5e8",
+        "kernels/defensible/vendor/light/packet.mjs": "d565bdabdbfc063bf952d1e20cdb14c5564041667c60a560a56f930aff6e5245",
+        "kernels/defensible/vendor/light/sha256.mjs": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1",
+        "kernels/defensible/vendor/light/vault.mjs": "827cc46f9782911a7a67a44733bdebb4bd3f3f35de8287afd9b4b064b3f7d0ad",
+        "data/run.json": "42a0553dec53bea7d0c0b3ef29b3450238170fe7d57b8fa5f65ff2927c7a4b09",
+        "data/published.json": "a25e94bf766fe651c6e2deaa2144e474f2ce3d708893c89e06ec60ec2d21b2cf",
+        "data/gates.json": "3ef1c9cb39bfce00503d320b95c85666587f3683eeda36c0d2dc85c39d7bdfa1",
+        "data/regimes/index.json": "c3b9462e86f1b303c33cfe48f67201e9a8a8ef994d5398e8d14de0d3622d107b"
+      }
+    },
+    {
+      "id": "sovereign-compliance",
+      "repo": "sjgant80-hub/sovereign-compliance",
+      "commit": "935c6d026d4fc7c5c0d784065c991bc8f70308bf",
+      "licence": "MIT",
+      "what": "Sovereign Compliance: its own list of the engine's file fingerprints (the same engine, by that list), and the records of its newest run",
+      "files": {
+        "kernels/defensible/VENDOR-HASHES.json": "4a5ed0519125f7c448a94faa9b518255da30c94b244eb9aafd29546b8ef81f8c",
+        "data/run.json": "0db8171cf66d6a834ca29e96efd63db74ecec5d64315a5849a576083f9010986",
+        "data/published.json": "154d0f6b10d7db242366e9bbc7a91db8223225b0649b14f1ccd87e09dd71f9c5",
+        "data/gates.json": "7f880c6ce0980d581794a7c6a6e9d6a78972c50ea2b7f962d20526c8779d315b",
+        "data/regimes/index.json": "2dfe8c2b97277ac4b02de0303ce8705401fe397bbada8a015895aa17a894faf6"
+      }
+    },
+    {
+      "id": "ai-black-box",
+      "repo": "sjgant80-hub/ai-black-box",
+      "commit": "5907eb8c6a63f908e125d0654b84203579240655",
+      "licence": "MIT",
+      "what": "The AI Black Box: the record of its sealed run, whether that run is published, and its gate",
+      "files": {
+        "data/run.json": "1c7bf826c2061576936f386b79a9bd9d157cf6d795e31059989287d474cfc4d3",
+        "data/published.json": "e55839c2bc78fc8f8f3f917b0e1e929f99bebf63291ae065458334ece52f7484",
+        "data/gates.json": "d83835c6009ac214fb19aae2779bf55bd439d60d296a90248ebc63f9813bea63"
+      }
+    },
+    {
+      "id": "git-revert-for-ai",
+      "repo": "sjgant80-hub/git-revert-for-ai",
+      "commit": "aef3603776aaedc80e972f5b24ba2d4395a572f4",
+      "licence": "MIT",
+      "what": "Git Revert for AI: the record of its sealed erasure run, which runs are published, and its gate",
+      "files": {
+        "data/run-e1.json": "69882efa896c450a76430964a31353989e9b83d9b14922f4eaa3f6a0e6b7c301",
+        "data/published.json": "ff77675bd3df8e3d537da49287c52c96f21fe1b06a047566dc2e0d8a2e905d06",
+        "data/gates.json": "b974e7ba16a9ced93346550b110af4cdb938265151faad5aa92f62fb5c6bb2d0"
+      }
+    },
+    {
       "id": "brotli-wasm",
       "version": "3.0.1",
       "from": "https://cdn.jsdelivr.net/npm/brotli-wasm@3.0.1/",

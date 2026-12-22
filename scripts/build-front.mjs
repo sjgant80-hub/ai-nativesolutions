@@ -13,12 +13,15 @@
 //   node scripts/build-front.mjs                       build index.html + deep.html + site/data/bundle.mjs
 //   node scripts/build-front.mjs --check               fail if either differs from what the sources give (CI)
 //   node scripts/build-front.mjs --estate <index.json> first refresh site/data/estate.json from the estate index
+//   node scripts/build-front.mjs --doors               first ask each page the front door links to as proof whether it
+//                                                      answers, and write site/data/doors.json (see 1b)
 //   node scripts/build-front.mjs --out living.html     write the front door under another name (staging)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import E from '../site/kernel/estate.mjs';
 import R from '../site/kernel/race.mjs';
+import CHK from '../site/kernel/claimcheck.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k) => { const i = process.argv.indexOf(k); return i === -1 ? null : process.argv[i + 1] || ''; };
@@ -71,6 +74,31 @@ if (arg('--estate') !== null) {
 if (!existsSync(estatePath)) refuse('site/data/estate.json is missing: run with --estate <index.json> once');
 const estateRaw = json('site/data/estate.json');
 if (!Array.isArray(estateRaw.nodes) || estateRaw.nodes.length < 100) refuse('site/data/estate.json looks thin');
+
+// ── 1b · the doors: the estate's own pages the front door links to as proof (only when asked, like the estate) ──
+// A front door links only to doors that open. site/data/doors.json lists each page it may link to; --doors asks
+// each one, now, whether it answers (only a 200 counts), and asks GitHub whether its repository is public (a link
+// to a commit in a private repository would open for nobody). A door marked "wait" may be shut: the page then shows
+// it as sealing, with no link. CI has no say in what is live: it checks the page against the committed record.
+const doorsPath = join(root, 'site', 'data', 'doors.json');
+if (process.argv.includes('--doors')) {
+  const rec = json('site/data/doors.json');
+  const ask = async (url, init) => { for (let attempt = 0; attempt < 2; attempt++) { try { const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20000), ...init }); if (r.status !== 0) return r.status; } catch { /* try once more */ } } return 0; };
+  for (const d of rec.doors) {
+    d.live = (await ask(d.url)) === 200;
+    if (d.repo) {
+      const s = await ask('https://api.github.com/repos/' + d.repo, { headers: { 'user-agent': 'ai-nativesolutions-build', accept: 'application/vnd.github+json' } });
+      if (s !== 200 && s !== 404) refuse('GitHub did not say whether ' + d.repo + ' is public (it answered ' + s + '). Nothing written.');
+      d.public = s === 200;
+    }
+  }
+  const shut = rec.doors.filter((d) => !d.live);
+  if (shut.length > rec.doors.length / 2) refuse('only ' + (rec.doors.length - shut.length) + ' of ' + rec.doors.length + ' doors answered: the network, not the estate, is the likely cause. Nothing written.');
+  rec.checked = new Date().toISOString().slice(0, 10);
+  writeFileSync(doorsPath, JSON.stringify(rec, null, 1) + '\n');
+  console.log('doors.json — ' + rec.doors.length + ' doors asked, ' + (rec.doors.length - shut.length) + ' answered' + (shut.length ? '; shut: ' + shut.map((d) => d.id + (d.wait ? ' (waited for)' : '')).join(', ') : ''));
+}
+if (!existsSync(doorsPath)) refuse('site/data/doors.json is missing');
 
 // ── 2 · the sources ─────────────────────────────────────────────────────────────────────────────────────────────
 const F = json('media/film/facts.json'), STATS = json('site/data/stats.json'), ORG = json('site/data/organs.json');
@@ -174,8 +202,11 @@ function fill(file, blocks) {
 }
 const page = fill('site/page.html', BLOCKS);
 
-// ── 3b · the front door: the newest builds' results, each read from the page that proves it (vendored, pinned) ──
-const FL = json('vendor/house-standard/data/flagships.json'), DOCDEC = json('vendor/docdecdemo/demo-data.json');
+// ── 3b · the front door ─────────────────────────────────────────────────────────────────────────────────────────
+// Every number on it is read from a pinned record: the house standard's record of the small-AI builds, the records
+// of Sovereign Law, the AI Black Box and Git Revert for AI (each vendored at the commit GitHub holds), the facts
+// file, this site's own gate record, and the doors record (which of the estate's pages answered when last asked).
+const FL = json('vendor/house-standard/data/flagships.json');
 const flag = (repo) => { const b = (FL.builds || []).find((x) => x.repo === repo); if (!b) refuse('the flagship record has no ' + repo); return b; };
 const extra = (b, key) => { const x = b.extra.find((e) => e.key === key); if (!x) refuse(b.repo + ' states no "' + key + '" on its page'); return x; };
 const V = flag('the-verifier-set'), C = flag('the-crystal'), K = flag('the-climb'), S = flag('the-seed'), L = flag('the-distillation');
@@ -194,11 +225,6 @@ const unans = extra(V, 'unanswerable'), forged = extra(C, 'forged'), sealed = ex
 const receipts = stat(arrow(unans.value, unans.after), '<b>Made-up answers.</b> We asked ' + unans.of + ' questions that have no answer. Alone, the AI made one up ' + esc(unans.value) + ' times. With the checker: ' + (unans.after === '0' ? 'never' : esc(unans.after) + ' times') + '.', V.live, 'proof: The Verifier Set', 1, 'Made-up answers: ' + unans.value + ' alone, ' + unans.after + ' with the checker')
   + stat(arrow(V.headline.was, V.headline.now), '<b>Handled right, out of ' + V.headline.of + '.</b> Alone it got ' + esc(V.headline.was) + '. With the checker it got ' + esc(V.headline.now) + '. For ' + unans.of + ' of them, the right thing was to say “I can’t tell”.', V.live, 'proof: The Verifier Set', 1, 'Handled right: ' + V.headline.was + ' alone, ' + V.headline.now + ' with the checker, of ' + V.headline.of)
   + stat('<span class="' + (forged.value === '0' ? 'now' : 'bad') + '">' + esc(forged.value) + '</span>' + small(num(forged.of)), '<b>Fakes that got through.</b> We threw ' + num(forged.of) + ' fake answers to sums at the checker. ' + (forged.value === '0' ? 'It caught them all.' : esc(forged.value) + ' got through.'), C.live, 'proof: The Crystal', forged.value === '0' ? 1 : 3, 'Fakes that got through: ' + forged.value + ' of ' + num(forged.of));
-// the same three results, in short, for the first screen: each one a link down to its full card and its proof
-const fig = (n, lab) => '\n      <a class="fig" href="#proof"><b>' + n + '</b><span>' + lab + '</span></a>';
-const strip = fig(esc(unans.value) + ' → ' + esc(unans.after), 'made-up answers, out of ' + unans.of)
-  + fig(esc(V.headline.was) + ' → ' + esc(V.headline.now), 'handled right, out of ' + V.headline.of)
-  + fig(esc(forged.value) + ' of ' + num(forged.of), 'fake answers got past the checker');
 const SEALING = '<span class="tag gd">sealing now</span>';
 const dev = FL.dev && FL.dev.cold ? FL.dev.cold : null;
 const loop = (L.headline
@@ -222,29 +248,112 @@ const fails = failedBuilds.length
   ? failedBuilds.map((b) => esc(b.name) + ' failed ' + b.claims.fail + ' of its ' + b.claims.n + ' goals.').join(' ') + ' Each failed goal is still on its page, in red. <a href="deep.html#receipts">The long version lists more.</a>'
   : 'None of these five has a failed goal so far. When one fails, it stays on its page, in red. <a href="deep.html#receipts">The long version lists older ones.</a>';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(FL.read));
-if (!day) refuse('the flagship record carries no date');
-// the question box's own full test, from its record: what each did with the questions the pages cannot answer
-const DD = DOCDEC.measured && DOCDEC.measured.docdec, RAG = DOCDEC.measured && DOCDEC.measured.vectorRag;
-if (!DD || !RAG || DD.unanswerable.total !== RAG.unanswerable.total || DD.unanswerable.abstained + DD.unanswerable.answered !== DD.unanswerable.total) refuse('the question box\'s record does not add up');
-if (!DD.answerable || !RAG.answerable || DD.answerable.total !== RAG.answerable.total || DD.answerable.right + DD.answerable.wrong + DD.answerable.abstained !== DD.answerable.total || RAG.answerable.right + RAG.answerable.wrong + RAG.answerable.abstained !== RAG.answerable.total) refuse('the question box\'s record of the questions with an answer does not add up');
-const askScore = '<b>The whole test:</b> ' + DD.unanswerable.total + ' questions the pages cannot answer, and ' + DD.answerable.total + ' they can. On the ' + DD.unanswerable.total + ', the plain search answered ' + (RAG.unanswerable.answered === RAG.unanswerable.total ? 'all ' : '') + RAG.unanswerable.answered + '. Ours said “I can’t tell” to ' + DD.unanswerable.abstained + '. It still answered ' + DD.unanswerable.answered + ' that it should not have.</p><p class="ask-score">On the ' + DD.answerable.total + ', ours got ' + DD.answerable.right + ' right and ' + DD.answerable.wrong + ' wrong, and held back on ' + DD.answerable.abstained + '. The plain search got ' + RAG.answerable.right + ' right and ' + RAG.answerable.wrong + ' wrong.';
-const kept = { wrong: (DOCDEC.demoQuestions || []).filter((q) => q.label === 'dd-missed' || q.label === 'dd-hallucinated').length, all: (DOCDEC.demoQuestions || []).length };
-if (kept.all !== 12 || kept.wrong !== 4) refuse('the question box\'s kept questions changed: the page says twelve, and four that ours gets wrong');
+const longDate = (s, what) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s)); if (!m) refuse(what + ' carries no date'); return Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] + ' ' + m[1]; };
 const houseCss = read('vendor/house-standard/kit/house.css').trim();
 if (houseCss.includes('</style')) refuse('the house style sheet cannot be put on the page as it is');
 // the honest line about the learning test: what the record holds, and no more
 const learnLine = L.headline
   ? 'The learning test has been run ' + TIMES + '. ' + (ROUND === 1 ? 'It got ' : 'In round ' + ROUND + ' it got ') + esc(L.headline.was) + ' right ' + before + ' and ' + esc(L.headline.now) + ' after, on ' + L.headline.of + ' new problems. ' + (KEPT ? '' : 'It did not get better, so that round was dropped and the learning stopped. ') + 'That is one kind of problem. Its own page shows every round, and where it did not get better.'
   : 'The learning test is still running. Its score goes on this page when it is done, pass or fail.';
+
+// the checker on the first screen is Sovereign Law's own engine: the commit it was taken at, the list of its file
+// hashes, and its name as Sovereign Law's console works it out. The build stops unless every file vendored here is,
+// by its pin, the file that list names.
+const SLP = pins.sources.find((s) => s.id === 'sovereign-law');
+if (!SLP || !/^[0-9a-f]{40}$/.test(SLP.commit || '')) refuse('vendor/SOURCES.json holds no pinned Sovereign Law: run node scripts/vendor-site.mjs --only sovereign-law');
+const MAN = json('vendor/sovereign-law/kernels/defensible/VENDOR-HASHES.json');
+const engineFiles = Object.keys(MAN.files || {});
+if (engineFiles.length === 0 || MAN.count !== engineFiles.length || engineFiles.some((f) => SLP.files['kernels/defensible/' + f] !== MAN.files[f])) refuse('the engine vendored from Sovereign Law is not, file for file, the one its own list names');
+const ENGINE = CHK.engineOf(MAN).kernels;
+if (!/^[0-9a-f]{32}$/.test(ENGINE)) refuse('the engine has no name');
+const slTree = (path) => 'https://github.com/' + SLP.repo + '/tree/' + SLP.commit + '/' + path;
+
+// the doors: a product is linked only if its page answered when last asked (1b)
+const DOORS = json('site/data/doors.json');
+const doorOf = (id) => { const d = (DOORS.doors || []).find((x) => x.id === id); if (!d || typeof d.url !== 'string') refuse('site/data/doors.json has no door "' + id + '"'); return d; };
+const askedOn = longDate(DOORS.checked, 'the doors record');
+const ISO = doorOf('sovereign-compliance'), lawDoor = doorOf('sovereign-law');
+const isoDoor = ISO.live === true
+  ? '<a class="go" href="' + esc(ISO.url) + '"' + face(1, 'Governance: Sovereign Compliance is live') + '>Open Sovereign Compliance →</a>'
+  : '<a class="go" href="' + esc(lawDoor.url) + '#matrix">See the rules Sovereign Law proves →</a><span class="go wait"' + face(2, 'Governance: Sovereign Compliance is sealing now') + '>Sovereign Compliance: ' + SEALING + '</span>';
+const isoUse = ISO.live === true
+  ? '<a class="use" href="' + esc(ISO.url) + '"><b>Sovereign Compliance</b><span>rules for ISO and audits</span><span class="tag cy">live</span></a>'
+  : '<div class="use wait"><b>Sovereign Compliance</b><span>rules for ISO and audits</span>' + SEALING + '</div>';
+const isoLine = ISO.live === true
+  ? 'Each product named on this page is live. Each of its links opened when we last asked, on ' + askedOn + '.'
+  : 'Sovereign Compliance is not live yet. Its page opens when its tests are in. Until then it has no link here. Each other link on this page opened when we last asked, on ' + askedOn + '.';
+
+// each product's own record, at the commit pinned: a figure is shown only when that product says its run is published
+const LAW = { run: json('vendor/sovereign-law/data/run.json'), pub: json('vendor/sovereign-law/data/published.json'), regimes: json('vendor/sovereign-law/data/regimes/index.json') };
+const BOX = { run: json('vendor/ai-black-box/data/run.json'), pub: json('vendor/ai-black-box/data/published.json') };
+const REV = { run: json('vendor/git-revert-for-ai/data/run-e1.json'), pub: json('vendor/git-revert-for-ai/data/published.json') };
+// Sovereign Compliance: its own list of the engine's files must be, file for file, Sovereign Law's (one engine in both).
+// If it ever is not, "the same checker, in three places" is no longer true: the build stops and the page is rewritten
+const COMP = { run: json('vendor/sovereign-compliance/data/run.json'), pub: json('vendor/sovereign-compliance/data/published.json'), manifest: json('vendor/sovereign-compliance/kernels/defensible/VENDOR-HASHES.json') };
+if (Object.keys(COMP.manifest.files || {}).length !== engineFiles.length || engineFiles.some((f) => COMP.manifest.files[f] !== MAN.files[f])) refuse('Sovereign Compliance does not carry, file for file, the engine Sovereign Law carries: the front door says it is the same checker in three places, and that must be rewritten');
+const whole = (...n) => n.every((x) => Number.isInteger(x) && x >= 0);
+const notYet = 'Its newest run is ' + SEALING + '.';
+const lawOn = LAW.pub.run === true, ls = LAW.run.sample || {}, l6 = LAW.run.s6 || {}, lawSets = Array.isArray(LAW.regimes.sets) ? LAW.regimes.sets : [];
+if (lawOn && !whole(ls.docs, ls.citations, ls.invented, l6.rows, l6.proven, l6.regimes)) refuse('Sovereign Law\'s published run does not hold the figures the front door shows');
+if (lawSets.length === 0) refuse('Sovereign Law\'s record names no set of rules');
+const lawChip = lawOn ? '<b>' + ls.citations + '</b> quotes across ' + ls.docs + ' test papers. <b' + (ls.invented === 0 ? '' : ' class="bad"') + '>' + ls.invented + '</b> made up.' : notYet;
+const lawRules = lawOn ? '<b>' + l6.proven + ' of ' + l6.rows + '</b> duties proven, from ' + l6.regimes + ' books of rules.' : notYet;
+const cby = (COMP.run.sample || {}).by || {}, cs4 = COMP.run.s4 || {}, chard = (COMP.run.s5 || {}).hard || {}, compOn = ISO.live === true && COMP.pub.run === true;
+if (compOn && !(whole(cby.total, cby.evidenced, cby.refused, cby.toAPerson, cs4.standards) && cby.evidenced + cby.refused + cby.toAPerson === cby.total)) refuse('Sovereign Compliance\'s published run does not hold the figures the front door shows, or they do not add up');
+const rulesChip = compOn ? '<b>' + cby.total + '</b> duties across ' + cs4.standards + ' standards. In its test: ' + cby.evidenced + ' proven, ' + cby.refused + ' refused, ' + cby.toAPerson + ' sent to a person.' : ISO.live === true ? notYet : lawRules;
+const lawReds = Array.isArray((LAW.run.s3 || {}).reds) ? LAW.run.s3.reds.filter((r) => r && typeof r.text === 'string' && r.text !== '') : [];
+const compRed = compOn && whole(chard.planted, chard.found) && chard.found < chard.planted
+  ? ' Sovereign Compliance keeps its own: <span class="bad">it found ' + chard.found + ' of ' + chard.planted + ' proofs that were written in other words.</span> It matches words, not meaning. <a href="' + esc(ISO.url) + '">See it on its page →</a>'
+  : '';
+const lawRedLine = (lawReds.length
+  ? 'Sovereign Law’s own record lists ' + lawReds.length + ': ' + lawReds.map((r) => '<span class="bad">“' + esc(r.text) + '”</span>').join('; and ') + '. <a href="' + esc(lawDoor.url) + '#reds">See them on its page →</a>'
+  : 'Sovereign Law’s record lists none today. <a href="' + esc(lawDoor.url) + '">See its page →</a>') + compRed;
+const runsOn = 'The five small-AI scores were read on ' + longDate(FL.read, 'the flagship record') + '. Sovereign Law’s are from its run of ' + longDate(LAW.run.at, 'Sovereign Law\'s run') + '.' + (compOn ? ' Sovereign Compliance’s are from its run of ' + longDate(COMP.run.at, 'Sovereign Compliance\'s run') + '.' : '');
+const b2 = (BOX.run.summary || {}).b2 || {}, boxOn = BOX.pub.run === true;
+if (boxOn && !(whole(b2.tampers, b2.caught) && b2.tampers > 0)) refuse('the AI Black Box\'s published run does not hold the figures the front door shows');
+const boxChip = boxOn ? '<b' + (b2.caught === b2.tampers ? '' : ' class="bad"') + '>' + num(b2.caught) + ' of ' + num(b2.tampers) + '</b> changes to an AI’s record caught.' : notYet;
+const people = Array.isArray(REV.run.people) ? REV.run.people : [], revOn = Array.isArray(REV.pub.parts) && REV.pub.parts.includes('e1');
+if (revOn && (people.length === 0 || people.some((p) => !p || typeof p.erased !== 'boolean' || typeof p.proved !== 'boolean'))) refuse('Git Revert for AI\'s published erasure run does not hold the figures the front door shows');
+const gone = people.filter((p) => p.erased === true && p.proved === true).length;
+const revertChip = revOn ? '<b' + (gone === people.length ? '' : ' class="bad"') + '>' + gone + ' of ' + people.length + '</b> test customers erased, and proven gone.' : notYet;
+// the mint's own receipt, from the facts file: it beat the AI it grew from and lost to a bigger one. The sentence says
+// both, so if the record ever says otherwise the build stops and the sentence is rewritten by a person
+if (!(whole(RR.probes, RR.vsBase.node, RR.vsBase.base, RR.vsBigger.node, RR.vsBigger.other) && RR.vsBase.node > RR.vsBase.base && RR.vsBigger.other > RR.vsBigger.node)) refuse('the mint receipt in facts.json changed: the front door\'s sentence about it must be rewritten');
+const mintChip = 'A small AI made there got <b>' + RR.vsBase.node + ' of ' + RR.probes + '</b> right. The AI it grew from got ' + RR.vsBase.base + '. <span class="bad">A bigger AI got ' + RR.vsBigger.other + ': ours lost.</span>';
+// this page's own gate: every site kernel, the checker's among them (site/data/witness.json, re-derived in CI)
+const ownGate = (witness.kernels || []).find((k) => k.file === 'site/kernel/claimcheck.mjs');
+if (!ownGate) refuse('site/data/witness.json has no record for the checker: run node scripts/gate-site.mjs <witness.mjs>');
+const gateChip = '<b' + (gateTotal[0] === gateTotal[1] ? '' : ' class="bad"') + '>' + gateTotal[0] + ' of ' + gateTotal[1] + '</b> planted faults caught in this site’s own ' + (witness.kernels || []).length + ' cores.';
+const gateLine = 'In this site’s own ' + (witness.kernels || []).length + ' cores, ' + gateTotal[0] + ' of ' + gateTotal[1] + ' breaks were caught. In the checker’s own core, ' + ownGate.killed + ' of ' + ownGate.total + '. <a href="deep.html#stat-gate">See each one →</a>';
+// one core, three places: the figures under the drawing
+const lego = stat('<span class="now">' + engineFiles.length + '</span>' + small(MAN.count), (ISO.live === true ? '<b>Files of the engine, the same in all three.</b> Sovereign Law, Sovereign Compliance and this page, byte for byte.' : '<b>Files of the engine, the same.</b> This page runs Sovereign Law’s own, byte for byte.'), slTree('kernels/defensible'), 'proof: the engine’s files', 1, 'One engine: ' + engineFiles.length + ' of ' + MAN.count + ' files the same, byte for byte')
+  + (lawOn
+    ? stat('<span class="now">' + l6.proven + '</span>' + small(l6.rows), '<b>Duties proven, from ' + l6.regimes + ' books of rules.</b> One engine reads them all.', lawDoor.url + '#matrix', 'proof: Sovereign Law', 1, l6.proven + ' of ' + l6.rows + ' duties proven, from ' + l6.regimes + ' books of rules')
+    : '\n      <div class="stat reveal"' + face(2, 'Sovereign Law’s newest run is sealing now') + '><div class="n"><span class="wait">—</span></div><div class="lab"><b>Duties proven.</b> Its newest run is being read again. The score goes here when it is done. ' + SEALING + '</div><a class="src" href="' + esc(lawDoor.url) + '#matrix">watch it: Sovereign Law ↗</a></div>')
+  + stat('<span class="now">' + lawSets.length + '</span>', '<b>Data files hold those rules.</b> A new book of rules is a new data file. The engine is not touched.', slTree('data/regimes'), 'proof: the rule files', 1, lawSets.length + ' data files hold the rules: the engine is not touched');
+
 const FRONT = {
   'HOUSE-STYLE': '<style>\n' + houseCss + '\n</style>',
-  'HERO-STRIP': strip + '\n    ', RECEIPTS: receipts + '\n    ', LOOP: loop + '\n    ', BUILDS: builds + '\n    ', 'SCHOOL-ROW': schoolRow,
-  REUSE: reuse + '% of its reading kept, in a speed test', FAILS: fails, 'READ-ON': Number(day[3]) + ' ' + MONTHS[Number(day[2]) - 1] + ' ' + day[1],
-  'DOC-N': String(DOCDEC.counts.paragraphs), 'LEARN-LINE': learnLine, 'ASK-SCORE': askScore, 'N-BUILDS': num(counted.builds), 'KONOMI-CREDIT': esc(F.credits.konomi) + '.',
-  'CREDIT-DSI': dsiCredit,
+  'ENGINE-ID': ENGINE.slice(0, 12), 'N-ENGINE': String(engineFiles.length), 'N-PINS': String(pinCount),
+  'LAW-CHIP': lawChip, 'RULES-CHIP': rulesChip, 'ISO-DOOR': isoDoor, 'ISO-USE': isoUse, 'ISO-LINE': isoLine,
+  'MINT-CHIP': mintChip, 'REVERT-CHIP': revertChip, 'BOX-CHIP': boxChip, 'GATE-CHIP': gateChip, 'GATE-LINE': gateLine,
+  LEGO: lego + '\n    ', RECEIPTS: receipts + '\n    ', LOOP: loop + '\n    ', BUILDS: builds + '\n    ', 'SCHOOL-ROW': schoolRow,
+  REUSE: reuse + '% of its reading kept, in a speed test', FAILS: fails, 'LAW-REDS': lawRedLine,
+  'RUNS-ON': runsOn, COUNTED: longDate(estateRaw.generated, 'the estate record'),
+  'LEARN-LINE': learnLine, 'N-BUILDS': num(counted.builds),
+  'KONOMI-CREDIT': esc(F.credits.konomi) + '.', 'CREDIT-GEP': esc(F.credits.garyDSIGEP), 'CREDIT-DSI': dsiCredit,
 };
 const front = fill('site/front.html', FRONT);
+// a front door links only to doors that open: every one of the estate's own pages it links to is on the doors record
+// as answering, and every repository it links to is on that record as public
+for (const m of front.slice(front.indexOf('<body>')).matchAll(/href="(https:\/\/sjgant80-hub\.github\.io\/([a-z0-9-]+)\/[^"]*)"/g)) {
+  const d = (DOORS.doors || []).find((x) => x.id === m[2]);
+  if (!d || d.live !== true) refuse('the front door links to ' + m[1] + ', which the doors record does not show as answering: run node scripts/build-front.mjs --doors');
+}
+for (const m of front.slice(front.indexOf('<body>')).matchAll(/href="(https:\/\/github\.com\/(sjgant80-hub\/[a-z0-9-]+)\/[^"]*)"/g)) {
+  const d = (DOORS.doors || []).find((x) => x.repo === m[2]);
+  if (!d || d.public !== true) refuse('the front door links to ' + m[1] + ', a repository the doors record does not show as public');
+}
 
 // ── 4 · the data module the page's code imports ─────────────────────────────────────────────────────────────────
 const bundle = '// site/data/bundle.mjs — GENERATED by scripts/build-front.mjs from the sources it names. Do not edit by hand.\n'

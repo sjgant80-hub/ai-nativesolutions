@@ -1,0 +1,32 @@
+{
+ "note": "byte-for-byte copies of fifth-number's gated kernels: exact whole-number arithmetic in a 16-part number system where some products vanish, which is how the review abstains (src/review.mjs). Held to these pins by test/vendor.test.mjs; each is mutation-gated in its own repository.",
+ "repo": "https://github.com/sjgant80-hub/fifth-number",
+ "live": "https://sjgant80-hub.github.io/fifth-number/",
+ "commit": "9d8222392e0206fd044aded048468fcb65b1ef78",
+ "files": {
+  "src/cd.mjs": {
+   "sha256": "09e55382e0a46bb8ac3179275017616c7266fc4cc53f70bacb5297d8dd80ff79",
+   "bytes": 3630
+  },
+  "src/rat.mjs": {
+   "sha256": "4be41a4b002ae4ba423da924a5e5d09f96397715387a45ac447740fd8b5cf396",
+   "bytes": 4402
+  },
+  "src/rng.mjs": {
+   "sha256": "7ec0df4f6162e4b8a51b38abd69e0d8b9165d6757d5351acf7db5c90effd7525",
+   "bytes": 397
+  },
+  "src/seam.mjs": {
+   "sha256": "7d7578d12f5111eb4f244a9078ce4b5725a1fc79beee26aeaa9e77c8df1b317d",
+   "bytes": 3671
+  },
+  "src/value.mjs": {
+   "sha256": "e9f24730d2d8668aa810b4e3175c87ff2cf97c7c9594e7c67957fe583272daaf",
+   "bytes": 5622
+  },
+  "src/zerodiv.mjs": {
+   "sha256": "e24da4f8752904edc1927ccf135218e2d25cd8dc28b827f14c591f4b8df81ca6",
+   "bytes": 4926
+  }
+ }
+}

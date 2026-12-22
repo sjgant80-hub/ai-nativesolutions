@@ -1,0 +1,33 @@
+{
+ "note": "sha256 of each Defensible kernel file, vendored byte-for-byte from the committed live product",
+ "source": "sjgant80-hub/defensible-review",
+ "commit": "9363786180d3c87b5dc65571576d800737606cef",
+ "count": 25,
+ "files": {
+  "src/claims.mjs": "e3c7144fc95ef44cf970bfb3f1628bd66f33ac253eaed1d632e53ab8642876e0",
+  "src/inflate.mjs": "c8bdc18b3dd2583635a7e050c00ba1a246fbf2adeba49783b3a37e393c71e36b",
+  "src/pdffont.mjs": "eda92fb8e374cc5ba9df30b647fe54cea2d4c3be53023d80a7d0585498178894",
+  "src/pdfsyntax.mjs": "58e9796d6f9b2c6ad4979727936ef502d718cb6b53a74f3b6c961ae5bb5d251f",
+  "src/pdftext.mjs": "ea6d05e901726ff00153912ec7c2000b72ca9799796053528412a5b6f8faa609",
+  "src/protocol.mjs": "cb92b065bc5bd5ff6aa66599bb9bed8aececa6fe20947675b3d8a3eabfee81c2",
+  "src/read.mjs": "834d09c4145807868891997ac982e9bdfc1c2bbc6501e329ed5a12076d665826",
+  "src/receipt.mjs": "8a4b21113270fd297a4b9bdb1a11c9d6d79a056e33f757a59204a7ffb05139fd",
+  "src/review.mjs": "d78b37b910d6af5f602fe395976441d142da64e3de4c1cb6613f2d50733e197f",
+  "src/scale.mjs": "f6ef8ad4378ac506d09918ff74723f22b093bd6d4a1ea8c55e077a88fb422687",
+  "vendor/fifth-number/SOURCE.json": "96cba1963afd2233eb0621738d125678bec1fdf71d0b58a49df0162b91ee5a20",
+  "vendor/fifth-number/src/cd.mjs": "09e55382e0a46bb8ac3179275017616c7266fc4cc53f70bacb5297d8dd80ff79",
+  "vendor/fifth-number/src/rat.mjs": "4be41a4b002ae4ba423da924a5e5d09f96397715387a45ac447740fd8b5cf396",
+  "vendor/fifth-number/src/rng.mjs": "7ec0df4f6162e4b8a51b38abd69e0d8b9165d6757d5351acf7db5c90effd7525",
+  "vendor/fifth-number/src/seam.mjs": "7d7578d12f5111eb4f244a9078ce4b5725a1fc79beee26aeaa9e77c8df1b317d",
+  "vendor/fifth-number/src/value.mjs": "e9f24730d2d8668aa810b4e3175c87ff2cf97c7c9594e7c67957fe583272daaf",
+  "vendor/fifth-number/src/zerodiv.mjs": "e24da4f8752904edc1927ccf135218e2d25cd8dc28b827f14c591f4b8df81ca6",
+  "vendor/light/codec.mjs": "4f018272a05989fe8fbd0f675e0460b35365710a174a88dbf628165ef21f431d",
+  "vendor/light/dict/v2.dict": "f19acf389a8ea75d8b568553b4f7d3ddd0a54a508b084e103fb647b33fb417bf",
+  "vendor/light/light-store.mjs": "dad9f715d71b9510924f360af5446873f898937a9c10403dc066d897ee33d5e8",
+  "vendor/light/NOTICE": "b169e40912aaaa0ed06798f4b7fd238180aa206423257f6965fd49251770e88e",
+  "vendor/light/packet.mjs": "d565bdabdbfc063bf952d1e20cdb14c5564041667c60a560a56f930aff6e5245",
+  "vendor/light/sha256.mjs": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1",
+  "vendor/light/SOURCE.json": "6da106d41b39e7ef7f13a2d1fcde492d812c1ce9d507803acf5afad807ef41e2",
+  "vendor/light/vault.mjs": "827cc46f9782911a7a67a44733bdebb4bd3f3f35de8287afd9b4b064b3f7d0ad"
+ }
+}

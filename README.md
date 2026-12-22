@@ -4,10 +4,16 @@
 
 The client-facing site, in two pages:
 
-- **The front door** (`index.html`): short, in plain words, on the house standard. A test holds it to two
-  checks from [the house standard](https://sjgant80-hub.github.io/house-standard/), vendored here: it is built the
-  house way, and a twelve-year-old can read it (school year 6 or below, short sentences, few long words, no trade
-  words). Every number on it is read from the page that proves it.
+- **The front door** (`index.html`): the company in one page, in plain words, on the house standard. Its first
+  screen is a working checker: a visitor pastes a source (or loads a PDF) and what someone says it says, and the
+  checker shows the line that says it, or refuses. The result can be copied, or saved as a receipt that checks again.
+  The engine is [Sovereign Law](https://sjgant80-hub.github.io/sovereign-law/)'s own, vendored whole and byte for
+  byte (`vendor/sovereign-law/`); this site adds only a small adapter (`site/kernel/claimcheck.mjs`, mutation-gated).
+  Below it: what the company is (you own it, you can check it, you can build on it), its four divisions on one base,
+  the same engine in three places, and the case. A test holds the page to two checks from
+  [the house standard](https://sjgant80-hub.github.io/house-standard/), vendored here: it is built the house way, and
+  a twelve-year-old can read it (school year 6 or below, short sentences, few long words, no trade words). Every
+  number on it is read from a pinned record, and every proof it links to is a page that answered when last asked.
 - **The long version** (`deep.html`): it runs the estate in the visitor's own browser, every demo and every number.
 
 Nothing a visitor types or drops on either page leaves their machine.
@@ -32,7 +38,14 @@ Nothing a visitor types or drops on either page leaves their machine.
   (public, non-archived, non-fork builds only; a private build can never enter it).
 - `node scripts/vendor-site.mjs` vendors the real kernels byte for byte from their repositories
   and pins each file by SHA-256 in `vendor/SOURCES.json`; `--check` verifies the pins. To bring the front door's
-  numbers up to date: `node scripts/vendor-site.mjs --only house-standard`, then build.
+  numbers up to date: `node scripts/vendor-site.mjs --only house-standard` (the small-AI builds), or
+  `--only sovereign-law`, `--only ai-black-box`, `--only git-revert-for-ai` (each takes what GitHub holds), then build.
+- `node scripts/build-front.mjs --doors` asks each page the front door links to as proof whether it answers, and
+  writes `site/data/doors.json`. A page that does not answer is never linked: one marked `wait` (the ISO engine,
+  until it is live) is shown as "sealing now" with no link. Run it, then build, when a new product goes live.
+- `node scripts/walk-front.mjs --url <url>` uses the front door as a visitor would, in a real headless Chrome: the
+  checker on the example and on its own words, a PDF as the source, copy, save, check a receipt again, a tampered
+  receipt, and a phone. The browser's own record of every request is the witness that nothing was sent.
 - `node scripts/gate-site.mjs <witness.mjs>` breaks the front door's own kernels on purpose
   (witness v0.6) and writes `site/data/witness.json`, which the page prints; CI re-derives it.
 - `node scripts/surface-gate.mjs` holds every page to the site's rules: no price anywhere,

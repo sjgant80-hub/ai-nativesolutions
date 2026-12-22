@@ -37,6 +37,15 @@
       "killed": 58,
       "total": 58,
       "survivors": []
+    },
+    {
+      "file": "site/kernel/claimcheck.mjs",
+      "what": "the checker on the first screen: a visitor's claims and source handed to Sovereign Law's own engine, and its result read back one claim at a time",
+      "sha256": "e2f5f70b9af7d497e7bcb61f7550fc180f005a32b17f3455cc34524e4684a905",
+      "testSha256": "dce063fb66255c09d5c1f658b2e01f6e5cdb0ce6375015009d49877b568cff92",
+      "killed": 41,
+      "total": 41,
+      "survivors": []
     }
   ]
 }

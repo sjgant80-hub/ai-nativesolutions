@@ -1,0 +1,81 @@
+{
+ "_rule": "The estate's own pages the front door links to as proof. `live` is what each page answered when it was last asked (node scripts/build-front.mjs --doors): only a 200 counts. The front door links to no page that is not listed here as answering. A door marked `wait` may be shut: the page then shows it as sealing now, with no link, until it answers. `public` says whether GitHub shows the repository to everyone: the front door links to a commit only in a repository marked public.",
+ "checked": "2026-12-22",
+ "doors": [
+  {
+   "id": "sovereign-law",
+   "name": "Sovereign Law",
+   "url": "https://sjgant80-hub.github.io/sovereign-law/",
+   "repo": "sjgant80-hub/sovereign-law",
+   "live": true,
+   "public": true
+  },
+  {
+   "id": "sovereign-compliance",
+   "name": "The ISO engine",
+   "url": "https://sjgant80-hub.github.io/sovereign-compliance/",
+   "wait": true,
+   "live": true
+  },
+  {
+   "id": "ai-black-box",
+   "name": "The AI Black Box",
+   "url": "https://sjgant80-hub.github.io/ai-black-box/",
+   "live": true
+  },
+  {
+   "id": "git-revert-for-ai",
+   "name": "Git Revert for AI",
+   "url": "https://sjgant80-hub.github.io/git-revert-for-ai/",
+   "live": true
+  },
+  {
+   "id": "fallforgemint",
+   "name": "FallForge Mint",
+   "url": "https://sjgant80-hub.github.io/fallforgemint/",
+   "live": true
+  },
+  {
+   "id": "witness",
+   "name": "The test of the tests",
+   "url": "https://sjgant80-hub.github.io/witness/",
+   "live": true
+  },
+  {
+   "id": "capability-router",
+   "name": "The capability router",
+   "url": "https://sjgant80-hub.github.io/capability-router/",
+   "live": true
+  },
+  {
+   "id": "the-verifier-set",
+   "name": "The Verifier Set",
+   "url": "https://sjgant80-hub.github.io/the-verifier-set/",
+   "live": true
+  },
+  {
+   "id": "the-crystal",
+   "name": "The Crystal",
+   "url": "https://sjgant80-hub.github.io/the-crystal/",
+   "live": true
+  },
+  {
+   "id": "the-climb",
+   "name": "The Climb",
+   "url": "https://sjgant80-hub.github.io/the-climb/",
+   "live": true
+  },
+  {
+   "id": "the-seed",
+   "name": "The Seed",
+   "url": "https://sjgant80-hub.github.io/the-seed/",
+   "live": true
+  },
+  {
+   "id": "the-distillation",
+   "name": "The Distillation",
+   "url": "https://sjgant80-hub.github.io/the-distillation/",
+   "live": true
+  }
+ ]
+}

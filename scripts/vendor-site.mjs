@@ -31,6 +31,25 @@ const SOURCES = [
     files: ['kernel.mjs', 'demo-data.json'] },
   { id: 'house-standard', repo: 'sjgant80-hub/house-standard', licence: 'MIT', what: 'the house kit (the crystal, the token sheet, the motion), the ship gate, the reading-age check, and the results of the newest builds as read from their own pages',
     files: ['kit/house.css', 'kit/crystal.js', 'kit/house.js', 'src/standard.mjs', 'src/plain.mjs', 'data/flagships.json'] },
+  // The checker on the front door's first screen is Sovereign Law's own engine, whole: the Defensible kernel it carries
+  // byte for byte (the reader, the review that cites a line or refuses, the receipt, its exact arithmetic and LIGHT),
+  // the list of that kernel's hashes, and the records of Sovereign Law's newest run. `ref` takes the commit GitHub
+  // holds (after a fetch), never a local checkout another session may be working in.
+  { id: 'sovereign-law', repo: 'sjgant80-hub/sovereign-law', licence: 'MIT', ref: 'origin/main', what: 'Sovereign Law\'s engine, whole and byte for byte: the reader, the review that quotes a line or refuses, the receipt, its exact sums and LIGHT; the list of its file fingerprints; and the records of its newest run',
+    files: ['kernels/defensible/VENDOR-HASHES.json',
+      'kernels/defensible/src/claims.mjs', 'kernels/defensible/src/inflate.mjs', 'kernels/defensible/src/pdffont.mjs', 'kernels/defensible/src/pdfsyntax.mjs', 'kernels/defensible/src/pdftext.mjs',
+      'kernels/defensible/src/protocol.mjs', 'kernels/defensible/src/read.mjs', 'kernels/defensible/src/receipt.mjs', 'kernels/defensible/src/review.mjs', 'kernels/defensible/src/scale.mjs',
+      'kernels/defensible/vendor/fifth-number/SOURCE.json', 'kernels/defensible/vendor/fifth-number/src/cd.mjs', 'kernels/defensible/vendor/fifth-number/src/rat.mjs', 'kernels/defensible/vendor/fifth-number/src/rng.mjs',
+      'kernels/defensible/vendor/fifth-number/src/seam.mjs', 'kernels/defensible/vendor/fifth-number/src/value.mjs', 'kernels/defensible/vendor/fifth-number/src/zerodiv.mjs',
+      'kernels/defensible/vendor/light/NOTICE', 'kernels/defensible/vendor/light/SOURCE.json', 'kernels/defensible/vendor/light/codec.mjs', 'kernels/defensible/vendor/light/dict/v2.dict',
+      'kernels/defensible/vendor/light/light-store.mjs', 'kernels/defensible/vendor/light/packet.mjs', 'kernels/defensible/vendor/light/sha256.mjs', 'kernels/defensible/vendor/light/vault.mjs',
+      'data/run.json', 'data/published.json', 'data/gates.json', 'data/regimes/index.json'] },
+  { id: 'sovereign-compliance', repo: 'sjgant80-hub/sovereign-compliance', licence: 'MIT', ref: 'origin/main', what: 'Sovereign Compliance: its own list of the engine\'s file fingerprints (the same engine, by that list), and the records of its newest run',
+    files: ['kernels/defensible/VENDOR-HASHES.json', 'data/run.json', 'data/published.json', 'data/gates.json', 'data/regimes/index.json'] },
+  { id: 'ai-black-box', repo: 'sjgant80-hub/ai-black-box', licence: 'MIT', ref: 'origin/main', what: 'The AI Black Box: the record of its sealed run, whether that run is published, and its gate',
+    files: ['data/run.json', 'data/published.json', 'data/gates.json'] },
+  { id: 'git-revert-for-ai', repo: 'sjgant80-hub/git-revert-for-ai', licence: 'MIT', ref: 'origin/main', what: 'Git Revert for AI: the record of its sealed erasure run, which runs are published, and its gate',
+    files: ['data/run-e1.json', 'data/published.json', 'data/gates.json'] },
 ];
 // third-party builds (downloaded once from the npm registry's CDN; pinned the same way)
 const THIRD = [
@@ -43,7 +62,8 @@ const THIRD = [
       '@fontsource-variable/hanken-grotesk@5.2.8/files/hanken-grotesk-latin-wght-normal.woff2', '@fontsource-variable/jetbrains-mono@5.2.8/files/jetbrains-mono-latin-wght-normal.woff2',
       '@fontsource-variable/fraunces@5.2.9/LICENSE', '@fontsource-variable/hanken-grotesk@5.2.8/LICENSE', '@fontsource-variable/jetbrains-mono@5.2.8/LICENSE'] },
 ];
-const LOCAL = { 'slm-suite': 'C:/Users/sjgan/slm-suite', 'konomi-tongue': 'C:/Users/sjgan/Downloads/konomi-tongue', liveware: 'C:/Users/sjgan/liveware', docdecdemo: 'C:/Users/sjgan/docdecdemo', 'house-standard': 'C:/Users/sjgan/house-standard' };
+const LOCAL = { 'slm-suite': 'C:/Users/sjgan/slm-suite', 'konomi-tongue': 'C:/Users/sjgan/Downloads/konomi-tongue', liveware: 'C:/Users/sjgan/liveware', docdecdemo: 'C:/Users/sjgan/docdecdemo', 'house-standard': 'C:/Users/sjgan/house-standard',
+  'sovereign-law': 'C:/Users/sjgan/sovereign-law', 'sovereign-compliance': 'C:/Users/sjgan/sovereign-compliance', 'ai-black-box': 'C:/Users/sjgan/ai-black-box', 'git-revert-for-ai': 'C:/Users/sjgan/git-revert-for-ai' };
 const destOf = (id, f) => join(root, 'vendor', id, f.replace(/^@fontsource-variable\/([a-z-]+)@[\d.]+\//, '$1/'));
 
 if (process.argv.includes('--check')) {
@@ -67,7 +87,9 @@ const kept = ONLY === null ? [] : JSON.parse(readFileSync(PINS, 'utf8')).sources
 for (const s of SOURCES) {
   if (ONLY !== null && s.id !== ONLY) { const was = kept.find((k) => k.id === s.id); if (was) out.sources.push(was); continue; }
   const dir = LOCAL[s.id];
-  const commit = execFileSync('git', ['-C', dir, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  // a source with a `ref` is pinned to what GitHub holds: fetch first (this moves no branch and touches no file there)
+  if (s.ref) execFileSync('git', ['-C', dir, 'fetch', '--quiet', 'origin'], { stdio: 'ignore' });
+  const commit = execFileSync('git', ['-C', dir, 'rev-parse', s.ref || 'HEAD'], { encoding: 'utf8' }).trim();
   const files = {};
   for (const f of s.files) {
     // the bytes git stores at that commit (never the working copy: line endings can differ on disk)

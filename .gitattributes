@@ -9,3 +9,8 @@
 *.webm binary
 *.mp3 binary
 vendor/light/** -text
+# Sovereign Law's engine and the product records are served byte for byte: no end-of-line conversion
+vendor/sovereign-law/** -text
+vendor/sovereign-compliance/** -text
+vendor/ai-black-box/** -text
+vendor/git-revert-for-ai/** -text

@@ -1,0 +1,10 @@
+{
+ "note": "The obligation sets the compliance matrix renders, in order. Each set is the file data/regimes/<id>.json. A new regime is a new data file in this folder, named here: the engine (src/matrix.mjs) is not touched.",
+ "sets": [
+  "legal",
+  "uk-data-protection",
+  "soc2",
+  "iso-42001",
+  "iso-27001"
+ ]
+}

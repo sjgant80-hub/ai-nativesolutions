@@ -1,0 +1,301 @@
+{
+ "v": "e1-run/1",
+ "seed": 1209300,
+ "episodes": 45,
+ "escrowed": 4,
+ "people": [
+  {
+   "entity": "cust-0001",
+   "erased": true,
+   "proved": true,
+   "checks": {
+    "repository": true,
+    "tombstone": true,
+    "traces": true,
+    "rederived": true,
+    "influence": true
+   },
+   "tracesBefore": 224,
+   "tracesAfter": 0,
+   "outputsBefore": 3,
+   "removed": {
+    "episodes": 3,
+    "entries": 3,
+    "escrow": 0,
+    "snapshots": 3
+   },
+   "influenceAfter": {
+    "rows": 0,
+    "cells": 0,
+    "outputs": 0
+   },
+   "tombstone": "aec07d1391c9"
+  },
+  {
+   "entity": "cust-0005",
+   "erased": true,
+   "proved": true,
+   "checks": {
+    "repository": true,
+    "tombstone": true,
+    "traces": true,
+    "rederived": true,
+    "influence": true
+   },
+   "tracesBefore": 250,
+   "tracesAfter": 0,
+   "outputsBefore": 2,
+   "removed": {
+    "episodes": 3,
+    "entries": 3,
+    "escrow": 0,
+    "snapshots": 3
+   },
+   "influenceAfter": {
+    "rows": 0,
+    "cells": 0,
+    "outputs": 0
+   },
+   "tombstone": "49c1f5c7ab96"
+  },
+  {
+   "entity": "cust-0010",
+   "erased": true,
+   "proved": true,
+   "checks": {
+    "repository": true,
+    "tombstone": true,
+    "traces": true,
+    "rederived": true,
+    "influence": true
+   },
+   "tracesBefore": 226,
+   "tracesAfter": 0,
+   "outputsBefore": 3,
+   "removed": {
+    "episodes": 2,
+    "entries": 3,
+    "escrow": 1,
+    "snapshots": 2
+   },
+   "influenceAfter": {
+    "rows": 0,
+    "cells": 0,
+    "outputs": 0
+   },
+   "tombstone": "91a40e8bb633"
+  },
+  {
+   "entity": "cust-0012",
+   "erased": true,
+   "proved": true,
+   "checks": {
+    "repository": true,
+    "tombstone": true,
+    "traces": true,
+    "rederived": true,
+    "influence": true
+   },
+   "tracesBefore": 158,
+   "tracesAfter": 0,
+   "outputsBefore": 2,
+   "removed": {
+    "episodes": 2,
+    "entries": 3,
+    "escrow": 1,
+    "snapshots": 2
+   },
+   "influenceAfter": {
+    "rows": 0,
+    "cells": 0,
+    "outputs": 0
+   },
+   "tombstone": "935794dbd67d"
+  }
+ ],
+ "stay": [
+  {
+   "entity": "cust-0002",
+   "same": false,
+   "outputs": 3,
+   "rows": 9,
+   "cells": 7
+  },
+  {
+   "entity": "cust-0003",
+   "same": false,
+   "outputs": 4,
+   "rows": 9,
+   "cells": 8
+  },
+  {
+   "entity": "cust-0006",
+   "same": false,
+   "outputs": 3,
+   "rows": 8,
+   "cells": 9
+  },
+  {
+   "entity": "cust-0007",
+   "same": false,
+   "outputs": 2,
+   "rows": 10,
+   "cells": 8
+  }
+ ],
+ "sequence": {
+  "erased": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "provedAtEnd": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "tombstones": 4
+ },
+ "naive": [
+  {
+   "kind": "rows",
+   "entity": "cust-0001",
+   "rejected": true,
+   "failed": [
+    "repository",
+    "tombstone",
+    "traces",
+    "rederived",
+    "influence"
+   ],
+   "left": {
+    "episodes": 0,
+    "rows": 0,
+    "cells": 8,
+    "outputs": 2
+   }
+  },
+  {
+   "kind": "rows",
+   "entity": "cust-0005",
+   "rejected": true,
+   "failed": [
+    "repository",
+    "tombstone",
+    "traces",
+    "rederived",
+    "influence"
+   ],
+   "left": {
+    "episodes": 0,
+    "rows": 0,
+    "cells": 7,
+    "outputs": 1
+   }
+  },
+  {
+   "kind": "rows",
+   "entity": "cust-0010",
+   "rejected": true,
+   "failed": [
+    "repository",
+    "tombstone",
+    "traces",
+    "rederived",
+    "influence"
+   ],
+   "left": {
+    "episodes": 0,
+    "rows": 0,
+    "cells": 5,
+    "outputs": 2
+   }
+  },
+  {
+   "kind": "rows",
+   "entity": "cust-0012",
+   "rejected": true,
+   "failed": [
+    "repository",
+    "tombstone",
+    "traces",
+    "rederived",
+    "influence"
+   ],
+   "left": {
+    "episodes": 0,
+    "rows": 0,
+    "cells": 5,
+    "outputs": 1
+   }
+  },
+  {
+   "kind": "history",
+   "entity": "cust-0001",
+   "rejected": true,
+   "failed": [
+    "repository",
+    "tombstone",
+    "traces"
+   ],
+   "left": {
+    "episodes": 0,
+    "rows": 0,
+    "cells": 0,
+    "outputs": 0
+   }
+  },
+  {
+   "kind": "history",
+   "entity": "cust-0005",
+   "rejected": true,
+   "failed": [
+    "repository",
+    "tombstone",
+    "traces"
+   ],
+   "left": {
+    "episodes": 0,
+    "rows": 0,
+    "cells": 0,
+    "outputs": 0
+   }
+  },
+  {
+   "kind": "history",
+   "entity": "cust-0010",
+   "rejected": true,
+   "failed": [
+    "repository",
+    "tombstone",
+    "traces"
+   ],
+   "left": {
+    "episodes": 0,
+    "rows": 0,
+    "cells": 0,
+    "outputs": 0
+   }
+  },
+  {
+   "kind": "history",
+   "entity": "cust-0012",
+   "rejected": true,
+   "failed": [
+    "repository",
+    "tombstone",
+    "traces"
+   ],
+   "left": {
+    "episodes": 0,
+    "rows": 0,
+    "cells": 0,
+    "outputs": 0
+   }
+  }
+ ],
+ "seal": "287ee2f8fb46e86b2c7eb53e323201fa34e755a987108ff206173d4c51ab7bf9",
+ "sealCommit": "3b8463edc09a68088b46b6dc6bb6fb9c07d38844"
+}

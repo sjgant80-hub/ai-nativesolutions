@@ -1,0 +1,116 @@
+{
+ "format": "sovereign-compliance-run/1",
+ "at": "2026-12-22",
+ "live": "https://sjgant80-hub.github.io/sovereign-compliance/",
+ "s1": {
+  "toolLoaded": true,
+  "sampleMapped": true,
+  "citeOrRefuseSeen": true,
+  "packExported": true,
+  "offOriginDataCalls": 0,
+  "measuredIn": "headless Chrome, scripts/walk.mjs (record in data/walk.json)",
+  "walkSteps": "28/28"
+ },
+ "engine": {
+  "kernelFiles": 25,
+  "kernelIdentical": 25,
+  "matrixIdentical": true,
+  "kernelSource": "defensible-review@9363786",
+  "matrixSource": "sovereign-law@c950e2c"
+ },
+ "s3": {
+  "numbers": 92,
+  "sourced": 92,
+  "invented": 0
+ },
+ "s4": {
+  "plain": {
+   "planted": 69,
+   "found": 69
+  },
+  "gaps": {
+   "planted": 11,
+   "refused": 11
+  },
+  "traps": {
+   "planted": 6,
+   "routed": 6
+  },
+  "invented": 0,
+  "standards": 6,
+  "obligations": 86,
+  "files": 35
+ },
+ "s5": {
+  "hard": {
+   "planted": 4,
+   "found": 0
+  },
+  "files": [
+   {
+    "file": "notes/who-did-what.txt",
+    "row": "i27001_a8_15",
+    "found": false
+   },
+   {
+    "file": "notes/leavers-checklist.txt",
+    "row": "soc2_cc6_3",
+    "found": false
+   },
+   {
+    "file": "notes/office-walkround.txt",
+    "row": "i45001_c6_1_2",
+    "found": false
+   },
+   {
+    "file": "notes/monday-model-check.txt",
+    "row": "i42001_c9_1",
+    "found": false
+   }
+  ]
+ },
+ "s6": {
+  "verified": true,
+  "checks": 10,
+  "failed": 0,
+  "tamperCaught": true
+ },
+ "s7": {
+  "contactFields": [
+   "name",
+   "organisation",
+   "email"
+  ],
+  "clientDataFields": 0
+ },
+ "s8": {
+  "pageLaw": "pass",
+  "credits": 2,
+  "hedging": 0,
+  "pricing": 0,
+  "demo": 0,
+  "design": 0,
+  "creditFaults": 0,
+  "measuredOn": "https://sjgant80-hub.github.io/sovereign-compliance/"
+ },
+ "s9": {
+  "rows": 86,
+  "shown": 86,
+  "withheld": 0,
+  "proven": 86,
+  "unbacked": 0,
+  "regimes": 8
+ },
+ "sample": {
+  "files": 35,
+  "obligations": 86,
+  "by": {
+   "total": 86,
+   "evidenced": 69,
+   "refused": 11,
+   "toAPerson": 6,
+   "citations": 331
+  },
+  "mapMs": 872
+ }
+}
