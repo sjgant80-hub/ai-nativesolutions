@@ -141,11 +141,11 @@ try {
   const links = await c.run('[...new Set([...document.querySelectorAll("a[href^=\\"https://\\"]")].map((a) => a.href))]'); result.links = links.length;
   const dead = [];
   for (const u of links) { let s = 0; try { s = (await fetch(u, { redirect: 'follow', signal: AbortSignal.timeout(25000) })).status; } catch { s = 0; } if (s !== 200) dead.push(u + ' → ' + s); }
-  await step('every outside link on the page opens (' + links.length + ' of them)', () => dead.length === 0 || dead);
+  await step('every outside link on the page opens', () => dead.length === 0 || dead);
   const here = await c.run('[...new Set([...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")).filter((h) => !/^(https?:|mailto:|#)/.test(h)))]');
   const lost = [];
   for (const h of here) { let s = 0; try { s = (await fetch(new URL(h, URL_), { signal: AbortSignal.timeout(25000) })).status; } catch { s = 0; } if (s !== 200) lost.push(h + ' → ' + s); }
-  await step('every link to another page of this site opens (' + here.length + ' of them)', () => lost.length === 0 || lost);
+  await step('every link to another page of this site opens', () => lost.length === 0 || lost);
   if (SHOTS) await c.shot(join(SHOTS, 'desktop-full.png'), true);
   result.problems = c.problems.slice();
   await step('no script error through the whole walk', () => c.problems.length === 0 || c.problems);

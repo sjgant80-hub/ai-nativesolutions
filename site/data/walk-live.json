@@ -11,7 +11,7 @@
  "toAnotherSite": 0,
  "carryingAnythingUp": 0,
  "scriptErrors": 0,
- "outsideLinksOpened": 18,
+ "outsideLinksOpened": 16,
  "steps": [
   {
    "step": "the checker starts by itself and shows the example checked",
@@ -130,11 +130,11 @@
    "passed": true
   },
   {
-   "step": "every outside link on the page opens (18 of them)",
+   "step": "every outside link on the page opens",
    "passed": true
   },
   {
-   "step": "every link to another page of this site opens (9 of them)",
+   "step": "every link to another page of this site opens",
    "passed": true
   },
   {
