@@ -1,5 +1,5 @@
 {
- "_rule": "The estate's own pages the front door links to as proof. `live` is what each page answered when it was last asked (node scripts/build-front.mjs --doors): only a 200 counts. The front door links to no page that is not listed here as answering. A door marked `wait` may be shut: the page then shows it as sealing now, with no link, until it answers. `public` says whether GitHub shows the repository to everyone: the front door links to a commit only in a repository marked public.",
+ "_rule": "The estate's own pages the front door, and the files for AI readers, link to as proof. `live` is what each page answered when it was last asked (node scripts/build-front.mjs --doors): only a 200 counts. The front door links to no page that is not listed here as answering. A door marked `wait` may be shut: the page then shows it as sealing now, with no link, until it answers. `public` says whether GitHub shows the repository to everyone: the front door links to a commit only in a repository marked public.",
  "checked": "2026-12-22",
  "doors": [
   {
@@ -77,6 +77,18 @@
    "id": "the-distillation",
    "name": "The Distillation",
    "url": "https://sjgant80-hub.github.io/the-distillation/",
+   "live": true
+  },
+  {
+   "id": "docdecdemo",
+   "name": "DocDec",
+   "url": "https://sjgant80-hub.github.io/docdecdemo/",
+   "live": true
+  },
+  {
+   "id": "sovereign-ai-security",
+   "name": "Sovereign AI-Security",
+   "url": "https://sjgant80-hub.github.io/sovereign-ai-security/",
    "live": true
   }
  ]

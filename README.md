@@ -2,7 +2,7 @@
 
 **LIVE: https://www.ai-nativesolutions.com** (also https://sjgant80-hub.github.io/ai-nativesolutions/)
 
-The client-facing site, in two pages:
+The client-facing site, in two pages, and the face other people's AI agents read:
 
 - **The front door** (`index.html`): the company in one page, in plain words, on the house standard. Its first
   screen is a working checker: a visitor pastes a source (or loads a PDF) and what someone says it says, and the
@@ -15,6 +15,11 @@ The client-facing site, in two pages:
   a twelve-year-old can read it (school year 6 or below, short sentences, few long words, no trade words). Every
   number on it is read from a pinned record, and every proof it links to is a page that answered when last asked.
 - **The long version** (`deep.html`): it runs the estate in the visitor's own browser, every demo and every number.
+- **The agent face** (`llms.txt`, `llms-full.txt`, `ai.html`, `agent/facts.json`, `manifest.json`): what other
+  people's AI agents read. The same company, the same four divisions on one base and the same numbers as the
+  front door, each with its receipt, the red it keeps and what it does not prove. The front door's head points
+  at it and carries the same facts as structured data. An agent can also run the estate's MCP server
+  (`npx -y github:sjgant80-hub/kcc-bridge`) and check a claim live.
 
 Nothing a visitor types or drops on either page leaves their machine.
 
@@ -34,22 +39,33 @@ Nothing a visitor types or drops on either page leaves their machine.
 - **`node scripts/build-front.mjs`** draws both pages: `index.html` from `site/front.html`, and `deep.html` (with
   `site/data/bundle.mjs`) from `site/page.html`, each from the records. No figure is typed by hand; `--check` fails
   the build if the page and the records disagree.
+- **`node scripts/build-agent.mjs`** draws the agent face from `agent/data/agent.json` (the four divisions and
+  their products, how to start, security tools, citations) through `agent/kernel.mjs`. The figures of the four
+  divisions are not typed: `agent/measure.mjs` reads them once from the records pinned in `vendor/`, and both
+  builders print from what it returns, so the page a person reads and the files an agent reads cannot state two
+  different numbers (a test holds both to it). `--check` fails if any file differs from what its sources give.
+- `node scripts/agent-receipts.mjs` re-opens, live, every page, record and source the agent face points at: each
+  product's page and the phrase it must show, each figure's record and every piece of text it must hold, the one
+  engine's list of files in each product that carries it, each repository's licence and latest CI run, and the
+  MCP server. CI runs it every day and on each change, and turns red in public if one stops holding.
 - `node scripts/build-front.mjs --estate <estate-index.json>` refreshes `site/data/estate.json`
   (public, non-archived, non-fork builds only; a private build can never enter it).
 - `node scripts/vendor-site.mjs` vendors the real kernels byte for byte from their repositories
   and pins each file by SHA-256 in `vendor/SOURCES.json`; `--check` verifies the pins. To bring the front door's
   numbers up to date: `node scripts/vendor-site.mjs --only house-standard` (the small-AI builds), or
-  `--only sovereign-law`, `--only ai-black-box`, `--only git-revert-for-ai` (each takes what GitHub holds), then build.
+  `--only sovereign-law`, `--only sovereign-compliance`, `--only ai-black-box`, `--only git-revert-for-ai` (each takes
+  what GitHub holds), then build both faces: `node scripts/build-front.mjs` and `node scripts/build-agent.mjs`.
 - `node scripts/build-front.mjs --doors` asks each page the front door links to as proof whether it answers, and
-  writes `site/data/doors.json`. A page that does not answer is never linked: one marked `wait` (the ISO engine,
-  until it is live) is shown as "sealing now" with no link. Run it, then build, when a new product goes live.
+  writes `site/data/doors.json`. A page that does not answer is never linked, on the page or in the agent face: one
+  marked `wait` is shown as "sealing now" with no link. Run it, then build both, when a new product goes live.
 - `node scripts/walk-front.mjs --url <url>` uses the front door as a visitor would, in a real headless Chrome: the
   checker on the example and on its own words, a PDF as the source, copy, save, check a receipt again, a tampered
   receipt, and a phone. The browser's own record of every request is the witness that nothing was sent.
   With `--record site/data/walk-live.json` it writes the short record the page cites.
 - `node scripts/render-og.mjs` redraws `media/og-card.jpg`, the card a shared link shows: the page's own first screen.
 - `node scripts/gate-site.mjs <witness.mjs>` breaks the front door's own kernels on purpose
-  (witness v0.6) and writes `site/data/witness.json`, which the page prints; CI re-derives it.
+  (witness v0.6) and writes `site/data/witness.json`, which the page prints; CI re-derives it. The agent face's
+  kernel and the measure are gated the same way in CI: every break must be caught.
 - `node scripts/surface-gate.mjs` holds every page to the site's rules: no price anywhere,
   credits in full, no internal shorthand, figures matching the facts file, links that resolve.
 - `node tools/serve.mjs` serves the site on 127.0.0.1 for local work.
@@ -62,5 +78,9 @@ product pages (kept in place so no inbound link breaks).
 Built by Kar for AI Native Solutions. MIT.
 
 ## Credits
+
+Powered by the Konomi architecture, created by Thomas Frumkin.
+
+DSI (Distributed Synthetic Intelligence) and GEP by Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC.
 
 Draws on Distributed Synthetic Intelligence (DSI): Gary W. Floyd, Lumiea Systems Research Division — ThunderStruck Service LLC — "NEXUS — Distributed Synthetic Intelligence: Architecture, Ethics, and the GEP-Native Mind," 2026. Open Defensive Prior Art (Creative Commons).

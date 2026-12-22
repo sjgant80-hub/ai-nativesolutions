@@ -322,3 +322,47 @@ test('one way in: the email address, the same one everywhere, with no form and n
     assert.ok(!/@gmail\.com/.test(read(f)), f + ' still shows an older address');
   }
 });
+
+test('for AI readers: the page points at their files, carries the same facts as data, and both faces print one set of numbers', async () => {
+  const A = (await import('../agent/kernel.mjs')).default, { agentFacts } = await import('../scripts/records.mjs');
+  const { facts, n, problems } = agentFacts(root);
+  assert.deepEqual(problems, []);
+  // the head: where the files for AI readers are, and no address outside this site
+  const head = built.slice(0, built.indexOf('</head>'));
+  assert.match(head, /<link rel="alternate" type="text\/plain" href="llms\.txt" title="[^"]+">/);
+  assert.match(head, /<link rel="alternate" type="application\/json" href="agent\/facts\.json" title="[^"]+">/);
+  for (const f of ['llms.txt', 'llms-full.txt', 'ai.html', 'agent/facts.json', 'manifest.json']) assert.ok(existsSync(join(root, f)), f);
+  assert.match(built.slice(built.indexOf('<footer')), /<a href="ai\.html">For AI readers<\/a>/);
+  assert.match(read('deep.html').slice(0, read('deep.html').indexOf('</head>')), /<link rel="alternate" type="text\/plain" href="llms\.txt"/);
+  // the same facts as structured data: one block, in the head, exactly the graph the agent face's kernel builds. It is
+  // data, not code: the only script the page runs is still its one module, from this site
+  const scripts = [...built.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
+  assert.deepEqual(scripts.map((m) => m[1].trim()), ['type="application/ld+json"', 'type="module" src="site/front.mjs"']);
+  assert.equal(scripts[1][2], '', 'the module has no inline code');
+  assert.ok(built.indexOf(scripts[0][0]) < built.indexOf('</head>'), 'the data block is in the head');
+  assert.equal(scripts[0][0], A.ldBlock(facts));
+  const graph = JSON.parse(scripts[0][2])['@graph'];
+  assert.equal(graph[0]['@type'], 'Organization');
+  assert.deepEqual(graph[0].department.map((d) => d.name), ['Legal', 'Governance', 'AI', 'Trust'].map((x) => 'AI Native Solutions: ' + x), 'the four divisions');
+  assert.ok(graph.slice(1).every((x) => x['@type'] === 'SoftwareApplication' && /^https:\/\//.test(x.url)));
+  assert.ok(!/"@type"\s*:\s*"(?:Offer|AggregateOffer)"|"price/i.test(scripts[0][2]), 'no Offer and no price');
+  // each product the data names is one the page links to, or one the doors record shows as answering
+  for (const x of graph.slice(1)) assert.ok(DOORS.doors.some((d) => d.url === x.url && d.live === true), x.name + ' is on the doors record as answering');
+  // one set of numbers: what this page prints for each division is what the files for AI readers print
+  const text = words(built), llms = read('llms.txt');
+  const both = (here, there) => { assert.ok(text.includes(here), 'the front door: ' + here); assert.ok(llms.includes(there), 'llms.txt: ' + there); };
+  both(n.law.quotes + ' quotes across ' + n.law.docs + ' test papers. ' + n.law.invented + ' made up.', 'in ' + n.law.quotes + ' quotes across ' + n.law.docs + ' test papers: ' + n.law.invented + '.**');
+  both(n.rules.duties + ' duties across ' + n.rules.standards + ' standards. In its test: ' + n.rules.evidenced + ' matched to proof, ' + n.rules.refused + ' refused, ' + n.rules.toPerson + ' sent to a person.',
+    'of ' + n.rules.duties + ' duties it matched ' + n.rules.evidenced + ' to their proof, refused ' + n.rules.refused + ' that had none, and sent ' + n.rules.toPerson + ' to a person.');
+  both('got ' + n.mint.node + ' of ' + n.mint.probes + ' right on a test it had never seen. The AI it grew from got ' + n.mint.base + '. A bigger AI got ' + n.mint.bigger + ': ours lost.',
+    'The minted model got ' + n.mint.node + ' of ' + n.mint.probes + ' right. The model it was made from got ' + n.mint.base + ', so it beat it. A bigger model got ' + n.mint.bigger + ': ours lost that one');
+  both(n.revert.gone + ' of ' + n.revert.people + ' test customers erased, and proven gone.', 'and proven gone: ' + n.revert.gone + ' of ' + n.revert.people + '.**');
+  both(n.box.caught + ' of ' + n.box.tampers + ' changes to an AI’s record caught.', 'caught by The AI Black Box: ' + n.box.caught + ' of ' + n.box.tampers + '.**');
+  both(n.gate.killed + ' of ' + n.gate.total + ' planted faults caught in this site’s own ' + n.gate.cores + ' cores.', 'own ' + n.gate.cores + ' kernels: ' + n.gate.killed + ' of ' + n.gate.total + '.**');
+  both(n.engine.short, n.engine.id);
+  both('found ' + n.rules.hard.found + ' of ' + n.rules.hard.planted + ' proofs that were written in other words.', 'It found ' + n.rules.hard.found + ' of ' + n.rules.hard.planted + ' proofs that were written in other words.');
+  for (const red of n.law.redList) both('“' + red + '”', '“' + red + '”');
+  // and the gate record states its own sum in one line, the line the daily receipt check looks for
+  assert.equal(json('site/data/witness.json').sum, n.gate.killed + ' of ' + n.gate.total + ' planted faults caught, in ' + n.gate.cores + ' kernels');
+  assert.equal(facts.figures.find((g) => g.id === 'sitegate').check.has, '"sum": "' + json('site/data/witness.json').sum + '"');
+});

@@ -1,5 +1,6 @@
 # robots.txt for ai-nativesolutions.com
-# AI Native Solutions · MIT-licensed software, built by Kar (an AI), overseen by Simon Gant
+# AI Native Solutions · sovereign, verifiable, composable AI-native software, in four divisions on one base:
+# Legal, Governance, AI and Trust · MIT-licensed, built by Kar (an AI), overseen by Simon Gant
 # We OPT IN to AI crawlers. Discovery > obscurity.
 
 User-agent: *
@@ -67,7 +68,7 @@ User-agent: Timpibot
 Allow: /
 
 # === For AI agents: every claim with its receipt and what it does not prove ===
-# Summary: /llms.txt · in full: /llms-full.txt · as a page: /ai.html · as JSON: /agent/facts.json
+# Summary: /llms.txt · in full: /llms-full.txt · as a page: /ai.html · as JSON: /agent/facts.json · manifest: /manifest.json
 # Last live check of every receipt: /agent/receipts.json
 # MCP server, run it yourself: npx -y github:sjgant80-hub/kcc-bridge (ask, then verify_claim)
 

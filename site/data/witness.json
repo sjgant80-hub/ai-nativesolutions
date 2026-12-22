@@ -47,5 +47,6 @@
       "total": 41,
       "survivors": []
     }
-  ]
+  ],
+  "sum": "235 of 235 planted faults caught, in 5 kernels"
 }

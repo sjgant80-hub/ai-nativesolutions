@@ -39,6 +39,8 @@ for (const [file, what] of KERNELS) {
   if (j.killed !== j.total) clean = false;
   console.log(file + ' — ' + j.killed + ' of ' + j.total + ' caught' + (survivors.length ? '\n  ' + survivors.join('\n  ') : ''));
 }
+// the sum, in one line, so a reader (or the daily receipt check) can look for the whole figure in the record
+out.sum = out.kernels.reduce((n, k) => n + k.killed, 0) + ' of ' + out.kernels.reduce((n, k) => n + k.total, 0) + ' planted faults caught, in ' + out.kernels.length + ' kernels';
 const body = JSON.stringify(out, null, 2) + '\n', path = join(root, 'site', 'data', 'witness.json');
 if (VERIFY) {
   if (!existsSync(path) || readFileSync(path, 'utf8') !== body) { console.error('GATE RECORD MISMATCH: site/data/witness.json is not what this run measured. Run node scripts/gate-site.mjs and commit.'); process.exit(1); }

@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 // ai-nativesolutions · scripts/agent-receipts.mjs — re-open every receipt the agent face points at, live.
-// For each figure, offer, security tool and door in agent/facts.json:
-//   · the page answers 200, and says what we say it says (an offer's phrase; a figure's record holds its exact text)
+// For each figure, division product, part of the base, small-AI build, offer, security tool and door in agent/facts.json:
+//   · the page answers 200, and says what we say it says (a product's or an offer's phrase; a red a figure's page keeps;
+//     a figure's record holds its exact text, every piece of it)
 //   · its source repository is public, and the latest completed run of each of its current workflows passed
 //   · whether that CI runs a mutation gate (witness), recorded, not assumed
 // A citation is checked for reachability only and never fails the run: some publishers refuse automated requests.
+// The one engine: each product that lists the engine's files is asked for its list, and the name worked out from that
+// list (as Sovereign Law's own console works it out) must be the one the facts state, with as many files.
 // An MCP door is checked by speaking MCP to it (a hosted one over HTTP; a run-it-yourself one by running its published
 // command): initialize, then tools/list must offer verify_claim.
 //   node scripts/agent-receipts.mjs            write agent/receipts.json
@@ -14,6 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import A from '../agent/kernel.mjs';
+import CHK from '../site/kernel/claimcheck.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const facts = JSON.parse(readFileSync(join(root, 'agent/facts.json'), 'utf8'));
@@ -116,14 +120,33 @@ async function mcpStdioDoor(d) {
 
 const items = [];
 for (const g of facts.figures) {
-  const it = await item('figure', g.id, g.title, g.receipt, '');
+  // a figure's receipt page must answer, and still show what the figure says it keeps there (a red, say)
+  const it = await item('figure', g.id, g.title, g.receipt, g.pageSays || '');
   if (g.check) {
     const rec = await get(g.check.url);
-    const v = A.receiptVerdict({ status: rec.status, text: rec.text, mustSay: g.check.has });
-    it.record = { url: g.check.url, has: g.check.has, status: rec.status, ok: v.ok };
+    const v = A.receiptVerdict({ status: rec.status, text: rec.text, mustSay: [g.check.has, ...(g.check.and || [])] });
+    it.record = { url: g.check.url, has: g.check.has, ...(g.check.and ? { and: g.check.and } : {}), status: rec.status, ok: v.ok };
     if (!v.ok) { it.ok = false; it.why.push(...v.why.map((w) => 'record: ' + w)); }
   } else it.record = null; // page and CI only: this figure's number is not read back from a record here
   items.push(it);
+}
+// the four divisions: each product's page, the phrase it must show, its public source, its licence and its CI
+for (const d of facts.divisions || []) for (const p of d.products) items.push(await item('product', p.id, d.name + ': ' + p.name, p.page, p.mustSay));
+// the base under them, and the small-AI builds: each page the face points at
+for (const p of (facts.base || {}).parts || []) items.push(await item('base', p.name, 'The base: ' + p.name, p.url, ''));
+for (const b of (facts.research || {}).builds || []) items.push(await item('research', b.id, b.name, b.url, ''));
+// the one engine: every product that lists its files must list the same ones, by the name the facts state
+if (facts.engine && Array.isArray(facts.engine.lists) && facts.engine.lists.length > 0) {
+  const why = [], lists = [];
+  for (const u of facts.engine.lists) {
+    const r = await get(u);
+    let name = null, files = null;
+    try { const m = JSON.parse(r.text); name = CHK.engineOf(m).kernels; files = Object.keys(m.files).length; } catch { name = null; }
+    lists.push({ url: u, status: r.status, engine: name, files });
+    if (r.status !== 200) why.push(u + ' answered ' + (r.status || r.error));
+    else if (name !== facts.engine.id || files !== facts.engine.files) why.push(u + ' lists ' + files + ' files and names the engine ' + name + '; the facts say ' + facts.engine.files + ' files, ' + facts.engine.id);
+  }
+  items.push({ kind: 'engine', id: 'engine', name: 'One engine, the same in each product that lists it', url: facts.engine.lists[0], status: lists.every((x) => x.status === 200) ? 200 : 0, ok: why.length === 0, why, engine: facts.engine.id, lists });
 }
 for (const o of facts.offers) items.push(await item('offer', o.name, o.name, o.page, o.mustSay));
 for (const s of facts.security) items.push(await item('security', s.name, s.name, s.url, ''));
