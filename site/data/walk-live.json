@@ -5,13 +5,13 @@
  "at": "2026-12-23",
  "engine": "67a9bf1100e0",
  "pass": true,
- "passed": 39,
- "total": 39,
+ "passed": 46,
+ "total": 46,
  "requests": 31,
  "toAnotherSite": 0,
  "carryingAnythingUp": 0,
  "scriptErrors": 0,
- "outsideLinksOpened": 16,
+ "outsideLinksOpened": 18,
  "steps": [
   {
    "step": "the checker starts by itself and shows the example checked",
@@ -22,7 +22,7 @@
    "passed": true
   },
   {
-   "step": "the working checker is on the first screen (its top is in view before any scroll)",
+   "step": "the first screen shows the promise, the one thing to do, and the product at work",
    "passed": true
   },
   {
@@ -102,7 +102,7 @@
    "passed": true
   },
   {
-   "step": "the counter at the top says nothing was sent",
+   "step": "the counter beside the checker says nothing was sent",
    "passed": true
   },
   {
@@ -115,6 +115,30 @@
   },
   {
    "step": "the browser saw no request that carried anything up",
+   "passed": true
+  },
+  {
+   "step": "each division tab shows its own products and hides the rest",
+   "passed": true
+  },
+  {
+   "step": "the arrow keys move from one tab to the next",
+   "passed": true
+  },
+  {
+   "step": "each product is drawn at work, with words for a reader who cannot see the drawing",
+   "passed": true
+  },
+  {
+   "step": "what we measured sits one click behind a product, and holds its figure",
+   "passed": true
+  },
+  {
+   "step": "Start with one job, in the bar, leads to the note at the close",
+   "passed": true
+  },
+  {
+   "step": "the note writes itself into the mail link as it is typed, and nothing is sent",
    "passed": true
   },
   {
@@ -150,7 +174,11 @@
    "passed": true
   },
   {
-   "step": "on a phone: the checker begins on the first screen",
+   "step": "on a phone: the headline and the one thing to do are on the first screen",
+   "passed": true
+  },
+  {
+   "step": "on a phone: the menu opens, and choosing a place closes it",
    "passed": true
   },
   {
