@@ -2,7 +2,7 @@
  "v": "ai-nativesolutions-walk-live/1",
  "_rule": "A real headless Chrome used the front door as a visitor would (scripts/walk-front.mjs). The browser itself wrote down every request the page made. Not a customer, and not a person: a machine pressing every control.",
  "url": "https://www.ai-nativesolutions.com/",
- "at": "2026-12-22",
+ "at": "2026-12-23",
  "engine": "67a9bf1100e0",
  "pass": true,
  "passed": 39,
