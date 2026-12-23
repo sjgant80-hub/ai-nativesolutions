@@ -336,6 +336,10 @@ footer ul a:hover{color:var(--cyan)}
 .rows{display:grid;gap:18px}
 @media (min-width:941px){.prod.flip .shot{order:2;border-right:0;border-left:1px solid var(--line2)}}
 @media (max-width:430px){.tab{padding:0 14px;font-size:14px}.tabs{gap:2px}}
+.forwho{position:relative;z-index:2;margin:0;padding:14px var(--gutr) 16px var(--gut);text-align:center;font:500 13.5px/1.5 var(--sans);color:var(--soft);border-top:1px solid var(--line2)}
+.tested{margin:18px 0 0;font:500 13px/1 var(--mono)}
+.tested a{color:var(--cyan);text-decoration:none;border-bottom:1px dotted var(--cyan-dim);padding-bottom:3px}
+.tested a:hover{border-bottom-color:var(--cyan)}
 </style>
 <script type="module" src="site/front.mjs"></script>
 </head>
@@ -354,10 +358,10 @@ footer ul a:hover{color:var(--cyan)}
     <div class="pitch">
       <p class="eyebrow">AI software you own</p>
       <h1>AI you own, for work that has to be <em>right.</em></h1>
-      <p class="sub">We build AI software for legal, compliance and operations teams. It runs on your own computers. Each answer shows the line it came from. And it is yours to keep.</p>
+      <p class="sub">We build AI software for legal, compliance and operations teams. It runs on your own computers, shows the line behind each answer, and is yours to keep.</p>
       <div class="cta"><a class="btn primary" href="#start">Start with one job</a><a class="btn ghost" href="#products">See the products</a></div>
       <p class="trust">No sign-up. Nothing you load leaves your computer.</p>
-      <p class="facet" id="facet" aria-live="polite">Point at a face of the crystal.</p>
+      <p class="facet" id="facet" aria-live="polite"></p>
     </div>
     <div class="show">
       <svg class="hw vg" viewBox="0 0 640 452" aria-hidden="true" focusable="false">
@@ -392,6 +396,7 @@ footer ul a:hover{color:var(--cyan)}
     <div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9m-3 0v3m-3-3v2"/></svg><div><b>It is yours to keep</b><span>You own the code. No rent.</span></div></div>
     <div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.6 3.2 7.6 8 9 4.800-1.400 8-4.400 8-9V6z"/><path d="m8.800 12 2.300 2.300 4.200-4.600"/></svg><div><b>You can check us</b><span>Each claim links to a test you can run.</span></div></div>
   </div>
+  <p class="forwho">For firms that hold private files: law firms, claims practices, accountants, brokers.</p>
 </div>
 
 <section class="pad" id="why">
@@ -411,7 +416,7 @@ footer ul a:hover{color:var(--cyan)}
   <div class="wrap">
     <div class="head mid"><p class="kline reveal">Products</p>
     <h2 class="claim reveal">Products you can open <em>now.</em></h2>
-    <p class="lede reveal">Each one runs in your browser. Load your own files. Nothing is sent.</p></div>
+    <p class="lede reveal">Each one is free to open, in your browser. Load your own files. Nothing is sent.</p></div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Products, by division">
       <button class="tab" role="tab" type="button" id="tab-legal" aria-controls="pan-legal" aria-selected="true">Legal</button>
       <button class="tab" role="tab" type="button" id="tab-gov" aria-controls="pan-gov" aria-selected="false">Governance</button>
@@ -486,7 +491,7 @@ footer ul a:hover{color:var(--cyan)}
           </div>
           <div class="pc"><span class="pk">AI</span><h3>Git Revert for AI</h3>
             <p class="pl">Undo what an AI learned.</p>
-            <p class="pd">Find where one customer’s data went. Go back to before. Erase it, with proof.</p>
+            <p class="pd">When an AI learns from a customer, it can unlearn: find their data, go back, erase it, with proof.</p>
             <details class="msr"><summary>What we measured</summary><p class="chip"><!--REVERT-CHIP--><!--/REVERT-CHIP--></p></details>
             <div class="go"><a class="ar" href="https://sjgant80-hub.github.io/git-revert-for-ai/">Wind one back</a></div></div>
         </article>
@@ -563,8 +568,8 @@ footer ul a:hover{color:var(--cyan)}
       <div class="stack reveal">
         <div class="srow"><div class="d">1</div><div class="nm"><b><a href="#start">You send us one job.</a></b><span>A short note is enough.</span></div></div>
         <div class="srow"><div class="d">2</div><div class="nm"><b>We agree the test first.</b><span>We write the pass mark down together, before we build.</span></div></div>
-        <div class="srow"><div class="d">3</div><div class="nm"><b>We build it from tested parts.</b><span>Then we test it on work it has never seen. You get the full score.</span></div></div>
-        <div class="srow"><div class="d">4</div><div class="nm"><b>You keep it.</b><span>It runs on your computers, and each result comes with a receipt.</span></div></div>
+        <div class="srow"><div class="d">3</div><div class="nm"><b>We build it from tested parts.</b><span>Then we test it. You get the full score.</span></div></div>
+        <div class="srow"><div class="d">4</div><div class="nm"><b>You keep it.</b><span>It runs on your computers.</span></div></div>
       </div>
       <div class="offer reveal">
         <h3>What you get</h3>
@@ -632,6 +637,7 @@ footer ul a:hover{color:var(--cyan)}
         <tr><th scope="row">Who owns it?</th><td class="them">They do. You pay each month.</td><td class="us">You do. The code is yours.</td></tr>
       </tbody>
     </table>
+    <p class="tested reveal"><a href="#proof">See the proof for each line</a></p>
   </div>
 </section>
 
@@ -649,7 +655,7 @@ footer ul a:hover{color:var(--cyan)}
   <div class="wrap">
     <div class="head"><p class="kline reveal">Who we are</p>
     <h2 class="claim reveal">Built by an AI. Led by a <em>person.</em></h2>
-    <p class="lede reveal">Kar, an AI, writes the software. Simon Gant leads it, and signs off what goes out. <a href="deep.html">See how we work →</a></p></div>
+    <p class="lede reveal">Kar, an AI, writes the software. Simon Gant leads it, and signs off what goes out. That is what “AI native” means. <a href="deep.html">See how we work →</a></p></div>
     <div class="duo">
       <div class="who-card reveal"><div class="av" aria-hidden="true">K</div><div><b>Kar</b><span>The AI that writes the code</span></div></div>
       <div class="who-card h reveal"><div class="av" aria-hidden="true">SG</div><div><b>Simon Gant</b><span>AI-native software engineer &amp; founder</span></div></div>
@@ -693,6 +699,8 @@ footer ul a:hover{color:var(--cyan)}
       <p><b>What about the rules we must follow?</b> Each answer says what it is based on. Each refusal says what was missing. So there is a record a person can check. You can hold one now: run the checker at the top of this page, and download its receipt. Sovereign Law sets out each duty it answers, quoted from its source. Ask your own advisers if that meets the rules for your firm. We will show them anything they ask to see.</p>
       <p><b>How do we roll it out?</b> One job first. It works on files you already have, such as PDFs and text. We test it against how the job is done today. Then the next job.</p>
       <p><b>Who looks after it?</b> AI Native Solutions looks after it. The support terms are agreed with each customer, in their own agreement. Our code is yours to keep under the MIT licence: you may use it, change it and share it.</p>
+      <p><b>What does it need to run?</b> Each product here runs in a web browser, with nothing to install. A small AI we build is made to fit on a laptop. For your job, we agree in writing what it will run on, before we start.</p>
+      <p><b>Do you give a guarantee?</b> We agree the test and its pass mark in writing, before any work starts. You get the full score, the failures too. Any other promise is set down in your own agreement.</p>
       <p><b>What can go wrong?</b> The checker finds words. It does not judge meaning. A small AI can misread a fact. So a person still checks each result, and signs it off.</p>
       <p><b>What does it cost?</b> No price is printed here. Email us the job. You get the terms in writing before any work starts. <a href="prospectus.html">The booklet</a> shows what six trades pay to rent software today.</p></div></details>
     <details class="honest reveal"><summary>What it means for each person at your table</summary><div class="in">
@@ -753,7 +761,7 @@ footer ul a:hover{color:var(--cyan)}
       <p class="note">This opens your own email, with the note written. This page sends nothing.</p>
     </div>
     <p class="reveal" style="margin:26px 0 0"><a class="bigmail" href="mailto:simon@ai-nativesolutions.com?subject=One%20job">simon@ai-nativesolutions.com</a></p>
-    <p class="who reveal">No sign-up. No sales call. One email, to Simon Gant, AI-native software engineer and founder.</p>
+    <p class="who reveal">No sign-up. No sales call. One email, to Simon Gant, the founder.</p>
   </div>
 </section>
 

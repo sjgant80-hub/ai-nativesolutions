@@ -1,8 +1,7 @@
 {
  "v": "ai-nativesolutions-walk/3",
- "note": "A simulated walk, not a customer. On 22 December 2026 AI readers read the front door cold: each was given the words a visitor meets before any click, the example the checker opens with and its result, and the expanders that reader would open. Kar checked each point they raised against the page and its records. What was real and could be fixed is fixed. What did not hold is listed with the reason. What only the owner can answer is listed, and is not made up. The page's controls were pressed by a real browser, not by these readers: that walk is site/data/walk-live.json.",
- "at": "2026-12-22",
- "before_redraw": "2026-12-23",
+ "note": "A simulated walk, not a customer. On 23 December 2026, after the page was redrawn, five AI readers read the front door cold. Each was given the words a visitor meets, every division’s products, and the questions buyers ask. Each said what the company sells, what they would do next and whether they would email, and listed what they did not follow, what was missing and what they doubted. All five said what the company sells in one sentence of their own, and all five said they would email. Kar checked each point they raised against the page and its records. What was real and could be fixed is fixed. What did not hold is listed with the reason. What only the owner can answer is listed, and is not made up. The page’s controls were pressed by a real browser, not by these readers: that walk is site/data/walk-live.json.",
+ "at": "2026-12-23",
  "page": "https://www.ai-nativesolutions.com/",
  "readers": [
   "the chief operating officer of a law firm",
@@ -11,36 +10,54 @@
   "an investor",
   "a head of IT and security"
  ],
- "raised": 25,
+ "raised": 20,
  "fixed": [
-  "Three readers took “No customer runs one yet” to clash with products spoken of as in use. The page now says both plainly: the products are live for anyone to try, and no customer runs one yet.",
-  "“You can run each one again” did not say where. The page now says each score links to the page that proves it, and that page says how to run it again.",
-  "The small AI’s score did not say what the test was. It now says: a test it had never seen.",
-  "The count of builds had nothing behind it. It now opens the list of every build. The page already said the count alone proves nothing.",
-  "“We agree the test first” did not say how the pass mark is set. It now asks what the job must get right, and says the pass mark is written down together, before we build.",
-  "Three readers found nothing on the ISO engine but “sealing now”. Sovereign Compliance went live the same evening: it is now linked, with its own figures, and its own failed goal in red.",
-  "How a person checks the AI’s calls was not said. The page now says the AI shows the line each call stands on, and a person checks each result and signs it off.",
-  "A buyer asked whether the records are really in a customer’s hands. The answer now says: run the checker at the top of the page, and download its receipt.",
-  "How it fits the way a firm works today was not said. The roll-out answer now says it works on files the firm already has, such as PDFs and text.",
-  "“It sends nothing” had only the page’s word. The page now says the browser’s own network tab shows the same, and a real browser’s record of every request is linked.",
-  "How to make a receipt was not shown beside “a receipt anyone can run again”. That line now points up at the checker: make one there.",
-  "“A new standard is a new data file” linked only to a product page. It now links to the data files themselves, at the commit pinned."
+  "All five readers listed the line “Point at a face of the crystal” as one they did not follow. It is gone from the first screen. The crystal still answers a pointer.",
+  "Three readers did not know what “AI native” means, and one asked what “built by an AI” means. The page now says it where it says who we are: an AI writes the software, and a person leads it and signs off what goes out.",
+  "One reader asked what the software needs to run. The questions now answer it: each product runs in a web browser with nothing to install, and what a built job runs on is agreed in writing first.",
+  "One reader saw no mention of a free trial. The products were always free to open. The page now says so in those words.",
+  "Two readers asked which trades it is for. The page now names them under the first screen: law firms, claims practices, accountants, brokers.",
+  "Four readers doubted that the AI does not make things up, and asked how that was tested. The table that makes the claim now links to the proof, where the test and its count are.",
+  "One reader did not follow how what an AI learned can be undone. The line now says it plainly: when an AI learns from a customer, it can unlearn.",
+  "One reader asked what guarantee is given. The questions now say what is agreed in writing before work starts: the test and its pass mark, and that the full score is handed over, the failures too."
  ],
  "also_fixed": [
-  "Found by the browser walk: the receipt message counted one more quoted line than a visitor saw, because the engine also counts its own line. The message now gives no count.",
-  "Found by the browser walk: the email link in the top bar was 32 pixels tall on a phone. It is now 40.",
-  "Found by Kar: failed goals quoted behind a click were marked as failures but not shown in red. They are red now.",
-  "Found by Kar: the line that names the crystal’s face under the pointer sat far below the crystal. It now sits beside it.",
-  "Found by Kar: the figures under “the same checker, in three places” were Sovereign Law’s sheet of duties, which another engine draws. They are now figures of the checker’s own engine: its files, what it sent to a person, and the standards it reads as data."
+  "Found by Kar, looking at the live page on a phone: each question in the rent-or-own table was squeezed to one word a line. It reads across now, and the browser walk checks it.",
+  "Found by the browser walk: once the checker moved down the page, the visitor’s own check was no longer the first face of the crystal. It is the first face again."
  ],
  "not_real": [
-  { "point": "“The long version” is named with no link to it.", "why": "It is a link to the long version. The readers were given the page’s words without its links." },
-  { "point": "There is no link to Sovereign Law’s failed goals.", "why": "The line carries a link to them on Sovereign Law’s own page." },
-  { "point": "The page shows no customer use and no testimonials.", "why": "True, and the page says so in plain words. Nothing is invented to fill the gap." },
-  { "point": "“Hours are not proof. Results are.” gives no results.", "why": "Three results sit directly under that headline, each with its numbers and a link to its proof." },
-  { "point": "The made-up-answers result has no evidence behind it.", "why": "Each result card links to the page that proves it, where the test can be run again." },
-  { "point": "The count of builds does not show they were tested or used.", "why": "The sentence itself says the count proves nothing, and the next says no customer runs one yet." },
-  { "point": "The note about JavaScript is not supported by evidence.", "why": "It is a note for a visitor whose browser has scripts off. It is not a claim about the product." }
+  {
+   "point": "There are no customer stories and no list of customers.",
+   "why": "That is true, and the page says so in plain words: no customer runs a product yet. It will not show a customer it does not have."
+  },
+  {
+   "point": "The page does not say how a person signs off the AI’s calls.",
+   "why": "Sovereign Law’s own page shows it: the reviewer signs off each call, and the receipt names who signed. The front door links to that page."
+  },
+  {
+   "point": "The page does not say how data is kept safe.",
+   "why": "It does: the software runs on the customer’s own computers and sends nothing, and the page’s own counter shows that nothing was sent. The questions say the same."
+  },
+  {
+   "point": "The page does not say how it is rolled out in a large firm.",
+   "why": "The questions answer it: one job first, tested against how the job is done today, and then the next job."
+  },
+  {
+   "point": "The page does not say which tasks the AI can do.",
+   "why": "It lists jobs like checking the quotes in a bundle, sorting complaints and pulling figures from papers, and it shows each product at work."
+  },
+  {
+   "point": "The page does not say what happens when the data is unclear.",
+   "why": "It does: when the AI cannot tell, it says so and stops, and the case goes to a person."
+  },
+  {
+   "point": "Each reader listed the opening lines of the page as lines they did not follow, and gave no reason.",
+   "why": "They are plain sentences, and each reader went on to say what the company sells in words of their own. One line in those lists was truly odd, and is fixed above."
+  },
+  {
+   "point": "The price is not on the page.",
+   "why": "No price is printed, by rule. The page says how the terms are told: in writing, before any work starts. What the owner still has to say about price is listed below."
+  }
  ],
  "waiting_on_the_owner": [
   "The legal name of the business and where it is, for the footer.",
@@ -48,7 +65,8 @@
   "Whether a customer’s build is kept private.",
   "What happens to the price if a build misses its pass mark, when the price is told, and whether support is charged apart.",
   "How long a build takes, and what the customer must hand over.",
-  "How soon an email is answered."
+  "How soon an email is answered.",
+  "What support covers once a job is built: who mends it, how it is kept up to date, and who trains the team. All five readers asked."
  ],
- "waiting_since": "These six were first listed after the walk of 4 December 2026. No reader could answer them, and no page may guess them."
+ "waiting_since": "The first six were first listed after the walk of 4 December 2026. The seventh was asked by all five readers on 23 December 2026. No reader could answer them, and no page may guess them."
 }
