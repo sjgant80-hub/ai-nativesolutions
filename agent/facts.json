@@ -397,9 +397,9 @@
    "detail": "",
    "failed": "",
    "notProve": "The same engine is not the same product: each has its own rules, its own page code and its own tests. Sovereign Compliance names its engine in a receipt by a combined fingerprint (the engine, its duty matrix and its evidence code), so its receipts carry a different id.",
-   "receipt": "https://github.com/sjgant80-hub/sovereign-law/tree/f768b7d1442032054627c0755445352ae74ba029/kernels/defensible",
-   "receiptLabel": "the engine's files in Sovereign Law, at the commit this site pins",
-   "from": "kernels/defensible/VENDOR-HASHES.json in sovereign-law and in sovereign-compliance; vendor/SOURCES.json on this site",
+   "receipt": "https://sjgant80-hub.github.io/sovereign-law/kernels/defensible/VENDOR-HASHES.json",
+   "receiptLabel": "Sovereign Law's own list of the engine's files, each with its SHA-256",
+   "from": "kernels/defensible/VENDOR-HASHES.json in sovereign-law (pinned on this site at commit f768b7d1442032054627c0755445352ae74ba029) and in sovereign-compliance; vendor/SOURCES.json on this site",
    "pageSays": "",
    "check": {
     "url": "https://sjgant80-hub.github.io/sovereign-compliance/kernels/defensible/VENDOR-HASHES.json",

@@ -24,9 +24,17 @@ const facts = JSON.parse(readFileSync(join(root, 'agent/facts.json'), 'utf8'));
 const UA = { 'user-agent': 'ai-nativesolutions-receipt-check (+https://www.ai-nativesolutions.com/llms.txt)' };
 const GH = { ...UA, accept: 'application/vnd.github+json', ...(process.env.GITHUB_TOKEN ? { authorization: 'Bearer ' + process.env.GITHUB_TOKEN } : {}) };
 
+// A page that does not answer at all (a timeout, a dropped connection: status 0) is asked again, twice, a few seconds
+// apart, before it is called down: one slow answer on the network is not a receipt that stopped holding. A page that
+// answers, with any status, is taken at its word the first time.
 async function get(url, headers = UA) {
-  try { const r = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(30000) }); return { status: r.status, text: await r.text() }; }
-  catch (e) { return { status: 0, text: '', error: String(e.message || e) } }
+  let last = { status: 0, text: '', error: 'not asked' };
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, 5000 * attempt));
+    try { const r = await fetch(url, { headers, redirect: 'follow', signal: AbortSignal.timeout(30000) }); return { status: r.status, text: await r.text() }; }
+    catch (e) { last = { status: 0, text: '', error: String(e.message || e) }; }
+  }
+  return last;
 }
 const visible = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 function repoOf(url) {
