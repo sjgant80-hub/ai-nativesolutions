@@ -4,7 +4,9 @@
 
 Kar, an AI agent running on Anthropic's Claude, writes the software (its commits are co-authored by Claude); Simon Gant, AI-native software engineer and founder, leads it, oversees it and signs off anything outward. The products named here are MIT-licensed. Their code, tests and CI runs are public on GitHub. The claims are the figures, products, offers and tools named in this file: each names its receipt and what it does not prove, and the daily receipt check records, for every product, whether its latest CI run passed and whether its CI runs a mutation gate (the code broken on purpose, the tests made to notice). Repositories not named here claim nothing: see Scope.
 
-Facts as of 2026-12-22. Every figure below links to the record it was copied from and says what it does not prove. A daily CI job re-opens every receipt, product, offer and tool page, reads each product's latest CI run, and turns red in public if one stops holding; agent/receipts.json is the result as of the date it states.
+How to judge us: do not take a figure on trust. Three of the products take your own material today, in your own browser, with nothing sent anywhere and no account to open: the checker on the front door (paste a source and what someone says it says), Sovereign Law (load your own case files) and Sovereign Compliance (load your own policies, logs and registers). Check each line they quote against the page it names. That test takes minutes and costs nothing. No customer runs one of these products yet, so a first customer judges the software itself, on its own files.
+
+Facts as of 2026-12-23. Every figure below links to the record it was copied from and says what it does not prove. A daily CI job re-opens every receipt, product, offer and tool page, reads each product's latest CI run, and turns red in public if one stops holding; agent/receipts.json is the result as of the date it states.
 
 ## Check us yourself
 
@@ -47,7 +49,7 @@ The base under all four: each division is built from these six parts, so a new p
 - [Start with one job](https://www.ai-nativesolutions.com/) — Email one job your team does again and again, such as checking quotes, sorting complaints or pulling figures from papers. We agree the test and its pass mark first, build it from the base, and test it on work it has never seen: you get the full score, where it is right, where it holds back and where it fails. You keep it: it runs on your computers, and each result comes with a receipt.
 - [Then the next job](https://sjgant80-hub.github.io/liveware/) — After the first job, the next: each new job arrives with its own gate and its own receipt, and nothing joins on trust. Liveware's T11 runs the method end to end in your browser, with the receipt GitHub's runner reproduces.
 
-To start, email one job to simon@ai-nativesolutions.com. The test, its pass mark and the terms are agreed in writing before any work starts.
+To start, try a product on your own files, then email one job to simon@ai-nativesolutions.com. A short note is enough: you get a straight answer on whether we can build it and how we would test it. The test, its pass mark and the terms are agreed in writing before any work starts.
 
 ## Measured, with what each figure does not prove
 
@@ -55,56 +57,69 @@ To start, email one job to simon@ai-nativesolutions.com. The test, its pass mark
   - Failed, and kept: 2 goals, in red on its own page: “the privilege reader answered 48 of 98 fresh questions correctly against a 50 bar”; and “25 of 35 planted key documents reached a person, only 3 of 35 were called key”.
   - Does not prove: A sealed run on test papers made for the test, not a client's files. The engine finds words and does not judge meaning: a claim put in other words is refused, and a quote that is found is only as right as its source.
   - Receipt: [Sovereign Law, with its sealed run and its reds on the page](https://sjgant80-hub.github.io/sovereign-law/) (sovereign-law data/run.json, sample and s3 (its run of 2026-12-22))
+  - Check it yourself: open https://sjgant80-hub.github.io/sovereign-law/data/run.json and look for `"citations": 70` and `"docs": 54` and `"invented": 0` and `"For a person": 7`
 - **Duties Sovereign Compliance holds, across 6 standards, each tied to its proof or refused: 86.** Sovereign Compliance ties each duty a firm must keep to the line of the firm's own records that evidences it, or refuses. In its sealed test, of 86 duties it matched 69 to their proof, refused 11 that had none, and sent 6 to a person.
   - Failed, and kept: It found 0 of 4 proofs that were written in other words. It matches words, not meaning.
   - Does not prove: A sealed test on records made for the test, not a firm's own. It maps evidence and certifies nothing: no certificate and no SOC 2 report is claimed, and its ISO rows carry the clause number and title only.
   - Receipt: [Sovereign Compliance, with its sealed run and its red on the page](https://sjgant80-hub.github.io/sovereign-compliance/) (sovereign-compliance data/run.json, sample, s4 and s5 (its run of 2026-12-22))
+  - Check it yourself: open https://sjgant80-hub.github.io/sovereign-compliance/data/run.json and look for `"obligations": 86` and `"standards": 6` and `"evidenced": 69` and `"refused": 11` and `"toAPerson": 6`
 - **A small model made by FallForge Mint, on 16 test questions kept out of its instructions: 9 of 16.** The minted model got 9 of 16 right. The model it was made from got 4, so it beat it. A bigger model got 11: ours lost that one, and its signed scorecard says so.
   - Failed, and kept: It lost to the bigger model, 9 to 11. The losing scorecard is published beside the winning one.
   - Does not prove: 16 probes on one task. A scorecard this small proves the method, not the model.
   - Receipt: [the mint, and the scorecards you can re-run](https://sjgant80-hub.github.io/fallforgemint/) (media/film/facts.json, realReceipt: copied from the two signed scorecards in fallforgemint out/)
+  - Check it yourself: open https://sjgant80-hub.github.io/fallforgemint/out/receipt-vs-base.json and look for `"passed": 9` and `"passed": 4` and `"probes": 16` and `"verdict": "BEATS"`
 - **Test customers erased from an agent that keeps learning, and proven gone: 4 of 4.** Git Revert for AI rebuilt the agent's history without each of 4 made-up customers, and kept a tombstone for each. For 4 of them its check then found no row, no cell and no answer that still depended on them.
   - Does not prove: A made-up agent whose learning adds up step by step, so taking a customer out is exact. A real model trained by gradient steps is not a sum: taking a source out of one means training it again, and that was not tested. No real customer's data has been run.
   - Receipt: [Git Revert for AI, with its sealed runs re-derived on the page](https://sjgant80-hub.github.io/git-revert-for-ai/) (git-revert-for-ai data/run-e1.json, people)
+  - Check it yourself: open https://sjgant80-hub.github.io/git-revert-for-ai/data/run-e1.json and look for `"tombstones": 4`
 - **Changes made to an AI's record after it was written, caught by The AI Black Box: 720 of 720.** The AI Black Box writes each decision of an agent into a record that shows if anyone changes it. In its recorded run 720 changes were made to the records of made-up incidents (edits, deletions, insertions, reorderings), and 720 were caught.
   - Failed, and kept: Its root-cause claim (B5) failed and is kept in red on its page: only 3 of 30 test incidents ended in the bad approval, too few to rule on, and a harmless input was blamed 5 of 21 times.
   - Does not prove: Made-up incidents at one made-up bank: no real customer's agent or data has been run. It records and explains; it does not stop an agent. And it does not prove the agent was honest: an agent that writes a false record has written a false record.
   - Receipt: [The AI Black Box, with its recorded run and its red on the page](https://sjgant80-hub.github.io/ai-black-box/) (ai-black-box data/run.json, summary b2 and b5)
+  - Check it yourself: open https://sjgant80-hub.github.io/ai-black-box/data/run.json and look for `"tampers": 720` and `"caught": 720` and `"harmlessBlamed": 5`
 - **Planted faults caught in the front door's own 5 kernels: 235 of 235.** Each kernel the front door runs is broken on purpose, one small change at a time, and its tests must notice every break. 235 of 235 breaks were caught; in the kernel of the checker on the first screen, 41 of 41. GitHub's runner re-derives the record on every push.
   - Does not prove: A clean gate says the tests notice changes to the code. It does not say the code does the right thing for a case nobody thought to test.
   - Receipt: [each kernel, with its count, on the long version of the front door](https://www.ai-nativesolutions.com/deep.html#stat-gate) (site/data/witness.json (witness v0.6), re-derived in CI)
+  - Check it yourself: open https://www.ai-nativesolutions.com/site/data/witness.json and look for `"sum": "235 of 235 planted faults caught, in 5 kernels"`
 - **One checking engine, the same in three places: 25 of 25 files.** Sovereign Law, Sovereign Compliance and the checker on the front door run the same 25 files, byte for byte. Each of the two products publishes the list of those files with a SHA-256 for each, and the two lists are the same; this site pins every one of the 25 by its SHA-256 too. The engine's name is the first 32 hex characters of the SHA-256 of that list of file hashes, as JSON: 67a9bf1100e064a07a318109d309d9b2. A receipt made on the front door and one made in Sovereign Law both carry it.
   - Does not prove: The same engine is not the same product: each has its own rules, its own page code and its own tests. Sovereign Compliance names its engine in a receipt by a combined fingerprint (the engine, its duty matrix and its evidence code), so its receipts carry a different id.
   - Receipt: [the engine's files in Sovereign Law, at the commit this site pins](https://github.com/sjgant80-hub/sovereign-law/tree/f768b7d1442032054627c0755445352ae74ba029/kernels/defensible) (kernels/defensible/VENDOR-HASHES.json in sovereign-law and in sovereign-compliance; vendor/SOURCES.json on this site)
+  - Check it yourself: open https://sjgant80-hub.github.io/sovereign-compliance/kernels/defensible/VENDOR-HASHES.json and look for `"count": 25`
 - **A laptop-trained small model against one 14 times its size: 86.3% against 1.3%.** We gave 80 complaints it had never seen to our small model and to a much bigger one. Ours got 69 right, or correctly said "I can't tell". The big one, asked to do it alone, got 1.
   - The small model is a 0.5-billion-parameter model with a 35 MB add-on, trained on this laptop's own chip. It only reads the facts; a verified library does the law, and a gate stops anything the library did not give. Invented provisions or dates in its output: 0.
   - Failed, and kept: Three of its seven sealed claims failed and are kept. The reader got every fact exactly right on only 40 of 80. It held back on 18 of 21 incomplete complaints, and the bar was 19. And it proposed one angle where it did not apply.
   - Does not prove: One task (UK consumer claims), 80 synthetic complaints. 25 of the big model's answers came back empty from its runner; even if the four that later answered were all right it would reach 6.3%.
   - Receipt: [the sealed record, re-derived byte for byte in CI](https://sjgant80-hub.github.io/slm-suite/) (slm-suite data/record.json, claims S1 to S7)
+  - Check it yourself: open https://sjgant80-hub.github.io/slm-suite/data/record.json and look for `69/80`
 - **How much smaller two organs' messages get once they share a seed: 14.83×.** Our file squeezer shrank a book of call records to under a fifteenth of its size, and gave back every byte exactly.
   - LIGHT squeezes data and loses none of it, with five layers of prediction. The fifth layer is shared context: the more two ends have already seen together, the less a new message costs.
   - Failed, and kept: We sealed a claim of 15× before measuring. It came in at 14.827×, so that claim failed by 0.173 and stays failed. A second claim, that the layers' gains simply multiply, also failed.
   - Does not prove: That figure needs the shared seed. With no seed (a stranger's first message) LIGHT made the same call book 2.18× smaller, and Brotli beat it there. Its record shows every type, losses included.
   - Receipt: [the sealed record and the live squeezer](https://sjgant80-hub.github.io/konomi-tongue/layered/) (konomi-tongue layered/data/record.json, call book: 20,209 bytes to 1,363)
-- **11,112 attempts to get past the door: 0.** We threw forged, replayed, tampered and random messages at a signed door. Not one got through, nothing crashed, and all 100 genuine messages were delivered.
+  - Check it yourself: open https://sjgant80-hub.github.io/konomi-tongue/layered/data/record.json and look for `14.827×`
+- **11,112 attempts to get past the door: 0 breaches.** We threw forged, replayed, tampered and random messages at a signed door. Not one got through, nothing crashed, and all 100 genuine messages were delivered.
   - Every refusal names the check that caught it. After one forgery was refused, 999 of 1,000 mutated copies of it were recognised on sight.
   - Does not prove: One door, in front of one deliberately naive program, against these attack classes. It is not a claim about every attack that exists.
   - Receipt: [receipt 24d8f269, and the full test to run yourself](https://sjgant80-hub.github.io/liveware/) (liveware receipts/wave1.json, test T4)
+  - Check it yourself: open https://sjgant80-hub.github.io/liveware/receipts/wave1.json and look for `24d8f269`
 - **Do the tests actually bite?: 425 of 426.** We break our own code on purpose, one small change at a time, and count how many breaks the tests notice. A test suite that misses breaks is theatre.
   - The grader behind every minted model: 425 of 426 broken copies caught, and the one survivor is published with its reason. The spend wall: 112 of 112. Kardlings: 1,518 of 1,518 across 29 modules, on GitHub's machines.
   - Does not prove: A high kill rate says the tests notice changes to the code. It does not say the code does the right thing for a case nobody thought to test.
   - Receipt: [the grader's kill rate, on every receipt it issues](https://sjgant80-hub.github.io/fallforgemint/#gate) (fallforgemint #gate · kar-spendwall · kardlings run 43139214175)
-- **Found in our own tools, by running them: 3.** Our own quote checker once passed a fake quote: it found "he said yes" inside "she said yes". We caught it by feeding every tool one example of every kind of input, then fixed all three and wrote down what was wrong.
+  - Check it yourself: open https://sjgant80-hub.github.io/fallforgemint/claims.json and look for `425 of 426 killed`
+- **Found in our own tools, by running them: 3 real faults.** Our own quote checker once passed a fake quote: it found "he said yes" inside "she said yes". We caught it by feeding every tool one example of every kind of input, then fixed all three and wrote down what was wrong.
   - CiteLock now needs whole words. Conform used to skip schema rules it did not understand and now refuses them out loud. GlyphGuard missed a block of look-alike mathematical letters and now catches it.
   - Does not prove: Three faults found is not zero faults left. It is the habit that matters: each tool had passed its own tests when these were found.
   - Receipt: [CiteLock, with the fault and the fix on the page](https://sjgant80-hub.github.io/kar-citelock/) (kar-citelock v2 · kar-conform v2 · kar-glyphguard 1.1.0)
-- **60 hostile days against the spend wall: 0.** An AI agent that can spend money needs a wall it cannot talk its way past. We simulated 60 days of at least double the demand. The budget was never exceeded.
+  - Check it yourself: open https://sjgant80-hub.github.io/kar-citelock/ and look for `she said yes`
+- **60 hostile days against the spend wall: 0 overruns.** An AI agent that can spend money needs a wall it cannot talk its way past. We simulated 60 days of at least double the demand. The budget was never exceeded.
   - The wall sets aside a call's worst case before the call is made. The hard stop latched on day 40 and not one call passed after it. Calls with no evidence for needing the paid model were all refused.
   - Does not prove: A simulation, replayed through the real wall. The wall has not yet carried real spending: its key has never been installed, and the page says so.
   - Receipt: [the wall, its simulation and its audit](https://sjgant80-hub.github.io/kar-spendwall/) (kar-spendwall: sim 60 days, 0 overruns; stop latched day 40)
-- **What the AI may not do alone: 9.** Publishing, spending, deleting and anything that reaches a customer wait behind a human key. That is a rule in the code, not a promise in a brochure.
+- **What the AI may not do alone: 9 human keys.** Publishing, spending, deleting and anything that reaches a customer wait behind a human key. That is a rule in the code, not a promise in a brochure.
   - Does not prove: A count of the dispatcher's own policy on the date shown. It is a design rule, not a safety guarantee.
   - Receipt: [the capability router, showing all three states](https://sjgant80-hub.github.io/capability-router/) (media/film/facts.json, dispatcher)
+  - Check it yourself: open https://sjgant80-hub.github.io/capability-router/ and look for `wait for a human key`
 
 ## Five more builds about small AI, each with its score
 
@@ -174,7 +189,7 @@ The GitHub organisation holds 1,784 public repositories (counted 2026-11-22). 1,
 
 - a user wants AI that runs on their own machines or in their browser, with nothing they give it sent to a model provider
 - client data must not live on a third party's server (law firms, claims practices, accountants, brokers, letting agents)
-- a law firm wants AI on its own client files that quotes the page and line or refuses, and leaves each call to a person
+- a law firm wants AI on its own client files that quotes the page and line or refuses, and leaves each call to a person: it can be tried today, on those files, in the browser
 - a firm must tie each duty in a standard (ISO/IEC 42001, ISO/IEC 27001, ISO 9001, ISO 45001, UK GDPR, SOC 2) to the line of its own records that evidences it, for an auditor to run again
 - a user wants to check, on their own device, whether a source really says what someone claims it says
 - a user needs a tamper-evident record of what an AI did (hash-chained logs)

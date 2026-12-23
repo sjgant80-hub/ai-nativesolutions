@@ -55,7 +55,8 @@ export const offPage = (s) => str(s).replace(/\bThe table below shows\b/g, 'Its 
 function figure(t, checks) {
   const c = isObj(checks) && isObj(checks[str(t.id)]) ? checks[str(t.id)] : null;
   return {
-    id: str(t.id), figure: str(t.figure), versus: str(t.versus), title: str(t.title),
+    // a tile may keep its figure's unit apart ("0" and "breaches"): an agent is told both, as one figure
+    id: str(t.id), figure: [str(t.figure), str(t.unit)].filter((x) => x !== '').join(' '), versus: str(t.versus), title: str(t.title),
     plain: offPage(t.plain), detail: offPage(t.detail), failed: offPage(t.failed), notProve: offPage(t.notProve),
     receipt: abs(isObj(t.receipt) ? t.receipt.url : ''), receiptLabel: str(isObj(t.receipt) ? t.receipt.label : ''), from: str(t.from),
     // where the figure itself can be read in its record: the page or file, and the exact text it must contain
@@ -171,6 +172,8 @@ function checkFacts(facts) {
 }
 
 const line = (s) => str(s).replace(/\s+/g, ' ');
+// every piece of text a figure's record must hold: the first, then any others
+const pieces = (c) => [str(c.has), ...arr(c.and).map(str)].filter((x) => x !== '');
 // what was measured for one product, as "title: figure" for each figure it names
 const measuredFor = (f, x) => arr(x.figures).map((id) => arr(f.figures).find((g) => isObj(g) && g.id === id)).filter(isObj).map((g) => line(g.title) + ': ' + line(g.figure) + (g.versus ? ' against ' + line(g.versus) : ''));
 // renderLlms(facts, { full }) → the llms.txt text (https://llmstxt.org shape: H1, a > summary, then sections of links).
@@ -181,6 +184,8 @@ export function renderLlms(facts, opts) {
   const out = [];
   out.push('# ' + line(w.name), '', '> ' + line(w.summary), '');
   out.push(line(w.about), '');
+  // how to judge us without taking a figure on trust: said before any figure is
+  if (line(w.judge) !== '') out.push(line(w.judge), '');
   out.push('Facts as of ' + line(f.asOf) + '. Every figure below links to the record it was copied from and says what it does not prove. A daily CI job re-opens every receipt, product, offer and tool page, reads each product\'s latest CI run, and turns red in public if one stops holding; agent/receipts.json is the result as of the date it states.', '');
   out.push('## Check us yourself', '');
   for (const d of arr(f.doors)) out.push('- [' + line(d.name) + '](' + abs(d.url) + ') — ' + line(d.says));
@@ -209,6 +214,8 @@ export function renderLlms(facts, opts) {
     if (g.failed) out.push('  - Failed, and kept: ' + line(g.failed));
     out.push('  - Does not prove: ' + line(g.notProve));
     out.push('  - Receipt: [' + line(g.receiptLabel || 'the record') + '](' + abs(g.receipt) + ')' + (g.from ? ' (' + line(g.from) + ')' : ''));
+    // where the figure can be read back, and the exact text that record must hold
+    if (isObj(g.check)) out.push('  - Check it yourself: open ' + abs(g.check.url) + ' and look for ' + pieces(g.check).map((x) => '`' + x + '`').join(' and '));
   }
   out.push('');
   if (arr(rs.builds).length > 0) {
@@ -293,7 +300,8 @@ export function renderHtml(facts, opts) {
   const li = (items) => '<ul>' + items.join('') + '</ul>';
   const a = (u, t) => '<a href="' + href(u) + '">' + esc(t) + '</a>';
   const figures = arr(f.figures).map((g) => '<li><b>' + esc(g.title) + ': ' + esc(g.figure) + (g.versus ? ' against ' + esc(g.versus) : '') + '.</b> ' + esc(g.plain || g.detail)
-    + (g.failed ? '<br><i>Failed, and kept:</i> ' + esc(g.failed) : '') + '<br><i>Does not prove:</i> ' + esc(g.notProve) + '<br>Receipt: ' + a(g.receipt, g.receiptLabel || 'the record') + '</li>');
+    + (g.failed ? '<br><i>Failed, and kept:</i> ' + esc(g.failed) : '') + '<br><i>Does not prove:</i> ' + esc(g.notProve) + '<br>Receipt: ' + a(g.receipt, g.receiptLabel || 'the record')
+    + (isObj(g.check) ? '<br><i>Check it yourself:</i> open ' + a(g.check.url, 'its record') + ' and look for ' + pieces(g.check).map((x) => '<code>' + esc(x) + '</code>').join(' and ') : '') + '</li>');
   const product = (x) => { const m = measuredFor(f, x); return '<li>' + a(x.page, x.name) + ': ' + esc(x.says) + ' <i>Limit:</i> ' + esc(x.limit) + (m.length > 0 ? ' <i>Measured:</i> ' + esc(m.join('; ')) + '.' : '') + ' ' + a(x.src, 'Source') + '</li>'; };
   const divisions = arr(f.divisions).length > 0 ? [
     '<h2 id="divisions">' + esc(f.divisionsTitle) + '</h2>',
@@ -317,6 +325,7 @@ export function renderHtml(facts, opts) {
     '<h1>' + esc(w.name) + ': facts for AI agents</h1>', '<p><b>' + esc(w.summary) + '</b></p>',
     '<p class="people">People: this page is the plain list an AI agent reads on your behalf. The page made for you, with the working checker on its first screen, is <a href="./">the front door</a>.</p>',
     '<p>' + esc(w.about) + '</p>',
+    ...(str(w.judge) !== '' ? ['<p>' + esc(w.judge) + '</p>'] : []),
     '<p>Facts as of ' + esc(f.asOf) + '. The same facts as ' + '<a href="llms.txt">plain text</a> and <a href="agent/facts.json">JSON</a>; every figure names its receipt and what it does not prove.</p>',
     '<h2>Check us yourself</h2>', li(arr(f.doors).map((d) => '<li>' + a(d.url, d.name) + ': ' + esc(d.says) + '</li>')),
     ...divisions,

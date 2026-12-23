@@ -68,6 +68,10 @@ test('the real facts are fit to publish, and the published files are exactly wha
   assert.equal(law.check.has, '"citations": ' + REAL.n.law.quotes);
   assert.ok(f.figures.find((g) => g.id === 'box').plain.includes(REAL.n.box.tampers + ' changes'));
   assert.ok(!/\{[a-z][A-Za-z0-9.]*\}/.test(JSON.stringify(f)), 'no figure is left unfilled');
+  assert.match(f.who.judge, /^How to judge us: do not take a figure on trust\./);
+  assert.ok(read('llms.txt').includes(NL + f.who.judge + NL + NL + 'Facts as of ' + f.asOf + '.'));
+  assert.ok(read('llms.txt').includes('  - Check it yourself: open ' + law.check.url + ' and look for `' + law.check.has + '` and `' + law.check.and[0] + '`'));
+  assert.equal(read('llms.txt').split('  - Check it yourself: open ').length - 1, f.figures.filter((g) => g.check).length, 'every figure that can be read back says where');
 });
 
 test('fill puts each measured figure into its line, drops a line whose figure is absent, and leaves what nobody measured', () => {
@@ -110,6 +114,13 @@ test('build copies each figure from its tile, drops a tile with no figure or no 
   assert.equal(f.scope.publicRepos, 1717);
   assert.deepEqual(f.scope, { publicRepos: 1717, countedOn: '2026-09-28', how: 'counted', note: 'Scaffold claims nothing.' });
   assert.equal(facts(agent(), []).figures.length, 0);
+  // a tile's unit is told with its figure, so "0" is "0 breaches"; a tile with no unit is told as it is
+  assert.equal(facts(agent(), [tile({ figure: '0', unit: 'breaches' })]).figures[0].figure, '0 breaches');
+  assert.equal(facts(agent(), [tile({ unit: '  ' })]).figures[0].figure, '86.3%');
+  assert.equal(facts(agent(), [tile({ unit: 7 })]).figures[0].figure, '86.3%');
+  assert.equal(f.figures[0].figure, '86.3%');
+  assert.deepEqual(facts(agent(), [tile({ figure: '', unit: 'public builds' })]).figures, [], 'a unit with no figure is no figure');
+  assert.ok(A.renderLlms(facts(agent(), [tile({ figure: '0', unit: 'breaches', versus: '' })])).includes('- **A title: 0 breaches.** Plain words.'));
   assert.equal(A.build({ stats: { tiles: [] }, film: { estate: { publicRepos: 'many' } }, agent: {} }).scope.publicRepos, null);
   assert.equal(A.offPage('The table below shows every type.'), 'Its record shows every type.');
   assert.equal(facts(agent(), [tile({ notProve: 'X. The table below shows all.' })]).figures[0].notProve, 'X. Its record shows all.');
@@ -252,8 +263,10 @@ test('renderLlms: the divisions, each product with its limit, what was measured 
     + 'The base, 54.' + NL + NL
     + '- [Part](https://www.ai-nativesolutions.com/vendor/x.json) — Checked 54.' + NL + NL
     + '## How to start' + NL), 'its own section, between the doors and how to start');
-  assert.ok(t.includes('- **Made up, in 1,070 quotes: 0 against 54.** Read 54.' + NL + '  - Failed, and kept: Reds: “r1”.' + NL + '  - Does not prove: Test papers.' + NL + '  - Receipt: [law, 54](https://law.example/at/1070) (run of 54)' + NL));
-  assert.ok(t.includes('- **A title: 86.3% against 1.3%.** Plain words.' + NL + '  - Failed, and kept: One failed.' + NL + '  - Does not prove: Not everything.' + NL + '  - Receipt: [the record](https://x.example/r) (rec.json)' + NL + NL
+  assert.ok(t.includes('- **Made up, in 1,070 quotes: 0 against 54.** Read 54.' + NL + '  - Failed, and kept: Reds: “r1”.' + NL + '  - Does not prove: Test papers.' + NL + '  - Receipt: [law, 54](https://law.example/at/1070) (run of 54)' + NL
+    + '  - Check it yourself: open https://law.example/run.json and look for `"citations": 1070` and `"docs": 54`' + NL), 'where the figure can be read back, and every piece of text its record must hold');
+  assert.ok(t.includes('- **A title: 86.3% against 1.3%.** Plain words.' + NL + '  - Failed, and kept: One failed.' + NL + '  - Does not prove: Not everything.' + NL + '  - Receipt: [the record](https://x.example/r) (rec.json)' + NL
+    + '  - Check it yourself: open https://x.example/rec.json and look for `69/80`' + NL + NL
     + '## More builds' + NL + NL + 'Research, 54.' + NL + NL
     + '- [The Seed](https://x.example/seed/) — Seeded.' + NL
     + '- [The Climb](https://x.example/climb/) — Score. Failed, and kept: C8 (Squares).' + NL + NL
@@ -267,7 +280,15 @@ test('renderLlms: the divisions, each product with its limit, what was measured 
   assert.ok(none.includes('## Two divisions' + NL + NL + '- **01 Legal.** Law, 54.' + NL));
   assert.ok(none.includes('- **02 Empty.** Nothing yet.' + NL + NL + '## How to start' + NL));
   assert.ok(!none.includes('## More builds') && !none.includes('Does not prove: Our own tests.'));
-  assert.ok(none.includes('  - Receipt: [the record](https://x.example/r) (rec.json)' + NL + NL + '## Security tools, each with its limit' + NL));
+  assert.ok(none.includes('  - Receipt: [the record](https://x.example/r) (rec.json)' + NL + '  - Check it yourself: open https://x.example/rec.json and look for `69/80`' + NL + NL + '## Security tools, each with its limit' + NL));
+  // a figure with no record to read back says nothing of one
+  assert.ok(A.renderLlms(facts(agent({ receiptChecks: {} }))).includes('  - Receipt: [the record](https://x.example/r) (rec.json)' + NL + NL + '## Security tools, each with its limit' + NL));
+  assert.ok(!A.renderLlms(facts(agent({ receiptChecks: {} }))).includes('Check it yourself'));
+  assert.ok(!A.renderLlms({ figures: [{ title: 'T', figure: '1', notProve: 'n', receipt: 'https://x.example/r', check: 'not a record' }] }).includes('Check it yourself'));
+  // how to judge us is said before any figure is, when the record holds it
+  const judged = A.renderLlms(facts(agent({ who: { name: 'N', builtBy: 'Kar', summary: 'Sum.', about: 'About.', judge: '  Judge   us  on your own files. ', contact: 'Write.' } })));
+  assert.ok(judged.includes('> Sum.' + NL + NL + 'About.' + NL + NL + 'Judge us on your own files.' + NL + NL + 'Facts as of 2026-11-17.'));
+  assert.ok(A.renderLlms(facts()).includes('> Sum.' + NL + NL + 'About.' + NL + NL + 'Facts as of 2026-11-17.'), 'no such line, nothing printed');
   assert.ok(A.renderLlms(F({ base: { says: '', parts: [{ name: 'Part', says: 'x', url: 'https://a.example/' }] } })).includes('- **02 Empty.** Nothing yet.' + NL + NL + '- [Part](https://a.example/) — x' + NL + NL + '## How to start'));
   assert.ok(A.renderLlms(F({ base: { says: 'Only a line.', parts: [] } })).includes('- **02 Empty.** Nothing yet.' + NL + NL + 'Only a line.' + NL + NL + '## How to start'));
   assert.ok(!A.renderLlms(facts()).includes('## Two divisions') && !A.renderLlms(facts(withDivisions({ divisions: [] }), [tile()], N())).includes('## Two divisions'), 'no division, no section');
@@ -384,10 +405,16 @@ test('renderHtml: the divisions, the base and the small-AI builds, each in its o
     + '<p>The base, 54.</p>' + NL
     + '<ul><li><a href="https://www.ai-nativesolutions.com/vendor/x.json">Part</a>: Checked 54.</li></ul>' + NL
     + '<h2>How to start</h2>' + NL), 'between the doors and how to start');
-  assert.ok(h.includes('<a href="https://x.example/r">the record</a></li></ul>' + NL
+  assert.ok(h.includes('<a href="https://x.example/r">the record</a><br><i>Check it yourself:</i> open <a href="https://x.example/rec.json">its record</a> and look for <code>69/80</code></li></ul>' + NL
     + '<h2 id="research">More builds</h2>' + NL + '<p>Research, 54.</p>' + NL
     + '<ul><li><a href="https://x.example/seed/">The Seed</a>: Seeded.</li><li><a href="https://x.example/climb/">The Climb</a>: Score. <i>Failed, and kept:</i> C8 (Squares).</li></ul>' + NL
     + '<p><i>Does not prove:</i> Our own tests.</p>' + NL + '<h2>Security tools, each with its limit</h2>'), 'the small-AI builds follow the figures');
+  assert.ok(h.includes('<a href="https://law.example/at/1070">law, 54</a><br><i>Check it yourself:</i> open <a href="https://law.example/run.json">its record</a> and look for <code>&quot;citations&quot;: 1070</code> and <code>&quot;docs&quot;: 54</code></li>'), 'every piece, escaped');
+  assert.ok(!A.renderHtml(facts(agent({ receiptChecks: {} }))).includes('Check it yourself'));
+  assert.ok(A.renderHtml(facts(agent({ receiptChecks: {} }))).includes('<a href="https://x.example/r">the record</a></li></ul>'));
+  const judgedPage = A.renderHtml(facts(agent({ who: { name: 'N', builtBy: 'Kar', summary: 'Sum.', about: 'About.', judge: 'Judge <us>.', contact: 'Write.' } })));
+  assert.ok(judgedPage.includes('<p>About.</p>' + NL + '<p>Judge &lt;us&gt;.</p>' + NL + '<p>Facts as of 2026-11-17.'));
+  assert.ok(A.renderHtml(facts()).includes('<p>About.</p>' + NL + '<p>Facts as of 2026-11-17.'));
   const bare = A.renderHtml(F({ divisions: [{ id: 'legal', n: '01', name: 'Legal', line: 'Law.', products: [product({ figures: [] })] }], pillars: [], base: null, research: null }));
   assert.ok(bare.includes('<h2 id="divisions">Two divisions</h2>' + NL + '<h3 id="legal">01 Legal</h3><p>Law.</p><ul><li><a href="https://p.example/">P</a>: Reads 54 papers. <i>Limit:</i> Only words. <a href="https://github.com/sjgant80-hub/p-tool">Source</a></li></ul>' + NL + '<h2>How to start</h2>'));
   assert.ok(!bare.includes('id="research"') && !bare.includes('Our own tests.'));
