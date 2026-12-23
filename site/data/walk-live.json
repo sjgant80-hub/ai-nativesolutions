@@ -5,8 +5,8 @@
  "at": "2026-12-23",
  "engine": "67a9bf1100e0",
  "pass": true,
- "passed": 46,
- "total": 46,
+ "passed": 47,
+ "total": 47,
  "requests": 31,
  "toAnotherSite": 0,
  "carryingAnythingUp": 0,
@@ -179,6 +179,10 @@
   },
   {
    "step": "on a phone: the menu opens, and choosing a place closes it",
+   "passed": true
+  },
+  {
+   "step": "on a phone: each question in the rent-or-own table reads across, not one word to a line",
    "passed": true
   },
   {
