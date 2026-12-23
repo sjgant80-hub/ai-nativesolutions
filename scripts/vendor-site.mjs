@@ -31,7 +31,7 @@ const SOURCES = [
     files: ['kernel.mjs', 'demo-data.json'] },
   { id: 'house-standard', repo: 'sjgant80-hub/house-standard', licence: 'MIT', what: 'the house kit (the crystal, the token sheet, the motion), the ship gate, the reading-age check, and the results of the newest builds as read from their own pages',
     files: ['kit/house.css', 'kit/crystal.js', 'kit/house.js', 'src/standard.mjs', 'src/plain.mjs', 'data/flagships.json'] },
-  // The checker on the front door's first screen is Sovereign Law's own engine, whole: the Defensible kernel it carries
+  // The checker on the front door is Sovereign Law's own engine, whole: the Defensible kernel it carries
   // byte for byte (the reader, the review that cites a line or refuses, the receipt, its exact arithmetic and LIGHT),
   // the list of that kernel's hashes, and the records of Sovereign Law's newest run. `ref` takes the commit GitHub
   // holds (after a fetch), never a local checkout another session may be working in.

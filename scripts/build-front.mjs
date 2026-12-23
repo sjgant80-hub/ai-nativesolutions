@@ -257,7 +257,7 @@ const learnLine = L.headline
   ? 'The learning test has been run ' + TIMES + '. ' + (ROUND === 1 ? 'It got ' : 'In round ' + ROUND + ' it got ') + esc(L.headline.was) + ' right ' + before + ' and ' + esc(L.headline.now) + ' after, on ' + L.headline.of + ' new problems. ' + (KEPT ? '' : 'It did not get better, so that round was dropped and the learning stopped. ') + 'That is one kind of problem. Its own page shows every round, and where it did not get better.'
   : 'The learning test is still running. Its score goes on this page when it is done, pass or fail.';
 
-// the checker on the first screen is Sovereign Law's own engine: the commit it was taken at, the list of its file
+// the checker on the front door is Sovereign Law's own engine: the commit it was taken at, the list of its file
 // hashes, and its name as Sovereign Law's console works it out
 const SLP = pins.sources.find((s) => s.id === 'sovereign-law');
 if (!SLP || !/^[0-9a-f]{40}$/.test(SLP.commit || '')) refuse('vendor/SOURCES.json holds no pinned Sovereign Law: run node scripts/vendor-site.mjs --only sovereign-law');
@@ -324,7 +324,9 @@ const WL = json('site/data/walk-live.json'), WR = json('site/data/walk.json');
 if (!(whole(WL.passed, WL.total, WL.requests, WL.toAnotherSite, WL.carryingAnythingUp) && WL.total > 0 && Array.isArray(WL.steps) && WL.steps.length === WL.total && WL.steps.filter((s) => s.passed === true).length === WL.passed)) refuse('site/data/walk-live.json does not hold a walk that adds up: run node scripts/walk-front.mjs --url <the live page> --record site/data/walk-live.json');
 const walkLine = 'On ' + longDate(WL.at, 'the walk record') + ' a real browser used the live page as a visitor would. ' + (WL.passed === WL.total ? '' : '<span class="bad">') + WL.passed + ' of ' + WL.total + ' steps passed.' + (WL.passed === WL.total ? '' : '</span>') + ' It saw ' + WL.requests + ' requests: ' + WL.toAnotherSite + ' to another site, and ' + WL.carryingAnythingUp + ' that carried anything up. <a href="site/data/walk-live.json">The record.</a>';
 if (WR.v !== 'ai-nativesolutions-walk/3' || !Array.isArray(WR.readers) || WR.readers.length === 0 || !whole(WR.raised) || !Array.isArray(WR.fixed) || !Array.isArray(WR.not_real) || !Array.isArray(WR.waiting_on_the_owner)) refuse('site/data/walk.json is not a record of the simulated buyer walk');
-const readersLine = 'On ' + longDate(WR.at, 'the buyer walk record') + ' ' + WR.readers.length + ' AI readers read this page cold: ' + WR.readers.map(esc).join(', ') + '. They are not customers. They raised ' + WR.raised + ' points, and each was checked against the page and its records. ' + WR.fixed.length + ' fixes were made. The rest did not hold, and the record says why. ' + WR.waiting_on_the_owner.length + ' older questions still wait for the owner, and are listed. <a href="site/data/walk.json">The record.</a>';
+// a walk made before the page was redrawn says so: it read the page of its own day, not this one
+const stood = WR.before_redraw ? 'the page as it stood before it was redrawn on ' + longDate(WR.before_redraw, 'the buyer walk record') : 'this page';
+const readersLine = 'On ' + longDate(WR.at, 'the buyer walk record') + ' ' + WR.readers.length + ' AI readers read ' + stood + ' cold: ' + WR.readers.map(esc).join(', ') + '. They are not customers. They raised ' + WR.raised + ' points, and each was checked against the page and its records. ' + WR.fixed.length + ' fixes were made. The rest did not hold, and the record says why. ' + WR.waiting_on_the_owner.length + ' older questions still wait for the owner, and are listed. <a href="site/data/walk.json">The record.</a>';
 // the head tells an AI reader the same facts as structured data: the graph the agent face's own kernel builds (the
 // organisation, its four divisions, the software each publishes), so the page and the files for AI readers agree
 const AGENT = agentFacts(root);

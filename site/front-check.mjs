@@ -1,4 +1,4 @@
-// site/front-check.mjs — the checker on the front door's first screen, wired to the page. A visitor pastes a source
+// site/front-check.mjs — the checker on the front door, wired to the page. A visitor pastes a source
 // (or loads files) and the claims made about it. Sovereign Law's own engine reads the source on this computer and, for
 // each claim, shows the line that says it, or refuses. The result can be copied, and taken away as a receipt that
 // checks again here or anywhere the engine runs.

@@ -2,6 +2,7 @@
  "v": "ai-nativesolutions-walk/3",
  "note": "A simulated walk, not a customer. On 22 December 2026 AI readers read the front door cold: each was given the words a visitor meets before any click, the example the checker opens with and its result, and the expanders that reader would open. Kar checked each point they raised against the page and its records. What was real and could be fixed is fixed. What did not hold is listed with the reason. What only the owner can answer is listed, and is not made up. The page's controls were pressed by a real browser, not by these readers: that walk is site/data/walk-live.json.",
  "at": "2026-12-22",
+ "before_redraw": "2026-12-23",
  "page": "https://www.ai-nativesolutions.com/",
  "readers": [
   "the chief operating officer of a law firm",

@@ -65,8 +65,13 @@ test('every element the front door\'s code reaches for is on the page, once', ()
   // every button does something, and every link on the page has somewhere to go
   const code = FILES.map(read).join('\n');
   const buttons = [...page.matchAll(/<button[^>]*\sid="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(buttons.slice().sort(), ['chk-clear', 'chk-copy', 'chk-pick', 'chk-run', 'chk-save', 'chk-text', 'chk-verify', 'net-chip'], 'the checker\'s buttons and the counter are on the page');
-  for (const id of buttons) assert.ok(new RegExp("\\$\\('" + id + "'\\)|getElementById\\('" + id + "'\\)").test(code), 'the button #' + id + ' does nothing');
+  assert.deepEqual(buttons.slice().sort(), ['chk-clear', 'chk-copy', 'chk-pick', 'chk-run', 'chk-save', 'chk-text', 'chk-verify', 'net-chip', 'tab-ai', 'tab-gov', 'tab-legal', 'tab-trust'], 'the checker\'s buttons, the counter and the four division tabs are on the page');
+  // the four tabs are wired as a set, each to its own division; every other button is reached for by name
+  assert.ok(code.includes("document.querySelectorAll('#tabs .tab')") && code.includes("t.addEventListener('click', () => showTab(t))"), 'the division tabs do nothing');
+  const tabs = [...page.matchAll(/<button class="tab" role="tab" type="button" id="(tab-[a-z]+)" aria-controls="(pan-[a-z]+)"/g)];
+  assert.equal(tabs.length, 4);
+  for (const m of tabs) assert.ok(page.includes('<div class="pan" role="tabpanel" id="' + m[2] + '" aria-labelledby="' + m[1] + '">'), m[1] + ' opens no division');
+  for (const id of buttons.filter((x) => !x.startsWith('tab-'))) assert.ok(new RegExp("\\$\\('" + id + "'\\)|getElementById\\('" + id + "'\\)").test(code), 'the button #' + id + ' does nothing');
   for (const m of shown(built).matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(m[1]), 'a link goes to #' + m[1] + ', which is not on the page');
   for (const m of shown(built).matchAll(/href="([^"#][^"]*)"/g)) {
     if (/^(https:|mailto:)/.test(m[1])) continue;
@@ -81,10 +86,20 @@ test('the built page is built the house way: the ship gate', () => {
   const r = STANDARD.check(built);
   assert.equal(r.pass, true, r.rules.filter((x) => !x.pass).map((x) => x.id + ' ' + x.name + ': ' + x.why).join(' | '));
   assert.ok(built.includes(read('vendor/house-standard/kit/house.css').trim()), 'the house style sheet is on the page whole');
-  // the working tool is the first screen: the glass sits in the hero, with the boxes and the button to run it
+  // the first screen sells: one headline, the one action, a way to the products, and the product drawn at work
   const hero = built.slice(built.indexOf('<header class="hero"'), built.indexOf('</header>'));
-  assert.match(hero, /<div class="glass" id="check">/);
-  for (const part of ['<textarea id="chk-source"', '<textarea id="chk-claims"', '<button class="btn primary" id="chk-run" type="button">Check it</button>', 'id="chk-copy"', 'id="chk-save"', 'id="chk-verify"', '<canvas id="crystal"']) assert.ok(hero.includes(part), 'the first screen has no ' + part);
+  for (const part of ['<canvas id="crystal"', '<h1>AI you own, for work that has to be <em>right.</em></h1>', '<a class="btn primary" href="#start">Start with one job</a>', '<a class="btn ghost" href="#products">See the products</a>', '<svg class="hw vg"']) assert.ok(hero.includes(part), 'the first screen has no ' + part);
+  assert.equal(count(built, '<h1'), 1, 'one headline on the page');
+  // the one action is the same wherever it is offered: the bar, the first screen and the service all lead to the close
+  assert.equal(count(built, ' href="#start">Start with one job</a>'), 3);
+  // the working tool is whole, in its own part of the page: the boxes, the button to run it, and the ways to take the result away
+  const demo = built.slice(built.indexOf('<section class="pad alt" id="demo">'), built.indexOf('<section class="pad" id="compare">'));
+  assert.match(demo, /<div class="glass" id="check">/);
+  for (const part of ['<textarea id="chk-source"', '<textarea id="chk-claims"', '<button class="btn primary" id="chk-run" type="button">Check it</button>', 'id="chk-copy"', 'id="chk-save"', 'id="chk-verify"', 'id="net-chip"']) assert.ok(demo.includes(part), 'the working tool has no ' + part);
+  // each product on the shelf is drawn at work, and each has one way in
+  const shelf = built.slice(built.indexOf('<section class="pad alt" id="products">'), built.indexOf('<section class="pad" id="services">'));
+  assert.equal(count(shelf, '<article class="prod'), 8); assert.equal(count(shelf, '<svg class="vg" viewBox="0 0 520 320" role="img" aria-label="'), 8);
+  assert.equal(count(shelf, '<div class="go">'), 8);
 });
 
 test('a twelve-year-old can read it: the reading-age check, on the page and on every word the checker can show', () => {
@@ -118,7 +133,7 @@ test('the checker is Sovereign Law\'s own engine, taken whole and byte for byte;
   }
   // the same engine in all three places: Sovereign Compliance's own list of the engine's files is Sovereign Law's, file for file
   assert.deepEqual(COMP_MAN.files, MAN.files, 'Sovereign Compliance carries another engine: the page says it is the same checker in three places');
-  assert.ok(words(built).includes('The same checker, in three places.'));
+  assert.ok(words(built).includes('One engine, in three places.'));
   // its name, as Sovereign Law's console works it out, is on the page and in every receipt made here
   const id = createHash('sha256').update(JSON.stringify(MAN.files), 'utf8').digest('hex').slice(0, 32);
   assert.equal(C.engineOf(MAN).kernels, id);
@@ -137,11 +152,16 @@ test('the checker takes the visitor\'s own words, shows them as text, sends noth
   const r = C.check({ claims: EXAMPLE.claims, docs: C.sourceDocs(EXAMPLE.source), engine: C.engineOf(MAN) });
   assert.deepEqual(r.claims.map((c) => c.verdict), ['supported', 'refused', 'negated']);
   for (const v of ['supported', 'negated', 'refused', 'unread', 'long', 'empty', 'over']) assert.ok(Array.isArray(WORDS.verdict[v]) && WORDS.verdict[v].length === 2, 'the checker has no words for ' + v);
-  // the only places a visitor can put words or files are the checker's own: two boxes and two file pickers
+  // the only places a visitor can put words or files: the checker's two boxes and two file pickers, and the three
+  // boxes of the note they send from their own email
   const body = shown(page);
-  assert.deepEqual([...body.matchAll(/<textarea\b[^>]*\sid="([^"]+)"/g)].map((m) => m[1]), ['chk-source', 'chk-claims']);
-  assert.equal(count(body, '<textarea'), 2);
-  assert.deepEqual([...body.matchAll(/<input\b[^>]*>/g)].map((m) => [/\sid="([^"]+)"/.exec(m[0])[1], /\stype="file"/.test(m[0]), /\shidden>/.test(m[0])]), [['chk-file', true, true], ['chk-receipt', true, true]]);
+  assert.deepEqual([...body.matchAll(/<textarea\b[^>]*\sid="([^"]+)"/g)].map((m) => m[1]), ['chk-source', 'chk-claims', 'brief-job']);
+  assert.equal(count(body, '<textarea'), 3);
+  assert.deepEqual([...body.matchAll(/<input\b[^>]*>/g)].map((m) => [/\sid="([^"]+)"/.exec(m[0])[1], /\stype="file"/.test(m[0]), /\shidden>/.test(m[0])]), [['chk-file', true, true], ['chk-receipt', true, true], ['brief-name', false, false], ['brief-firm', false, false]]);
+  // the note is written into a mail link by the page, and opened in the visitor's own email: the page's own code has no way to send it
+  const entry = read('site/front.mjs');
+  assert.ok(entry.includes("const TO = 'mailto:simon@ai-nativesolutions.com';") && entry.includes('brief.go.href = note();'));
+  assert.ok(!/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|\.postMessage\(|\.submit\(/.test(entry), 'the page\'s entry code can send');
   // a visitor's words reach the page as text, never as markup
   const wiring = read('site/front-check.mjs');
   assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function\(/.test(wiring), 'the checker writes markup');
@@ -192,7 +212,7 @@ test('every number on the page is the one its record gives', () => {
     `This site carries ${PINS.sources.reduce((n, s) => n + Object.keys(s.files).length, 0)} files that way.`,
     `Sovereign Law’s own: ${Object.keys(MAN.files).length} files, taken byte for byte.`,
     // what was built, and when each score was read
-    `We have built a lot: ${EST.nodes.length.toLocaleString('en-GB')} public builds`,
+    `How much we have built. ${EST.nodes.length.toLocaleString('en-GB')} public builds`,
     `counted on ${longDate(EST.generated)}`,
     `The five small-AI scores were read on ${longDate(FL.read)}. Sovereign Law’s are from its run of ${longDate(LAW.at)}.` + (compOn ? ` Sovereign Compliance’s are from its run of ${longDate(COMP.at)}.` : ''),
     `${K.headline.was} → ${K.headline.now} right, on ${K.headline.of} problems.`,
@@ -280,10 +300,12 @@ test('the two walks of the page are said as their records have them: a real brow
   assert.equal(WR.v, 'ai-nativesolutions-walk/3');
   assert.ok(WR.readers.length >= 4 && WR.fixed.every((f) => typeof f === 'string' && f.length > 30) && WR.not_real.every((n) => n.point && n.why && n.why.length > 30) && WR.waiting_on_the_owner.every((w) => typeof w === 'string' && w.length > 20));
   assert.ok(WR.raised >= WR.fixed.length, 'more fixes than points raised');
-  assert.ok(text.includes(`On ${longDate(WR.at)} ${WR.readers.length} AI readers read this page cold: ${WR.readers.join(', ')}. They are not customers. They raised ${WR.raised} points, and each was checked against the page and its records. ${WR.fixed.length} fixes were made. The rest did not hold, and the record says why. ${WR.waiting_on_the_owner.length} older questions still wait for the owner, and are listed.`));
+  assert.ok(text.includes(`On ${longDate(WR.at)} ${WR.readers.length} AI readers read ${WR.before_redraw ? 'the page as it stood before it was redrawn on ' + longDate(WR.before_redraw) : 'this page'} cold: ${WR.readers.join(', ')}. They are not customers. They raised ${WR.raised} points, and each was checked against the page and its records. ${WR.fixed.length} fixes were made. The rest did not hold, and the record says why. ${WR.waiting_on_the_owner.length} older questions still wait for the owner, and are listed.`));
   // each record holds exactly the fields it is meant to, and no address or path of any machine
   assert.deepEqual(Object.keys(WL).sort(), ['_rule', 'at', 'carryingAnythingUp', 'engine', 'outsideLinksOpened', 'pass', 'passed', 'requests', 'scriptErrors', 'steps', 'toAnotherSite', 'total', 'url', 'v']);
-  assert.deepEqual(Object.keys(WR).sort(), ['also_fixed', 'at', 'fixed', 'not_real', 'note', 'page', 'raised', 'readers', 'v', 'waiting_on_the_owner', 'waiting_since']);
+  // (a walk made before the page was redrawn carries the day of the redraw, so the page can say which page was read)
+  assert.deepEqual(Object.keys(WR).filter((k) => k !== 'before_redraw').sort(), ['also_fixed', 'at', 'fixed', 'not_real', 'note', 'page', 'raised', 'readers', 'v', 'waiting_on_the_owner', 'waiting_since']);
+  if (WR.before_redraw !== undefined) assert.match(WR.before_redraw, /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
   for (const s of WL.steps) assert.deepEqual(Object.keys(s).sort(), ['passed', 'step']);
   for (const f of ['site/data/walk-live.json', 'site/data/walk.json']) assert.ok(!/localhost|127[.]0[.]0[.]1|[A-Z]:[\\/]|[/]Users[/]|[/]home[/]/.test(read(f)), f + ' holds an address or a path of a machine');
 });
@@ -302,15 +324,17 @@ test('both credits are on the page word for word, in the footer and where the pa
   for (const m of text.matchAll(/Gary W\. Floyd/g)) assert.ok(/Lumiea Systems Research Division/.test(text.slice(m.index, m.index + 110)));
 });
 
-test('one way in: the email address, the same one everywhere, with no form and no older address', () => {
+test('one way in: the email address, the same one everywhere, with no form that posts and no older address', () => {
   const MAIL = 'simon@ai-nativesolutions.com';
   const links = [...shown(built).matchAll(/href="mailto:([^"?]+)(\?subject=[^"]*)?"/g)];
-  assert.ok(links.length >= 4, 'the address is a link in the bar, under the four divisions, in the first step and at the close');
+  assert.ok(links.length >= 2, 'the address is a link on the note a visitor writes, and the big line at the close');
   for (const m of links) { assert.equal(m[1], MAIL); assert.ok(m[2] && m[2].length > 12, 'each mail link carries a subject line'); }
   assert.ok(words(built).includes(MAIL), 'the address is on the page as words a person can copy');
-  // the bar stays on every screen, the first one too: the address is in it
-  assert.match(built, /<div class="topbar">[\s\S]*?<a class="mail" href="mailto:simon@ai-nativesolutions\.com\?subject=[^"]+">simon@ai-nativesolutions\.com<\/a>/);
-  assert.match(built, /<a class="btn primary" href="mailto:simon@ai-nativesolutions\.com\?subject=[^"]+">Email simon@ai-nativesolutions\.com<\/a>/);
+  // the bar stays on every screen, the first one too: its one button leads to the close, where the note and the address are
+  assert.match(built, /<div class="topbar">[\s\S]*?<a class="btn primary" href="#start">Start with one job<\/a>\s*<\/div>/);
+  assert.match(built, /<a class="btn primary" id="brief-go" href="mailto:simon@ai-nativesolutions\.com\?subject=[^"]+">Write the email for me<\/a>/);
+  // nothing on the page posts anything: the only form is the one that closes the counter's box
+  assert.deepEqual([...built.matchAll(/<form\b[^>]*>/g)].map((m) => m[0]), ['<form method="dialog">']);
   // the close: the address itself is the big line
   assert.match(built, /<a class="bigmail" href="mailto:simon@ai-nativesolutions\.com\?subject=[^"]+">simon@ai-nativesolutions\.com<\/a>/);
   // what the files for AI readers quote from this page is still on it (the daily receipts check re-opens the live page)

@@ -4,13 +4,17 @@
 
 The client-facing site, in two pages, and the face other people's AI agents read:
 
-- **The front door** (`index.html`): the company in one page, in plain words, on the house standard. Its first
-  screen is a working checker: a visitor pastes a source (or loads a PDF) and what someone says it says, and the
-  checker shows the line that says it, or refuses. The result can be copied, or saved as a receipt that checks again.
-  The engine is [Sovereign Law](https://sjgant80-hub.github.io/sovereign-law/)'s own, vendored whole and byte for
-  byte (`vendor/sovereign-law/`); this site adds only a small adapter (`site/kernel/claimcheck.mjs`, mutation-gated).
-  Below it: what the company is (you own it, you can check it, you can build on it), its four divisions on one base,
-  the same engine in three places, and the case. A test holds the page to two checks from
+- **The front door** (`index.html`): the page that sells. One promise and one thing to do ("Start with one job"), with
+  the product drawn at work on the first screen; then the problem, the products as a shelf with a tab for each
+  division (each product drawn at work, one click to open it, what we measured one click behind), the service as
+  a plain offer, a working checker, rent against own, the proof, who we are, and a note a visitor writes in one
+  step (it opens in their own email: the page sends nothing). Its shape follows a study of 27 sites that sell
+  AI products and services (legal AI, compliance, private AI, AI security, AI consultancies): a short promise, one
+  repeated action, the product shown, 560 to 1,200 words. The checker takes a pasted source (or a PDF) and what
+  someone says it says, and shows the line that says it, or refuses; the result can be copied, or saved as a
+  receipt that checks again. Its engine is [Sovereign Law](https://sjgant80-hub.github.io/sovereign-law/)'s own,
+  vendored whole and byte for byte (`vendor/sovereign-law/`); this site adds only a small adapter
+  (`site/kernel/claimcheck.mjs`, mutation-gated). A test holds the page to two checks from
   [the house standard](https://sjgant80-hub.github.io/house-standard/), vendored here: it is built the house way, and
   a twelve-year-old can read it (school year 6 or below, short sentences, few long words, no trade words). Every
   number on it is read from a pinned record, and every proof it links to is a page that answered when last asked.

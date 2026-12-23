@@ -21,7 +21,7 @@ const KERNELS = [
   ['site/kernel/ground.mjs', 'the source check: a date, a price or a credit-card payment the reader gives must be in the visitor\'s own words'],
   ['site/kernel/netwatch.mjs', 'the network ledger: who the page talked to, and whether anything was sent up'],
   ['site/kernel/race.mjs', 'the compression race: the placing, the verdict sentence and the sealed table, losses included'],
-  ['site/kernel/claimcheck.mjs', 'the checker on the first screen: a visitor\'s claims and source handed to Sovereign Law\'s own engine, and its result read back one claim at a time'],
+  ['site/kernel/claimcheck.mjs', 'the checker on the front door: a visitor\'s claims and source handed to Sovereign Law\'s own engine, and its result read back one claim at a time'],
 ];
 const sha = (p) => createHash('sha256').update(readFileSync(join(root, p))).digest('hex');
 const out = { _rule: 'The mutation gate on the front door\'s own kernels (witness v0.6, uncapped). Re-derived on GitHub\'s runner on every push; the front door prints these numbers.', witness: 'v0.6', kernels: [] };

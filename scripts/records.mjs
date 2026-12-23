@@ -28,7 +28,7 @@ export function records(root) {
     revert: { run: json('vendor/git-revert-for-ai/data/run-e1.json'), pub: json('vendor/git-revert-for-ai/data/published.json') },
     receipt: json('media/film/facts.json').realReceipt,
     gate: existsSync(join(root, 'site', 'data', 'witness.json')) ? json('site/data/witness.json') : { kernels: [] },
-    // the engine's name is worked out here exactly as Sovereign Law's own console does (and as the checker on the first screen does)
+    // the engine's name is worked out here exactly as Sovereign Law's own console does (and as the checker on the front door does)
     engine: { files: manifest.files, count: manifest.count, pinned: lawPin.files, commit: lawPin.commit, rules: json('vendor/sovereign-compliance/kernels/defensible/VENDOR-HASHES.json').files, id: CHK.engineOf(manifest).kernels },
     pins: { files: (pins.sources || []).reduce((n, s) => n + Object.keys(s.files).length, 0) },
     small: json('vendor/house-standard/data/flagships.json'),

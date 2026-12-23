@@ -44,8 +44,8 @@ try {
   await c.goto(URL_);
   await step('the checker starts by itself and shows the example checked', () => c.until('document.querySelectorAll("#chk-out .chk-row").length === 3', 30));
   await step('the page loads with no script error', () => c.problems.length === 0 || c.problems);
-  await step('the working checker is on the first screen (its top is in view before any scroll)', async () => { const top = await c.run('document.querySelector("#check").getBoundingClientRect().top'); result.checkerTop = Math.round(top); return top > 0 && top < 800; });
-  await step('the first screen says what the company is (the headline and one plain line)', () => c.run('/shows its working/.test(document.querySelector("h1").textContent) && /law, rules and trust/.test(document.querySelector(".hero .sub").textContent)'));
+  await step('the first screen shows the promise, the one thing to do, and the product at work', async () => { const v = await c.run('(() => { const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.top < innerHeight; }; return { headline: seen(document.querySelector("h1")), action: seen(document.querySelector(".hero .btn.primary")), drawing: seen(document.querySelector(".hero svg.hw")) }; })()'); result.firstScreen = v; return v.headline && v.action && v.drawing || v; });
+  await step('the first screen says what the company is (the headline and one plain line)', () => c.run('/AI you own, for work that has to be right\\./.test(document.querySelector("h1").textContent) && /legal, compliance and operations teams/.test(document.querySelector(".hero .sub").textContent)'));
 
   // --- the example it opens with: three claims, three different endings ---
   const first = await rows(c); result.example = first.map((r) => r.tag);
@@ -126,11 +126,35 @@ try {
   });
 
   // --- the counter, and the browser's own record of every request ---
-  await step('the counter at the top says nothing was sent', async () => { await sleep(400); result.chip = await c.run('document.querySelector("#net-chip-text").textContent'); return /^network: \d+ fetched · 0 sent up$/.test(result.chip) || result.chip; });
+  await step('the counter beside the checker says nothing was sent', async () => { await sleep(400); result.chip = await c.run('document.querySelector("#net-chip-text").textContent'); return /^network: \d+ fetched · 0 sent up$/.test(result.chip) || result.chip; });
   await step('the counter opens, and says so in a sentence', async () => { await c.click('net-chip'); await sleep(300); const open = await c.run('document.querySelector("#ledger").open'); result.ledger = await c.run('document.querySelector("#ledger-verdict").textContent'); await c.run('document.querySelector("#ledger").close()'); return open && result.ledger.length > 20 || result.ledger; });
   result.requests = c.requests.length; result.offOrigin = offOrigin(c.requests).map((r) => r.url.slice(0, 120)); result.withBody = c.requests.filter((r) => r.body).map((r) => r.url.slice(0, 120));
   await step('the browser saw no request to any other site, through the whole walk', () => result.offOrigin.length === 0 || result.offOrigin);
   await step('the browser saw no request that carried anything up', () => result.withBody.length === 0 || result.withBody);
+
+  // --- the shelf: one division at a time, each product drawn at work ---
+  await step('each division tab shows its own products and hides the rest', async () => {
+    const seen = [];
+    for (const [tab, pan, n] of [['tab-gov', 'pan-gov', 1], ['tab-ai', 'pan-ai', 3], ['tab-trust', 'pan-trust', 3], ['tab-legal', 'pan-legal', 1]]) {
+      await c.click(tab); await sleep(250);
+      const s = await c.run(`(() => { const open = [...document.querySelectorAll('.pan')].filter((x) => !x.hidden).map((x) => x.id), p = document.getElementById(${JSON.stringify(pan)}); return { open, products: p.querySelectorAll('.prod').length, ways: [...p.querySelectorAll('.go a, .go .wait')].filter((a) => a.getBoundingClientRect().width > 0).length, picked: document.getElementById(${JSON.stringify(tab)}).getAttribute('aria-selected') }; })()`);
+      seen.push(s);
+      if (!(s.open.length === 1 && s.open[0] === pan && s.products === n && s.ways === n && s.picked === 'true')) return seen;
+    }
+    result.tabs = seen.length; return true;
+  });
+  await step('the arrow keys move from one tab to the next', async () => { await c.run('document.getElementById("tab-legal").focus()'); for (const type of ['keyDown', 'keyUp']) await c.send('Input.dispatchKeyEvent', { type, key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 }); await sleep(200); const now = await c.run('document.activeElement.id + " " + !document.getElementById("pan-gov").hidden'); await c.click('tab-legal'); return now === 'tab-gov true' || now; });
+  await step('each product is drawn at work, with words for a reader who cannot see the drawing', () => c.run('(() => { const d = [...document.querySelectorAll("#products svg.vg")]; return d.length === 8 && d.every((s) => s.getAttribute("role") === "img" && s.getAttribute("aria-label").length > 40); })()'));
+  await step('what we measured sits one click behind a product, and holds its figure', () => c.run('(() => { const m = [...document.querySelectorAll("details.msr")]; return m.length >= 5 && m.every((d) => { d.open = true; return /[0-9]/.test(d.querySelector(".chip").textContent); }); })()'));
+
+  // --- the one thing to do ---
+  await step('Start with one job, in the bar, leads to the note at the close', async () => { await c.click('.topbar .btn.primary'); await sleep(1200); const top = await c.run('Math.round(document.getElementById("start").getBoundingClientRect().top)'); return top >= 0 && top < 300 || top; });
+  await step('the note writes itself into the mail link as it is typed, and nothing is sent', async () => {
+    const before = c.requests.length;
+    await c.type('brief-job', 'We check every quote in a bundle.'); await c.type('brief-firm', 'Example & Co'); await c.type('brief-name', 'A. Reader'); await sleep(200);
+    const href = await c.run('document.getElementById("brief-go").href'), u = new URL(href);
+    return href.startsWith('mailto:simon@ai-nativesolutions.com?') && u.searchParams.get('subject') === 'One job from Example & Co' && u.searchParams.get('body') === 'The job: We check every quote in a bundle.\n\nFirm: Example & Co\n\nFrom: A. Reader' && c.requests.length === before || href;
+  });
 
   // --- the rest of the page ---
   await step('every expander opens and holds words', () => c.run('[...document.querySelectorAll("details.honest")].every((d) => { d.open = true; return d.querySelector(".in").textContent.trim().length > 80; }) && document.querySelectorAll("details.honest").length >= 7'));
@@ -157,8 +181,9 @@ try {
   await p.goto(URL_);
   await step('on a phone: the checker starts and shows the example checked', () => p.until('document.querySelectorAll("#chk-out .chk-row").length === 3', 30));
   await step('on a phone: nothing spills off the side', async () => { const w = await p.run('({ page: document.documentElement.scrollWidth, screen: innerWidth, wide: [...document.querySelectorAll("body *")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(e).position !== "fixed" && e.id !== "crystal").slice(0, 5).map((e) => e.tagName + "." + e.className + "#" + e.id) })'); result.phone = w; return w.page <= w.screen || w; });
-  await step('on a phone: the checker begins on the first screen', async () => { const top = await p.run('document.querySelector("#check").getBoundingClientRect().top'); result.phoneCheckerTop = Math.round(top); return top > 0 && top < 844; });
-  await step('on a phone: every button is big enough to press (40 px or more)', () => p.run('(() => { const small = [...document.querySelectorAll("button, a.btn, a.plink, .topbar .mail")].filter((b) => { if (b.closest("[hidden]") || b.closest("dialog")) return false; const r = b.getBoundingClientRect(); return r.width > 0 && (r.height < 40 || r.width < 40); }).map((b) => (b.id || b.textContent.trim().slice(0, 20)) + " " + Math.round(b.getBoundingClientRect().width) + "x" + Math.round(b.getBoundingClientRect().height)); return small.length === 0 || small; })()'));
+  await step('on a phone: the headline and the one thing to do are on the first screen', async () => { const v = await p.run('(() => { const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight; }; return { headline: seen(document.querySelector("h1")), action: seen(document.querySelector(".hero .btn.primary")) }; })()'); result.phoneFirstScreen = v; return v.headline && v.action || v; });
+  await step('on a phone: the menu opens, and choosing a place closes it', async () => { await p.click('#mnav summary'); await sleep(250); const open = await p.run('document.getElementById("mnav").open'); await p.click('#mnav .sheet a[href="#products"]'); await sleep(1200); const after = await p.run('({ open: document.getElementById("mnav").open, top: Math.round(document.getElementById("products").getBoundingClientRect().top) })'); return open && !after.open && after.top < 200 || { open, after }; });
+  await step('on a phone: every button is big enough to press (40 px or more)', () => p.run('(() => { const small = [...document.querySelectorAll("button, a.btn, a.plink, .mnav summary, .msr summary, .prod .go a")].filter((b) => { if (b.closest("[hidden]") || b.closest("dialog")) return false; const r = b.getBoundingClientRect(); return r.width > 0 && (r.height < 40 || r.width < 40); }).map((b) => (b.id || b.textContent.trim().slice(0, 20)) + " " + Math.round(b.getBoundingClientRect().width) + "x" + Math.round(b.getBoundingClientRect().height)); return small.length === 0 || small; })()'));
   await step('on a phone: Check it works on words of our own', async () => { await setBoxes(p, 'The cat sat on the mat.', 'the cat sat\nthe dog ran'); await p.click('chk-run'); await sleep(400); const r = await rows(p); return r.length === 2 && r[0].tag === 'Supported' && r[1].tag === 'Refused' || r; });
   if (SHOTS) { await p.run('scrollTo(0, 0)'); await sleep(300); await p.shot(join(SHOTS, 'phone-first-screen.png')); await p.shot(join(SHOTS, 'phone-full.png'), true); }
   await step('on a phone: no script error', () => p.problems.length === 0 || p.problems);

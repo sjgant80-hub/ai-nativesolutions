@@ -306,7 +306,7 @@
    "id": "sitegate",
    "title": "Planted faults caught in the front door's own {gate.cores} kernels",
    "figure": "{gate.killed} of {gate.total}",
-   "plain": "Each kernel the front door runs is broken on purpose, one small change at a time, and its tests must notice every break. {gate.killed} of {gate.total} breaks were caught; in the kernel of the checker on the first screen, {gate.checker.killed} of {gate.checker.total}. GitHub's runner re-derives the record on every push.",
+   "plain": "Each kernel the front door runs is broken on purpose, one small change at a time, and its tests must notice every break. {gate.killed} of {gate.total} breaks were caught; in the kernel of the checker on the front door, {gate.checker.killed} of {gate.checker.total}. GitHub's runner re-derives the record on every push.",
    "notProve": "A clean gate says the tests notice changes to the code. It does not say the code does the right thing for a case nobody thought to test.",
    "receipt": {
     "label": "each kernel, with its count, on the long version of the front door",
@@ -352,7 +352,7 @@
    "name": "Try the checker on your own words",
    "page": "https://www.ai-nativesolutions.com/",
    "mustSay": "Does your source really say that?",
-   "says": "The first screen of the front door is a working checker. Paste a source, or load a PDF or text file, and the claims made about it: each claim comes back with the line that supports it, or is refused. Copy the result, download its receipt, and check a receipt again. Nothing you paste leaves the page. It runs Sovereign Law's own engine."
+   "says": "The front door has a working checker. Paste a source, or load a PDF or text file, and the claims made about it: each claim comes back with the line that supports it, or is refused. Copy the result, download its receipt, and check a receipt again. Nothing you paste leaves the page. It runs Sovereign Law's own engine."
   },
   {
    "name": "Start with one job",
@@ -639,7 +639,7 @@
    "kind": "page",
    "name": "The front door",
    "url": "https://www.ai-nativesolutions.com/",
-   "says": "its first screen is a working checker on Sovereign Law's own engine: paste a source and the claims made about it, and each claim comes back with its line or is refused. A network ledger shows that nothing is sent up"
+   "says": "what we build, the products, how to start, and a working checker on Sovereign Law's own engine: paste a source and the claims made about it, and each claim comes back with its line or is refused. A network ledger shows that nothing is sent up"
   },
   {
    "kind": "source",

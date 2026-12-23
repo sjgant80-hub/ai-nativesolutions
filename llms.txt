@@ -14,7 +14,7 @@ Facts as of 2026-12-23. Every figure below links to the record it was copied fro
 - [This file as JSON](https://www.ai-nativesolutions.com/agent/facts.json) — everything here, generated from the same records
 - [The last live receipt check](https://www.ai-nativesolutions.com/agent/receipts.json) — when every receipt was last re-opened, and anything that failed
 - [Liveware](https://sjgant80-hub.github.io/liveware/) — the page where every claim is a button and every button a receipt that GitHub's runner reproduces
-- [The front door](https://www.ai-nativesolutions.com/) — its first screen is a working checker on Sovereign Law's own engine: paste a source and the claims made about it, and each claim comes back with its line or is refused. A network ledger shows that nothing is sent up
+- [The front door](https://www.ai-nativesolutions.com/) — what we build, the products, how to start, and a working checker on Sovereign Law's own engine: paste a source and the claims made about it, and each claim comes back with its line or is refused. A network ledger shows that nothing is sent up
 - [The source on GitHub](https://github.com/sjgant80-hub) — every product's code, tests and CI runs, in public
 
 ## Four divisions, on one base
@@ -45,7 +45,7 @@ The base under all four: each division is built from these six parts, so a new p
 
 ## How to start
 
-- [Try the checker on your own words](https://www.ai-nativesolutions.com/) — The first screen of the front door is a working checker. Paste a source, or load a PDF or text file, and the claims made about it: each claim comes back with the line that supports it, or is refused. Copy the result, download its receipt, and check a receipt again. Nothing you paste leaves the page. It runs Sovereign Law's own engine.
+- [Try the checker on your own words](https://www.ai-nativesolutions.com/) — The front door has a working checker. Paste a source, or load a PDF or text file, and the claims made about it: each claim comes back with the line that supports it, or is refused. Copy the result, download its receipt, and check a receipt again. Nothing you paste leaves the page. It runs Sovereign Law's own engine.
 - [Start with one job](https://www.ai-nativesolutions.com/) — Email one job your team does again and again, such as checking quotes, sorting complaints or pulling figures from papers. We agree the test and its pass mark first, build it from the base, and test it on work it has never seen: you get the full score, where it is right, where it holds back and where it fails. You keep it: it runs on your computers, and each result comes with a receipt.
 - [Then the next job](https://sjgant80-hub.github.io/liveware/) — After the first job, the next: each new job arrives with its own gate and its own receipt, and nothing joins on trust. Liveware's T11 runs the method end to end in your browser, with the receipt GitHub's runner reproduces.
 
@@ -77,7 +77,7 @@ To start, try a product on your own files, then email one job to simon@ai-native
   - Does not prove: Made-up incidents at one made-up bank: no real customer's agent or data has been run. It records and explains; it does not stop an agent. And it does not prove the agent was honest: an agent that writes a false record has written a false record.
   - Receipt: [The AI Black Box, with its recorded run and its red on the page](https://sjgant80-hub.github.io/ai-black-box/) (ai-black-box data/run.json, summary b2 and b5)
   - Check it yourself: open https://sjgant80-hub.github.io/ai-black-box/data/run.json and look for `"tampers": 720` and `"caught": 720` and `"harmlessBlamed": 5`
-- **Planted faults caught in the front door's own 5 kernels: 235 of 235.** Each kernel the front door runs is broken on purpose, one small change at a time, and its tests must notice every break. 235 of 235 breaks were caught; in the kernel of the checker on the first screen, 41 of 41. GitHub's runner re-derives the record on every push.
+- **Planted faults caught in the front door's own 5 kernels: 235 of 235.** Each kernel the front door runs is broken on purpose, one small change at a time, and its tests must notice every break. 235 of 235 breaks were caught; in the kernel of the checker on the front door, 41 of 41. GitHub's runner re-derives the record on every push.
   - Does not prove: A clean gate says the tests notice changes to the code. It does not say the code does the right thing for a case nobody thought to test.
   - Receipt: [each kernel, with its count, on the long version of the front door](https://www.ai-nativesolutions.com/deep.html#stat-gate) (site/data/witness.json (witness v0.6), re-derived in CI)
   - Check it yourself: open https://www.ai-nativesolutions.com/site/data/witness.json and look for `"sum": "235 of 235 planted faults caught, in 5 kernels"`
