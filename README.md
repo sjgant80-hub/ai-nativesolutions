@@ -8,9 +8,10 @@ The client-facing site, in two pages, and the face other people's AI agents read
   the product drawn at work on the first screen; then the problem, the products as a shelf with a tab for each
   division (each product drawn at work, one click to open it, what we measured one click behind), the service as
   a plain offer, a working checker, rent against own, the proof, who we are, and a note a visitor writes in one
-  step (it opens in their own email: the page sends nothing). Its shape follows a study of 27 sites that sell
-  AI products and services (legal AI, compliance, private AI, AI security, AI consultancies): a short promise, one
-  repeated action, the product shown, 560 to 1,200 words. The checker takes a pasted source (or a PDF) and what
+  step (it opens in their own email: the page sends nothing). Its shape follows a study of the sites that sell
+  AI products and services best (legal AI, compliance, private AI, AI security, AI consultancies, and the best
+  product pages): 27 were asked for and 23 loaded. They share a short promise, one repeated action and the product
+  shown large; their home pages run from 418 to 2,380 words, 845 in the middle. The checker takes a pasted source (or a PDF) and what
   someone says it says, and shows the line that says it, or refuses; the result can be copied, or saved as a
   receipt that checks again. Its engine is [Sovereign Law](https://sjgant80-hub.github.io/sovereign-law/)'s own,
   vendored whole and byte for byte (`vendor/sovereign-law/`); this site adds only a small adapter
