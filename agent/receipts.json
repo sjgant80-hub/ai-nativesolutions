@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-23T01:47:35.257Z",
+ "checkedAt": "2026-12-23T08:53:13.952Z",
  "facts": "agent-facts/1 as of 2026-12-23",
  "ok": true,
  "counts": {
@@ -167,8 +167,8 @@
    "ci": {
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-23T01:43:45Z",
-     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51220890624"
+     "at": "2026-12-23T08:50:55Z",
+     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51290610693"
     }
    },
    "mutationGate": true,
@@ -183,7 +183,7 @@
    "kind": "figure",
    "id": "engine",
    "name": "One checking engine, the same in three places",
-   "url": "https://github.com/sjgant80-hub/sovereign-law/tree/f768b7d1442032054627c0755445352ae74ba029/kernels/defensible",
+   "url": "https://sjgant80-hub.github.io/sovereign-law/kernels/defensible/VENDOR-HASHES.json",
    "status": 200,
    "ok": true,
    "why": [],
@@ -584,8 +584,8 @@
    "ci": {
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-23T01:43:45Z",
-     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51220890624"
+     "at": "2026-12-23T08:50:55Z",
+     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51290610693"
     }
    },
    "mutationGate": true
@@ -641,8 +641,8 @@
    "ci": {
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-23T01:43:45Z",
-     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51220890624"
+     "at": "2026-12-23T08:50:55Z",
+     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51290610693"
     }
    },
    "mutationGate": true
@@ -817,8 +817,8 @@
    "ci": {
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-23T01:43:45Z",
-     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51220890624"
+     "at": "2026-12-23T08:50:55Z",
+     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51290610693"
     }
    },
    "mutationGate": true
@@ -836,8 +836,8 @@
    "ci": {
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-23T01:43:45Z",
-     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51220890624"
+     "at": "2026-12-23T08:50:55Z",
+     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51290610693"
     }
    },
    "mutationGate": true
@@ -1142,8 +1142,8 @@
    "ci": {
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-23T01:43:45Z",
-     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51220890624"
+     "at": "2026-12-23T08:50:55Z",
+     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51290610693"
     }
    },
    "mutationGate": true
@@ -1241,13 +1241,18 @@
    "ci": {
     "ci": {
      "conclusion": "success",
-     "at": "2026-12-22T23:36:24Z",
-     "run": "https://github.com/sjgant80-hub/kcc-bridge/actions/runs/51199231183"
+     "at": "2026-12-23T07:30:40Z",
+     "run": "https://github.com/sjgant80-hub/kcc-bridge/actions/runs/51276526806"
     },
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-22T23:36:14Z",
-     "run": "https://github.com/sjgant80-hub/kcc-bridge/actions/runs/51199231233"
+     "at": "2026-12-23T07:30:23Z",
+     "run": "https://github.com/sjgant80-hub/kcc-bridge/actions/runs/51276526879"
+    },
+    "manifest-guard": {
+     "conclusion": "success",
+     "at": "2026-12-23T07:30:40Z",
+     "run": "https://github.com/sjgant80-hub/kcc-bridge/actions/runs/51276526847"
     }
    },
    "mutationGate": true
@@ -1265,8 +1270,8 @@
    "ci": {
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-23T01:43:45Z",
-     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51220890624"
+     "at": "2026-12-23T08:50:55Z",
+     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51290610693"
     }
    },
    "mutationGate": true
@@ -1303,8 +1308,8 @@
    "ci": {
     "gate": {
      "conclusion": "success",
-     "at": "2026-12-23T01:43:45Z",
-     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51220890624"
+     "at": "2026-12-23T08:50:55Z",
+     "run": "https://github.com/sjgant80-hub/ai-nativesolutions/actions/runs/51290610693"
     }
    },
    "mutationGate": true
