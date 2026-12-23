@@ -9,6 +9,8 @@
 //   agent/facts.json    the same facts as JSON (the MCP server serves exactly this)
 //   ai.html             the same facts as a page on the house style sheet, with the schema.org graph (JSON-LD)
 //   manifest.json       the same facts in the estate's manifest shape
+//   kcc-project.json    the site's project entry: its name and divisions from the same facts, and no other field
+//                       than the ones the kernel names
 //   node scripts/build-agent.mjs           write them
 //   node scripts/build-agent.mjs --check   fail if any differs from what the sources give, or the facts are unfit (CI)
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -20,7 +22,7 @@ import { agentFacts } from './records.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const NL = String.fromCharCode(10);
 const read = (p) => readFileSync(join(root, p), 'utf8').replace(/\r\n/g, NL);
-const { facts, problems } = agentFacts(root);
+const { facts, problems, project } = agentFacts(root);
 if (problems.length) { console.error('the agent facts are not fit to publish:' + NL + problems.map((x) => '  - ' + x).join(NL)); process.exit(1); }
 const out = {
   'llms.txt': A.renderLlms(facts),
@@ -29,6 +31,7 @@ const out = {
   // ai.html wears the house style sheet (vendored, pinned), so a person who lands on it sees the house, not a plain sheet
   'ai.html': A.renderHtml(facts, { css: read('vendor/house-standard/kit/house.css').trim() }),
   'manifest.json': JSON.stringify(A.manifest(facts), null, 1) + NL,
+  'kcc-project.json': JSON.stringify(project, null, 2) + NL,
 };
 if (process.argv.includes('--check')) {
   const stale = Object.keys(out).filter((p) => !existsSync(join(root, p)) || read(p) !== out[p]);

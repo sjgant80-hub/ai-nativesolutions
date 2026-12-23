@@ -654,6 +654,19 @@
   "garyDSIGEP",
   "garyDSI"
  ],
+ "kccProject": {
+  "_rule": "kcc-project.json at the site root: this site's project entry. The build writes it from this block, the name above and the divisions above. Only the fields the kernel names are written, and nobody edits the file by hand.",
+  "slug": "ai-nativesolutions",
+  "api": "https://onlybrains.onrender.com",
+  "mesh_channels": [
+   "onlybrains-mesh",
+   "ass-os-mesh"
+  ],
+  "hf_dataset": "SolarTesla/onlybrains-reasoning-10k",
+  "operator": "sjgant80-hub",
+  "ecosystem": "sjgant80-hub/Fall*",
+  "konomi_pubkey_b64": "bQWcb/SgeWVIEa0H+YYGhzohMfo9zcDysqZEvzYtXTw="
+ },
  "licences": {
   "default": "MIT",
   "except": {},

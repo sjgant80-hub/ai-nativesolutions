@@ -3,7 +3,8 @@
 // these, and so do their tests, so nobody reads a record a second way:
 //   records(root)      every pinned record the division figures come from, as agent/measure.mjs takes them
 //   numbers(root)      → { problems, n }: those records, measured
-//   agentFacts(root)   → { facts, problems, n }: the agent face's facts, as agent/kernel.mjs builds them
+//   agentFacts(root)   → { facts, problems, n, project }: the agent face's facts, as agent/kernel.mjs builds them,
+//                      and the site's project entry (kcc-project.json) drawn from those same facts
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import E from '../site/kernel/estate.mjs';
@@ -41,8 +42,9 @@ export const numbers = (root) => measure(records(root));
 
 export function agentFacts(root) {
   const json = reader(root), m = numbers(root);
-  const facts = A.build({ stats: json('site/data/stats.json'), film: json('media/film/facts.json'), agent: json('agent/data/agent.json'), numbers: m.n });
-  return { facts, n: m.n, problems: [...m.problems, ...A.validate(facts)] };
+  const agent = json('agent/data/agent.json');
+  const facts = A.build({ stats: json('site/data/stats.json'), film: json('media/film/facts.json'), agent, numbers: m.n });
+  return { facts, n: m.n, problems: [...m.problems, ...A.validate(facts)], project: A.kccProject(facts, agent.kccProject) };
 }
 
 export default { records, numbers, agentFacts };

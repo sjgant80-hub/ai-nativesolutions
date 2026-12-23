@@ -15,7 +15,8 @@ The client-facing site, in two pages, and the face other people's AI agents read
   a twelve-year-old can read it (school year 6 or below, short sentences, few long words, no trade words). Every
   number on it is read from a pinned record, and every proof it links to is a page that answered when last asked.
 - **The long version** (`deep.html`): it runs the estate in the visitor's own browser, every demo and every number.
-- **The agent face** (`llms.txt`, `llms-full.txt`, `ai.html`, `agent/facts.json`, `manifest.json`): what other
+- **The agent face** (`llms.txt`, `llms-full.txt`, `ai.html`, `agent/facts.json`, `manifest.json`,
+  `kcc-project.json`): what other
   people's AI agents read. The same company, the same four divisions on one base and the same numbers as the
   front door, each with its receipt, the red it keeps and what it does not prove. The front door's head points
   at it and carries the same facts as structured data. An agent can also run the estate's MCP server
